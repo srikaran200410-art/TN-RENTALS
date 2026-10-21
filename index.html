@@ -2,33 +2,21 @@
 <html lang="ta">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tamil Nadu Rentals Madurai Rent House & Lease | TN Rentals - வாடகை வீடுகள்</title>
-    <meta name="description" content="Find verified rent house in Madurai, lease homes, and commercial shops. 100% Free & Zero Brokerage for both owners and tenants. Visit tnrental.in">
-    <meta name="keywords" content="Madurai rent house, house for rent in Madurai, lease house Madurai, commercial shops for rent Madurai, zero brokerage rent Madurai, TN rentals">
-    <meta name="google-site-verification" content="Db9vK6yljorC9fC08j7DZMAg9iJhNAnrMyJ8-fkLA7Q" />
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TN Rentals Madurai | Rent House & Lease</title>
+    <meta name="description" content="Find verified rent house in Madurai, lease homes, and commercial shops. 100% Free & Zero Brokerage.">
+
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Outfit:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
     
     <!-- PapaParse for Google Sheet CSV -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-    <!-- Pannellum 360 Viewer CSS & JS -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css"/>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js"></script>
 
     <style>
-        .price, .advance-price, [class*="price"], [class*="rent"], [class*="advance"] {
-            white-space: nowrap !important;
-            letter-spacing: 0.8px !important;
-            display: inline-block !important;
-            word-spacing: 2px !important;
-        }
         :root {
             --primary: #0a1128;
             --brand: #1c3d5a;
             --accent: #c5a059;
-            --accent-light: #dfba73;
             --whatsapp: #25d366;
             --whatsapp-dark: #1eb857;
             --bg-light: #f8fafc;
@@ -53,9 +41,10 @@
             color: var(--text-dark);
             line-height: 1.6;
             overflow-x: hidden;
-            padding-bottom: 70px;
+            padding-bottom: 50px;
         }
 
+        /* Top Notification Bar */
         .topbar {
             background: #060b18;
             color: #94a3b8;
@@ -70,6 +59,7 @@
         }
         .topbar span { color: #4ade80; font-weight: 700; }
 
+        /* Navigation Bar */
         nav {
             background: #ffffff;
             box-shadow: 0 4px 15px rgba(0,0,0,0.06);
@@ -88,8 +78,7 @@
             align-items: center;
             gap: 8px;
             text-decoration: none;
-            min-width: 0;
-            flex-shrink: 1;
+            cursor: pointer;
         }
 
         .brand-logo-icon {
@@ -110,72 +99,92 @@
             fill: var(--accent);
         }
 
-        .brand-text {
-            display: flex;
-            flex-direction: column;
-            line-height: 1.1;
-            overflow: hidden;
-        }
-
         .brand-name {
             font-family: 'Cinzel', serif;
             font-size: 0.95rem;
             font-weight: 800;
             color: var(--primary);
-            letter-spacing: 0.5px;
-            white-space: nowrap;
+            line-height: 1.1;
         }
-
         .brand-name span { color: var(--accent); }
-
         .brand-sub {
             font-size: 0.6rem;
             font-weight: 700;
             color: #16a34a;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
             text-transform: uppercase;
         }
 
         .nav-actions {
             display: flex;
             align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
+            gap: 8px;
         }
 
         .btn-upload {
             background: #16a34a;
-            color: #fff;
-            padding: 7px 11px;
+            color: #ffffff !important;
+            padding: 8px 12px;
             border-radius: 6px;
-            text-decoration: none;
             font-weight: 700;
             font-size: 0.78rem;
             cursor: pointer;
             border: 1px solid #22c55e;
             white-space: nowrap;
+            outline: none;
+            touch-action: manipulation;
         }
+        .btn-upload:active { transform: scale(0.97); }
 
         .lang-switch-btn {
-            background: #f8fafc;
+            background: #f1f5f9;
             border: 1px solid var(--card-border);
-            padding: 6px 10px;
+            padding: 7px 12px;
             border-radius: 20px;
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
             color: var(--primary);
             white-space: nowrap;
+            outline: none;
+            touch-action: manipulation;
+        }
+        .lang-switch-btn:active { background: #e2e8f0; }
+
+        /* Owner Notice Bar */
+        .owner-banner {
+            background: linear-gradient(90deg, #1e293b, #0f172a);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+            color: #fff;
+            padding: 10px 16px;
+            text-align: center;
+            font-size: 0.82rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .owner-banner button {
+            background: #22c55e;
+            color: #ffffff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            touch-action: manipulation;
         }
 
+        /* Hero Header */
         .hero {
-            background: linear-gradient(180deg, rgba(10, 17, 40, 0.88) 0%, rgba(10, 17, 40, 0.94) 100%), 
-                        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            background: linear-gradient(180deg, rgba(10, 17, 40, 0.9) 0%, rgba(10, 17, 40, 0.95) 100%), 
+                        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;
             color: #fff;
-            padding: 40px 16px 35px;
+            padding: 35px 16px 25px;
             text-align: center;
         }
-
         .hero-badge {
             display: inline-block;
             background: rgba(34, 197, 94, 0.2);
@@ -185,111 +194,36 @@
             font-weight: 800;
             padding: 4px 12px;
             border-radius: 20px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
-
         .hero h1 {
             font-family: 'Cinzel', serif;
-            font-size: 1.55rem;
-            line-height: 1.35;
-            margin-bottom: 8px;
-            font-weight: 700;
-            color: #ffffff;
+            font-size: 1.45rem;
+            line-height: 1.3;
+            margin-bottom: 6px;
         }
-
         .hero p {
             color: #cbd5e1;
-            font-size: 0.9rem;
-            max-width: 620px;
+            font-size: 0.88rem;
+            max-width: 600px;
             margin: 0 auto;
         }
 
-        .free-highlight-card {
-            background: linear-gradient(135deg, #064e3b, #0f172a);
-            border: 1px solid #10b981;
-            border-radius: 12px;
-            max-width: 950px;
-            margin: -20px auto 15px;
-            padding: 16px 20px;
-            color: #ffffff;
-            text-align: center;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.18);
-            width: 92%;
-            position: relative;
-            z-index: 10;
-        }
-        .free-badge-pill {
-            display: inline-block;
-            background: #22c55e;
-            color: #ffffff;
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 3px 10px;
-            border-radius: 20px;
-            text-transform: uppercase;
-            margin-bottom: 6px;
-        }
-        .free-highlight-title {
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: #ffffff;
-            margin-bottom: 6px;
-        }
-        .free-perks-flex {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 8px;
-        }
-        .free-perk-item {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-
-        .owner-banner {
-            background: linear-gradient(90deg, #1e293b, #0f172a);
-            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
-            color: #fff;
-            padding: 10px 16px;
-            text-align: center;
-            font-size: 0.8rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .owner-banner span { color: var(--accent-light); font-weight: 700; }
-        .owner-banner button {
-            background: #22c55e;
-            color: #ffffff;
-            border: none;
-            padding: 5px 12px;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
+        /* Filter & Search Bar Area */
         .search-container {
             max-width: 950px;
-            background: #fff;
-            padding: 16px;
+            background: #ffffff;
+            padding: 14px;
             border-radius: 12px;
-            margin: 15px auto 25px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            margin: -15px auto 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
             display: flex;
             flex-direction: column;
             gap: 12px;
             border: 1px solid var(--card-border);
             width: 92%;
+            position: relative;
+            z-index: 20;
         }
 
         .search-row {
@@ -298,48 +232,38 @@
             flex-wrap: wrap;
         }
 
-        .district-select {
-            flex: 1.2;
-            min-width: 170px;
+        .district-select, .search-input-box {
             padding: 10px 12px;
             border: 1.5px solid var(--card-border);
             border-radius: 8px;
             font-size: 0.88rem;
             outline: none;
-            background-color: #f8fafc;
+        }
+
+        .district-select {
+            flex: 1.2;
+            min-width: 160px;
+            background: #f8fafc;
             color: var(--text-dark);
             font-weight: 600;
-            cursor: pointer;
         }
-        .district-select:focus { border-color: var(--accent); }
 
         .search-input-box {
             flex: 2;
-            min-width: 180px;
-            padding: 10px 14px;
-            border: 1.5px solid var(--card-border);
-            border-radius: 8px;
-            font-size: 0.88rem;
-            outline: none;
+            min-width: 170px;
         }
-        .search-input-box:focus { border-color: var(--accent); }
 
         .btn-search-trigger {
             background: var(--primary);
             color: #fff;
             border: 1px solid var(--accent);
-            padding: 10px 20px;
+            padding: 10px 18px;
             border-radius: 8px;
             font-size: 0.88rem;
             font-weight: 700;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            white-space: nowrap;
+            touch-action: manipulation;
         }
-        .btn-search-trigger:hover { background: var(--brand); }
 
         .filter-buttons {
             display: flex;
@@ -348,24 +272,26 @@
         }
 
         .btn-filter {
-            padding: 6px 11px;
+            padding: 7px 12px;
             border: 1px solid var(--card-border);
             background: #f8fafc;
             border-radius: 6px;
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             font-weight: 600;
             color: var(--text-dark);
             cursor: pointer;
+            touch-action: manipulation;
         }
 
-        .btn-filter.active, .btn-filter:hover {
+        .btn-filter.active {
             background: var(--primary);
             color: #fff;
             border-color: var(--primary);
         }
 
+        /* Listings Grid */
         .main-container {
-            max-width: 1200px;
+            max-width: 1100px;
             margin: 0 auto;
             padding: 0 16px 20px;
         }
@@ -374,22 +300,19 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 18px;
-            flex-wrap: wrap;
-            gap: 8px;
+            margin-bottom: 16px;
         }
 
         .section-header h2 { 
             font-family: 'Cinzel', serif;
             font-size: 1.25rem; 
-            font-weight: 700; 
             color: var(--primary);
         }
 
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-            gap: 20px;
+            gap: 18px;
         }
 
         .card {
@@ -397,18 +320,17 @@
             border-radius: 12px;
             border: 1px solid var(--card-border);
             overflow: hidden;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
             display: flex;
             flex-direction: column;
-            position: relative;
+            cursor: pointer;
         }
 
         .card-img-wrapper {
             position: relative;
             height: 190px;
             width: 100%;
-            background: #e2e8f0;
-            cursor: pointer;
+            background: #cbd5e1;
         }
 
         .card-img-wrapper img {
@@ -426,82 +348,12 @@
             border-radius: 4px;
             font-size: 0.7rem;
             font-weight: 700;
-            text-transform: uppercase;
+            background: var(--brand);
         }
-        .tag-rent { background: var(--brand); }
-        .tag-lease { background: var(--lease-color); }
-
-        .live-status-badge {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            padding: 3px 8px;
-            border-radius: 20px;
-            font-size: 0.68rem;
-            font-weight: 800;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.18);
-        }
-
-        .status-available {
-            background: rgba(22, 101, 52, 0.9);
-            color: #ffffff;
-            border: 1px solid #4ade80;
-        }
-
-        .status-occupied {
-            background: rgba(153, 27, 27, 0.9);
-            color: #ffffff;
-            border: 1px solid #f87171;
-        }
-
-        .pulse-dot {
-            width: 7px;
-            height: 7px;
-            background-color: #22c55e;
-            border-radius: 50%;
-            display: inline-block;
-            box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
-            animation: pulse-green 1.5s infinite;
-        }
-
-        @keyframes pulse-green {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
-        }
-
-        .badge-pics {
-            position: absolute;
-            bottom: 10px;
-            left: 10px;
-            background: rgba(10, 17, 40, 0.85);
-            color: #fff;
-            padding: 2px 7px;
-            border-radius: 4px;
-            font-size: 0.7rem;
-            font-weight: 600;
-        }
-
-        .badge-id {
-            position: absolute;
-            bottom: 10px;
-            right: 10px;
-            background: rgba(10, 17, 40, 0.9);
-            color: var(--accent-light);
-            border: 1px solid var(--accent);
-            padding: 2px 7px;
-            border-radius: 4px;
-            font-size: 0.7rem;
-            font-weight: 700;
-        }
+        .tag-deal.lease { background: var(--lease-color); }
 
         .card-body {
-            padding: 16px;
+            padding: 14px;
             display: flex;
             flex-direction: column;
             flex-grow: 1;
@@ -511,18 +363,17 @@
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            margin-bottom: 6px;
-            cursor: pointer;
+            margin-bottom: 4px;
         }
 
         .price {
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             font-weight: 800;
             color: var(--primary);
         }
 
         .deposit {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: #047857;
             font-weight: 700;
             background: #ecfdf5;
@@ -533,32 +384,14 @@
         .card-title {
             font-size: 1.05rem;
             font-weight: 700;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
             color: var(--text-dark);
-            cursor: pointer;
         }
 
         .location {
             color: var(--text-muted);
             font-size: 0.82rem;
-            margin-bottom: 8px;
-            cursor: pointer;
-        }
-
-        .card-summary-pills {
-            display: flex;
-            gap: 6px;
             margin-bottom: 12px;
-            flex-wrap: wrap;
-        }
-        .pill-badge {
-            background: #f1f5f9;
-            border: 1px solid var(--card-border);
-            padding: 3px 8px;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--brand);
         }
 
         .action-row {
@@ -575,7 +408,7 @@
             padding: 9px 4px;
             border-radius: 6px;
             font-weight: 700;
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             border: 1px solid var(--card-border);
             cursor: pointer;
         }
@@ -588,13 +421,11 @@
             padding: 9px 4px;
             border-radius: 6px;
             font-weight: 700;
-            font-size: 0.76rem;
-            border: 1px solid var(--accent);
+            font-size: 0.78rem;
             text-decoration: none;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 4px;
         }
 
         .whatsapp-btn {
@@ -605,37 +436,27 @@
             padding: 9px 4px;
             border-radius: 6px;
             font-weight: 700;
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
             cursor: pointer;
             border: none;
             text-decoration: none;
         }
-        .whatsapp-btn:hover { background: var(--whatsapp-dark); }
 
-        .wa-icon {
-            width: 15px;
-            height: 15px;
-            fill: #ffffff;
-            display: inline-block;
-            vertical-align: middle;
-            flex-shrink: 0;
-        }
-
-        /* Modal */
+        /* Modals */
         .modal {
             display: none;
             position: fixed;
-            z-index: 2000;
+            z-index: 9999;
             left: 0;
             top: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(10, 17, 40, 0.85);
-            backdrop-filter: blur(4px);
+            width: 100vw;
+            height: 100vh;
+            background: rgba(10, 17, 40, 0.8);
+            backdrop-filter: blur(3px);
             align-items: center;
             justify-content: center;
             padding: 12px;
@@ -644,9 +465,9 @@
         .modal-content {
             background: #fff;
             border-radius: 12px;
-            max-width: 640px;
+            max-width: 500px;
             width: 100%;
-            max-height: 92vh;
+            max-height: 90vh;
             overflow-y: auto;
             padding: 20px;
             position: relative;
@@ -656,184 +477,21 @@
             position: absolute;
             top: 10px;
             right: 14px;
-            font-size: 1.5rem;
+            font-size: 1.6rem;
             cursor: pointer;
             color: #64748b;
-            z-index: 10;
-        }
-
-        .modal-media-nav {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 10px;
-        }
-
-        .media-tab-btn {
-            padding: 6px 12px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            border-radius: 6px;
-            border: 1px solid var(--card-border);
-            background: #f1f5f9;
-            color: var(--text-dark);
-            cursor: pointer;
-        }
-
-        .media-tab-btn.active {
-            background: var(--primary);
-            color: #fff;
-            border-color: var(--primary);
-        }
-
-        .media-display-area {
-            width: 100%;
-            height: 260px;
-            border-radius: 8px;
-            overflow: hidden;
-            background: #000;
-            position: relative;
-            margin-bottom: 8px;
-        }
-
-        .gallery-main-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        #panorama360Viewer {
-            width: 100%;
-            height: 100%;
-            display: none;
-        }
-
-        #videoPlayerContainer {
-            width: 100%;
-            height: 100%;
-            display: none;
-            background: #000;
-        }
-
-        #videoPlayerContainer iframe, #videoPlayerContainer video {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        .gallery-thumbs {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 14px;
-            overflow-x: auto;
-        }
-
-        .gallery-thumbs img {
-            width: 60px;
-            height: 45px;
-            border-radius: 4px;
-            object-fit: cover;
-            cursor: pointer;
-            border: 2px solid transparent;
-        }
-
-        .gallery-thumbs img.active-thumb {
-            border-color: var(--accent);
-        }
-
-        .modal-prop-title {
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: var(--primary);
-        }
-
-        .modal-prop-price {
-            font-size: 1.25rem;
-            font-weight: 800;
-            color: #15803d;
-        }
-
-        .modal-specs-box {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-            gap: 8px;
-            background: #f8fafc;
-            border: 1px solid var(--card-border);
-            border-radius: 8px;
-            padding: 10px 12px;
-            margin: 12px 0;
-            font-size: 0.8rem;
-        }
-        .modal-specs-box div {
-            display: flex;
-            flex-direction: column;
-        }
-        .modal-specs-box span.lbl {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            font-weight: 600;
-        }
-        .modal-specs-box strong.val {
-            color: var(--primary);
-            font-size: 0.86rem;
-        }
-        .modal-specs-box strong.advance-val {
-            color: #047857;
-            font-size: 0.9rem;
-            font-weight: 800;
-        }
-
-        .amenities-yn-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            gap: 8px;
-            margin-bottom: 14px;
-        }
-
-        .yn-card {
-            border: 1px solid var(--card-border);
-            border-radius: 8px;
-            padding: 8px 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #ffffff;
-        }
-        .yn-card .title {
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-        .yn-badge {
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 2px 7px;
-            border-radius: 4px;
-            text-transform: uppercase;
-        }
-        .yn-yes { background: #dcfce7; color: var(--yes-green); border: 1px solid #86efac; }
-        .yn-no { background: #fee2e2; color: var(--no-red); border: 1px solid #fca5a5; }
-
-        .modal-desc-box {
-            background: #f8fafc;
-            border-radius: 8px;
-            padding: 12px;
-            margin-bottom: 16px;
-            font-size: 0.85rem;
-            color: #334155;
+            padding: 4px 8px;
+            touch-action: manipulation;
         }
 
         .form-group { margin-bottom: 12px; }
-        .form-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; }
+        .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; }
         .form-group input, .form-group select, .form-group textarea {
             width: 100%;
-            padding: 9px;
+            padding: 10px;
             border: 1px solid var(--card-border);
             border-radius: 6px;
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             outline: none;
         }
 
@@ -841,63 +499,18 @@
             width: 100%;
             background: #16a34a;
             color: #fff;
-            padding: 11px;
+            padding: 12px;
             border-radius: 6px;
             font-weight: 700;
-            border: 1px solid #22c55e;
+            border: none;
             cursor: pointer;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .pricing-section {
-            background: #0f172a;
-            color: #fff;
-            padding: 35px 16px;
-            border-top: 1px solid rgba(197, 160, 89, 0.2);
-            text-align: center;
-        }
-        .pricing-grid {
-            max-width: 900px;
-            margin: 16px auto 0;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 15px;
-        }
-        .pricing-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(34, 197, 94, 0.4);
-            border-radius: 10px;
-            padding: 20px;
-            text-align: center;
-        }
-
-        .trust-section {
-            background: #ffffff;
-            border-top: 1px solid var(--card-border);
-            padding: 35px 20px 25px;
-        }
-        .trust-grid {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 15px;
-            text-align: center;
-        }
-        .trust-box {
-            padding: 16px;
-            border-radius: 8px;
-            background: #f8fafc;
-            border: 1px solid var(--card-border);
+            font-size: 0.92rem;
+            touch-action: manipulation;
         }
 
         #loadingState {
             text-align: center;
-            padding: 40px 10px;
+            padding: 30px 10px;
             color: var(--text-muted);
             font-size: 0.95rem;
         }
@@ -905,228 +518,494 @@
 </head>
 <body>
 
+    <!-- Top Bar -->
     <div class="topbar">
-        <div data-i18n="topbar_left">🎉 100% இலவச சேவை • Zero Brokerage • 24/7 உதவி</div>
-        <div><span data-i18n="topbar_right">இருவருக்குமே கமிஷன் இல்லை</span></div>
+        <div id="topbarLeft">🎉 100% இலவச சேவை • Zero Brokerage • 24/7 உதவி</div>
+        <div><span id="topbarRight">இருவருக்குமே கமிஷன் இல்லை</span></div>
     </div>
 
+    <!-- Navigation -->
     <nav>
-        <a href="#" class="brand-container">
+        <div class="brand-container" onclick="window.scrollTo({top:0, behavior:'smooth'})">
             <div class="brand-logo-icon">
-                <svg viewBox="0 0 24 24">
-                    <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3zm0 2.84L18 11v7h-2v-6H8v6H6v-7l6-5.16z"/>
-                </svg>
+                <svg viewBox="0 0 24 24"><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3zm0 2.84L18 11v7h-2v-6H8v6H6v-7l6-5.16z"/></svg>
             </div>
-            <div class="brand-text">
+            <div style="display:flex; flex-direction:column;">
                 <div class="brand-name">TN <span>RENTALS</span></div>
                 <div class="brand-sub">Zero Brokerage</div>
             </div>
-        </a>
+        </div>
 
         <div class="nav-actions">
-            <button class="btn-upload" onclick="openUploadModal()" data-i18n="btn_upload">+ இலவச பதிவேற்றம்</button>
-            <button class="lang-switch-btn" onclick="toggleLanguage()">
-                🌐 <span id="langBtnText">EN</span>
-            </button>
+            <button type="button" class="btn-upload" id="uploadBtn">+ இலவச பதிவேற்றம்</button>
+            <button type="button" class="lang-switch-btn" id="langBtn">🌐 EN</button>
         </div>
     </nav>
 
+    <!-- Owner Notice Banner -->
     <div class="owner-banner">
-        <span data-i18n="owner_banner_tag">📢 வீட்டு உரிமையாளர்களா? (Property Owners)</span>
-        <span data-i18n="owner_banner_text">எந்தக் கமிஷனும் இல்லாமல் உங்கள் வீட்டை இலவசமாகப் பதிவிடுங்கள்!</span>
-        <button onclick="openUploadModal()" data-i18n="owner_banner_btn">இலவசமாக சேர்க்க</button>
+        <span id="ownerBannerText">📢 வீட்டு உரிமையாளர்களா? வீட்டை இலவசமாகப் பதிவிடுங்கள்!</span>
+        <button type="button" id="ownerBannerBtn">இலவசமாக சேர்க்க</button>
     </div>
 
+    <!-- Hero Header -->
     <section class="hero">
-        <div class="hero-badge" data-i18n="hero_badge">100% FREE & ZERO BROKERAGE</div>
-        <h1 data-i18n="hero_title">வாடகை & ஒத்தி வீடுகள் மற்றும் கடைகள்</h1>
-        <p data-i18n="hero_desc">உரிமையாளர் மற்றும் வாடகைதாரர் இருவருக்குமே முழு இலவசம். நேரடி தொடர்பு மற்றும் எளிய வழிகாட்டல்.</p>
+        <div class="hero-badge">100% FREE & ZERO BROKERAGE</div>
+        <h1 id="heroTitle">வாடகை & ஒத்தி வீடுகள் மற்றும் கடைகள்</h1>
+        <p id="heroDesc">உரிமையாளர் மற்றும் வாடகைதாரர் இருவருக்குமே முழு இலவசம். நேரடி தொடர்பு மற்றும் எளிய வழிகாட்டல்.</p>
     </section>
 
-    <div class="free-highlight-card">
-        <div class="free-badge-pill" data-i18n="free_pill">முழுக்க முழுக்க இலவசம்</div>
-        <div class="free-highlight-title" data-i18n="free_title">உரிமையாளர் & வாடகைதாரர் இருவருக்குமே கமிஷன் கட்டணம் இல்லை!</div>
-        <div class="free-perks-flex">
-            <div class="free-perk-item" data-i18n="perk_1">🏠 உரிமையாளர்கள்: 100% இலவச விளம்பரம்</div>
-            <div class="free-perk-item" data-i18n="perk_2">🔑 வாடகைதாரர்கள்: ₹0 புரோக்கரேஜ் கட்டணம்</div>
-            <div class="free-perk-item" data-i18n="perk_3">⚡ நேரடி தொடர்பு & வெளிப்படையான அட்வான்ஸ்</div>
-        </div>
-    </div>
-
-    <!-- Search Section -->
+    <!-- Search & Filter Controls -->
     <div class="search-container">
         <div class="search-row">
-            <select id="districtSelect" class="district-select" onchange="applyFilters()">
-                <option value="" data-i18n="opt_all_districts">📍 அனைத்து மாவட்டங்கள் (All Districts)</option>
+            <select id="districtSelect" class="district-select">
+                <option value="">📍 அனைத்து மாவட்டங்கள் (All Districts)</option>
                 <option value="madurai">மதுரை (Madurai)</option>
                 <option value="chennai">சென்னை (Chennai)</option>
                 <option value="coimbatore">கோயம்புத்தூர் (Coimbatore)</option>
                 <option value="trichy">திருச்சிராப்பள்ளி (Trichy)</option>
                 <option value="salem">சேலம் (Salem)</option>
-                <option value="tiruppur">திருப்பூர் (Tiruppur)</option>
-                <option value="tirunelveli">திருநெல்வேலி (Tirunelveli)</option>
-                <option value="erode">ஈரோடு (Erode)</option>
-                <option value="vellore">வேலூர் (Vellore)</option>
                 <option value="dindigul">திண்டுக்கல் (Dindigul)</option>
                 <option value="theni">தேனி (Theni)</option>
                 <option value="virudhunagar">விருதுநகர் (Virudhunagar)</option>
             </select>
 
-            <input type="text" id="areaInput" class="search-input-box" placeholder="குறிப்பிட்ட ஏரியா (எ.கா: Anna Nagar...)" onkeyup="applyFilters()">
+            <input type="text" id="areaInput" class="search-input-box" placeholder="ஏரியா தேடுக (எ.கா: Anna Nagar...)">
 
-            <button class="btn-search-trigger" onclick="applyFilters()">
-                🔍 <span data-i18n="btn_search_txt">தேட</span>
-            </button>
+            <button type="button" class="btn-search-trigger" id="searchSubmitBtn">🔍 <span id="searchBtnTxt">தேட</span></button>
         </div>
 
         <div class="filter-buttons">
-            <button class="btn-filter active" onclick="setCategoryFilter('all', this)" data-i18n="f_all">அனைத்தும்</button>
-            <button class="btn-filter" onclick="setCategoryFilter('rent', this)" data-i18n="f_rent">வாடகை வீடு</button>
-            <button class="btn-filter" onclick="setCategoryFilter('lease', this)" data-i18n="f_lease">லீஸ் வீடு</button>
-            <button class="btn-filter" onclick="setCategoryFilter('shop-rent', this)" data-i18n="f_shop_rent">வாடகை கடை</button>
-            <button class="btn-filter" onclick="setCategoryFilter('shop-lease', this)" data-i18n="f_shop_lease">லீஸ் கடை</button>
+            <button type="button" class="btn-filter active" data-filter="all">அனைத்தும்</button>
+            <button type="button" class="btn-filter" data-filter="rent">வாடகை வீடு</button>
+            <button type="button" class="btn-filter" data-filter="lease">லீஸ் வீடு</button>
+            <button type="button" class="btn-filter" data-filter="shop-rent">வாடகை கடை</button>
+            <button type="button" class="btn-filter" data-filter="shop-lease">லீஸ் கடை</button>
         </div>
     </div>
 
-    <!-- Main Content -->
+    <!-- Main Content Area -->
     <main class="main-container">
         <div class="section-header">
-            <h2 data-i18n="listings_heading">கிடைக்கும் சொத்துக்கள்</h2>
-            <span id="propCount" style="color: var(--text-muted); font-size: 0.82rem;">ஏற்றப்படுகிறது...</span>
+            <h2 id="listingsHeading">கிடைக்கும் சொத்துக்கள்</h2>
+            <span id="propCount" style="color: var(--text-muted); font-size: 0.85rem;">ஏற்றப்படுகிறது...</span>
         </div>
 
-        <div id="loadingState">🔄 கூகுள் ஷீட்டில் இருந்து விவரங்கள் ஏற்றப்படுகின்றன...</div>
+        <div id="loadingState">🔄 விவரங்கள் ஏற்றப்படுகின்றன...</div>
         <div class="grid" id="propertiesList" style="display: none;"></div>
     </main>
 
-    <!-- Pricing / Zero Brokerage Section -->
-    <section class="pricing-section">
-        <h3 style="font-family: 'Cinzel', serif; font-size: 1.25rem; color: #4ade80;" data-i18n="free_sec_title">
-            ஏன் எங்கள் தளம் 100% இலவசம்? (Zero Brokerage)
-        </h3>
-        <p style="color: #94a3b8; font-size: 0.82rem; margin-top: 4px;" data-i18n="free_sec_sub">
-            மறைமுகக் கட்டணங்கள் ஏதுமில்லை. வாடகை மற்றும் முன்பணத் தொகை (Advance) வெளிப்படையானது.
-        </p>
-        <div class="pricing-grid">
-            <div class="pricing-card">
-                <div style="font-size: 1.5rem; margin-bottom: 4px;">🏡</div>
-                <strong style="color: #fff; font-size: 1rem;" data-i18n="free_box1_title">வீட்டு உரிமையாளர்களுக்கு</strong>
-                <div style="font-size: 1.4rem; font-weight: 800; color: #4ade80; margin: 6px 0;">₹0 கட்டணம் (Free)</div>
-                <p style="font-size: 0.8rem; color: #cbd5e1; font-weight: 600;" data-i18n="free_box1_desc">உங்கள் வீட்டை இலவசமாகப் பட்டியலிட்டு தகுதியான வாடகைதாரர்களை எளிதில் பெறலாம்.</p>
-                <p style="font-size: 0.72rem; color: #94a3b8; margin-top: 4px;" data-i18n="free_box1_sub">பதிவேற்ற எந்தக் கட்டணமும் இல்லை.</p>
-            </div>
-            <div class="pricing-card">
-                <div style="font-size: 1.5rem; margin-bottom: 4px;">🤝</div>
-                <strong style="color: #fff; font-size: 1rem;" data-i18n="free_box2_title">வாடகைக்கு வருபவர்களுக்கு</strong>
-                <div style="font-size: 1.4rem; font-weight: 800; color: #4ade80; margin: 6px 0;">₹0 புரோக்கரேஜ்</div>
-                <p style="font-size: 0.8rem; color: #cbd5e1; font-weight: 600;" data-i18n="free_box2_desc">வீடு அல்லது கடை பார்க்கவோ, ஒப்பந்தம் செய்யவோ புரோக்கர் கட்டணம் தரத் தேவையில்லை.</p>
-                <p style="font-size: 0.72rem; color: #94a3b8; margin-top: 4px;" data-i18n="free_box2_sub">முன்பணம் (Advance) & வாடகை மட்டுமே.</p>
-            </div>
-        </div>
-    </section>
+    <!-- Upload Property Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeUploadModalBtn">&times;</span>
+            <h3 id="upModalTitle" style="font-size: 1.15rem; margin-bottom: 4px;">இலவசமாக சொத்தை பதிவேற்றவும்</h3>
+            <p id="upModalSub" style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">விவரங்களை பூர்த்தி செய்யவும். WhatsApp மூலம் நேரடியாக பகிரப்படும்.</p>
+            
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label id="lblUpType">சொத்தின் வகை</label>
+                    <select id="upPropType" required>
+                        <option value="House for Rent">வாடகை வீடு (House for Rent)</option>
+                        <option value="House for Lease">ஒத்தி/லீஸ் வீடு (House for Lease)</option>
+                        <option value="Shop for Rent">வாடகை கடை (Shop for Rent)</option>
+                        <option value="Shop for Lease">லீஸ் கடை (Shop for Lease)</option>
+                    </select>
+                </div>
 
-    <!-- Trust Section -->
-    <section class="trust-section">
-        <div style="max-width: 1100px; margin: 0 auto; text-align: center;">
-            <h3 style="font-family: 'Cinzel', serif; color: var(--primary); font-size: 1.2rem; margin-bottom: 18px;" data-i18n="why_title">
-                ஏன் Tamil Nadu Rentals-ஐ தேர்ந்தெடுக்க வேண்டும்?
-            </h3>
-            <div class="trust-grid">
-                <div class="trust-box">
-                    <div style="font-size: 1.5rem; margin-bottom: 5px;">⏱️</div>
-                    <strong style="color: var(--primary); font-size: 0.92rem;" data-i18n="why_1_title">24/7 நேரடி உதவி</strong>
-                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 3px;" data-i18n="why_1_desc">வாடகை & லீஸ் சார்ந்த வழிகாட்டல் மற்றும் வாடிக்கையாளர் ஆதரவு.</p>
+                <div class="form-group">
+                    <label id="lblUpLoc">மாவட்டம் & ஏரியா</label>
+                    <input type="text" id="upLocation" placeholder="Madurai, Anna Nagar..." required>
                 </div>
-                <div class="trust-box">
-                    <div style="font-size: 1.5rem; margin-bottom: 5px;">🏢</div>
-                    <strong style="color: var(--primary); font-size: 0.92rem;" data-i18n="why_2_title">நேரில் சரிபார்க்கப்பட்டவை</strong>
-                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 3px;" data-i18n="why_2_desc">அனைத்து வீடுகள் மற்றும் கடைகளும் நேரில் சென்று ஆய்வு செய்யப்பட்டவை.</p>
-                </div>
-                <div class="trust-box">
-                    <div style="font-size: 1.5rem; margin-bottom: 5px;">🤝</div>
-                    <strong style="color: var(--primary); font-size: 0.92rem;" data-i18n="why_3_title">நேர்மையான நடைமுறை</strong>
-                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 3px;" data-i18n="why_3_desc">உரிமையாளர் - வாடகைதாரர் இருவருக்கும் பாதுகாப்பான வழிகாட்டல்.</p>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Details Modal -->
+                <div class="form-group">
+                    <label id="lblUpRent">எதிர்பார்க்கும் வாடகை & முன்பணம் (Advance)</label>
+                    <input type="text" id="upAmount" placeholder="வாடகை: ₹8,000, அட்வான்ஸ்: ₹40,000..." required>
+                </div>
+
+                <div class="form-group">
+                    <label id="lblUpSpecs">படுக்கையறை & வசதிகள்</label>
+                    <input type="text" id="upSpecs" placeholder="2 BHK, Car/Bike Parking, 1st Floor...">
+                </div>
+
+                <div class="form-group">
+                    <label id="lblUpExtra">கூடுதல் தகவல்</label>
+                    <textarea id="upDetails" rows="2" placeholder="24/7 Water, Near main road..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-upload-btn" id="btnSubmitForm">WhatsApp-ல் இலவசமாக சமர்ப்பிக்க</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Property Details Modal -->
     <div id="detailsModal" class="modal">
         <div class="modal-content">
-            <span class="close-btn" onclick="closeDetailsModal()">&times;</span>
+            <span class="close-btn" id="closeDetailsModalBtn">&times;</span>
             
-            <div class="modal-media-nav">
-                <button class="media-tab-btn active" id="tabPhotosBtn" onclick="switchMediaTab('photos')">🖼️ <span data-i18n="tab_photos">படங்கள்</span></button>
-                <button class="media-tab-btn" id="tab360Btn" onclick="switchMediaTab('360')">🔄 <span data-i18n="tab_360">360° பார்வை</span></button>
-                <button class="media-tab-btn" id="tabVideoBtn" onclick="switchMediaTab('video')">🎬 <span data-i18n="tab_video">வீடியோ டூர்</span></button>
+            <div style="height: 220px; width:100%; border-radius: 8px; overflow:hidden; background:#000; margin-bottom:12px;">
+                <img id="detailImg" src="" alt="Property" style="width:100%; height:100%; object-fit:cover;">
             </div>
 
-            <div class="media-display-area">
-                <img id="detailMainImg" src="" alt="View" class="gallery-main-img">
-                <div id="panorama360Viewer"></div>
-                <div id="videoPlayerContainer"></div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+                <div>
+                    <h3 id="detTitle" style="font-size:1.15rem; color:var(--primary);"></h3>
+                    <p id="detLoc" style="font-size:0.85rem; color:var(--text-muted);"></p>
+                </div>
+                <div id="detPrice" style="font-size:1.2rem; font-weight:800; color:#15803d;"></div>
             </div>
 
-            <div class="gallery-thumbs" id="detailThumbs"></div>
-
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
-                <div>
-                    <h3 class="modal-prop-title" id="detailTitle"></h3>
-                    <p class="location" id="detailLocation" style="margin-top: 2px;"></p>
-                    <div id="modalStatusBadge" style="margin-top: 4px;"></div>
-                </div>
-                <div class="modal-prop-price" id="detailPrice"></div>
+            <div style="background:#f8fafc; border:1px solid var(--card-border); padding:10px; border-radius:8px; margin-bottom:12px; font-size:0.82rem; line-height:1.7;">
+                <div><strong>Advance:</strong> <span id="detAdv">-</span></div>
+                <div><strong>BHK:</strong> <span id="detBHK">-</span></div>
+                <div><strong>Details:</strong> <span id="detDesc">-</span></div>
             </div>
 
-            <div class="modal-specs-box">
-                <div>
-                    <span class="lbl" data-i18n="spec_lbl_advance">முன்பணம் (Advance)</span>
-                    <strong class="val advance-val" id="specAdvance">-</strong>
-                </div>
-                <div>
-                    <span class="lbl" data-i18n="spec_lbl_bhk">படுக்கையறை (BHK)</span>
-                    <strong class="val" id="specBHK">-</strong>
-                </div>
-                <div>
-                    <span class="lbl" data-i18n="spec_lbl_sqft">பரப்பளவு (Size)</span>
-                    <strong class="val" id="specSqft">-</strong>
-                </div>
-                <div>
-                    <span class="lbl" data-i18n="spec_lbl_bath">குளியலறை (Bathroom)</span>
-                    <strong class="val" id="specBath">-</strong>
-                </div>
-                <div>
-                    <span class="lbl" data-i18n="spec_lbl_floor">தளம் (Floor)</span>
-                    <strong class="val" id="specFloor">-</strong>
-                </div>
+            <div style="display:flex; gap:8px;">
+                <a href="tel:+918610994817" class="btn-call-card" style="flex:1; padding:11px;">📞 Call</a>
+                <a href="#" id="detWhatsAppBtn" target="_blank" class="whatsapp-btn" style="flex:1.2; padding:11px;">WhatsApp</a>
             </div>
+        </div>
+    </div>
 
-            <div class="amenities-yn-grid">
-                <div class="yn-card">
-                    <div class="title">🚗 <span data-i18n="yn_car">கார் பார்க்கிங்</span></div>
-                    <span class="yn-badge" id="badgeCar">YES</span>
-                </div>
-                <div class="yn-card">
-                    <div class="title">🏍️ <span data-i18n="yn_bike">பைக் பார்க்கிங்</span></div>
-                    <span class="yn-badge" id="badgeBike">YES</span>
-                </div>
-                <div class="yn-card">
-                    <div class="title">⚡ <span data-i18n="yn_ev">EV சார்ஜிங்</span></div>
-                    <span class="yn-badge" id="badgeEV">YES</span>
-                </div>
-                <div class="yn-card">
-                    <div class="title">🐾 <span data-i18n="yn_pets">செல்லப்பிராணிகள்</span></div>
-                    <span class="yn-badge" id="badgePets">NO</span>
-                </div>
-            </div>
+    <!-- SCRIPT LOGIC -->
+    <script>
+        // 1. WhatsApp Contact & Google Sheet Published CSV Link
+        const WHATSAPP_PHONE = "918610994817";
+        // Paste your published Google Sheet CSV link here:
+        const SHEET_CSV_URL = "YOUR_GOOGLE_SHEET_CSV_URL_HERE";
 
-            <div class="modal-desc-box">
-                <h4 style="margin-bottom: 4px; font-weight: 700; color: var(--primary);" data-i18n="detail_h4">முழு விவரங்கள்:</h4>
-                <p id="detailFullText"></p>
-                <div class="features" id="detailFeatures" style="margin-top: 8px; margin-bottom: 0;"></div>
-            </div>
+        let currentLang = 'ta';
+        let propertiesData = [];
+        let activeCategory = 'all';
 
-            <div style="display: flex; gap: 8px;">
-                <a href="tel:+918610994817" class="btn-call-card" style="flex: 1; padding: 12px; font-size: 0.9rem;" data-i18n="btn_call">
-                    📞 அழைக்க
+        // Verified Backup Sample Properties (Always loads if Sheet is still empty or loading)
+        const defaultProperties = [
+            {
+                id: "MDU101",
+                title: "2 BHK Individual House",
+                location: "Anna Nagar, Madurai",
+                price: "₹10,500 / mo",
+                advance: "₹50,000",
+                type: "House for Rent",
+                bhk: "2 BHK",
+                desc: "Spacious individual house with bore water, two-wheeler and car parking.",
+                image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: "MDU102",
+                title: "3 BHK Luxury Lease Home",
+                location: "K.K. Nagar, Madurai",
+                price: "₹12,00,000 (Lease)",
+                advance: "₹0",
+                type: "House for Lease",
+                bhk: "3 BHK",
+                desc: "3 years lease agreement. Prime location, car parking, 24/7 Kaveri water.",
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: "MDU103",
+                title: "Commercial Shop for Rent",
+                location: "Simmakkal, Madurai",
+                price: "₹15,000 / mo",
+                advance: "₹1,00,000",
+                type: "Shop for Rent",
+                bhk: "Commercial",
+                desc: "Main road facing shop with glass door and shutter. Best for retail or office.",
+                image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        // Multilingual Text Map
+        const langData = {
+            ta: {
+                topbarLeft: "🎉 100% இலவச சேவை • Zero Brokerage • 24/7 உதவி",
+                topbarRight: "இருவருக்குமே கமிஷன் இல்லை",
+                btnUpload: "+ இலவச பதிவேற்றம்",
+                langBtn: "🌐 EN",
+                ownerText: "📢 வீட்டு உரிமையாளர்களா? வீட்டை இலவசமாகப் பதிவிடுங்கள்!",
+                ownerBtn: "இலவசமாக சேர்க்க",
+                heroTitle: "வாடகை & ஒத்தி வீடுகள் மற்றும் கடைகள்",
+                heroDesc: "உரிமையாளர் மற்றும் வாடகைதாரர் இருவருக்குமே முழு இலவசம். நேரடி தொடர்பு மற்றும் எளிய வழிகாட்டல்.",
+                areaPlaceholder: "ஏரியா தேடுக (எ.கா: Anna Nagar...)",
+                searchTxt: "தேட",
+                listingsHeading: "கிடைக்கும் சொத்துக்கள்",
+                f_all: "அனைத்தும்",
+                f_rent: "வாடகை வீடு",
+                f_lease: "லீஸ் வீடு",
+                f_shop_rent: "வாடகை கடை",
+                f_shop_lease: "லீஸ் கடை",
+                upModalTitle: "இலவசமாக சொத்தை பதிவேற்றவும்",
+                upModalSub: "விவரங்களை பூர்த்தி செய்யவும். WhatsApp மூலம் நேரடியாக பகிரப்படும்.",
+                lblUpType: "சொத்தின் வகை",
+                lblUpLoc: "மாவட்டம் & ஏரியா",
+                lblUpRent: "எதிர்பார்க்கும் வாடகை & முன்பணம் (Advance)",
+                lblUpSpecs: "படுக்கையறை & வசதிகள்",
+                lblUpExtra: "கூடுதல் தகவல்",
+                btnSubmitForm: "WhatsApp-ல் இலவசமாக சமர்ப்பிக்க"
+            },
+            en: {
+                topbarLeft: "🎉 100% Free Service • Zero Brokerage • 24/7 Support",
+                topbarRight: "Zero Commission for Both",
+                btnUpload: "+ Free Listing",
+                langBtn: "🌐 தமிழ்",
+                ownerText: "📢 Property Owners? List your property 100% Free!",
+                ownerBtn: "Add Free",
+                heroTitle: "Rent & Lease Houses & Shops",
+                heroDesc: "Direct connection with verified owners & tenants. Zero brokerage, honest guidance.",
+                areaPlaceholder: "Search area (e.g. Anna Nagar...)",
+                searchTxt: "Search",
+                listingsHeading: "Available Properties",
+                f_all: "All",
+                f_rent: "Rent House",
+                f_lease: "Lease House",
+                f_shop_rent: "Rent Shop",
+                f_shop_lease: "Lease Shop",
+                upModalTitle: "List Property for Free",
+                upModalSub: "Fill details. It will be shared directly via WhatsApp.",
+                lblUpType: "Property Type",
+                lblUpLoc: "District & Area",
+                lblUpRent: "Expected Rent & Advance",
+                lblUpSpecs: "BHK & Amenities",
+                lblUpExtra: "Additional Information",
+                btnSubmitForm: "Submit via WhatsApp"
+            }
+        };
+
+        // 2. Language Switcher (Crash-Proof)
+        function toggleLang() {
+            currentLang = (currentLang === 'ta') ? 'en' : 'ta';
+            const t = langData[currentLang];
+
+            document.getElementById('topbarLeft').innerText = t.topbarLeft;
+            document.getElementById('topbarRight').innerText = t.topbarRight;
+            document.getElementById('uploadBtn').innerText = t.btnUpload;
+            document.getElementById('langBtn').innerText = t.langBtn;
+            document.getElementById('ownerBannerText').innerText = t.ownerText;
+            document.getElementById('ownerBannerBtn').innerText = t.ownerBtn;
+            document.getElementById('heroTitle').innerText = t.heroTitle;
+            document.getElementById('heroDesc').innerText = t.heroDesc;
+            document.getElementById('areaInput').placeholder = t.areaPlaceholder;
+            document.getElementById('searchBtnTxt').innerText = t.searchTxt;
+            document.getElementById('listingsHeading').innerText = t.listingsHeading;
+            document.getElementById('upModalTitle').innerText = t.upModalTitle;
+            document.getElementById('upModalSub').innerText = t.upModalSub;
+            document.getElementById('lblUpType').innerText = t.lblUpType;
+            document.getElementById('lblUpLoc').innerText = t.lblUpLoc;
+            document.getElementById('lblUpRent').innerText = t.lblUpRent;
+            document.getElementById('lblUpSpecs').innerText = t.lblUpSpecs;
+            document.getElementById('lblUpExtra').innerText = t.lblUpExtra;
+            document.getElementById('btnSubmitForm').innerText = t.btnSubmitForm;
+
+            // Update filter bar names
+            const filters = document.querySelectorAll('.btn-filter');
+            filters.forEach(btn => {
+                const key = 'f_' + btn.getAttribute('data-filter').replace('-', '_');
+                if (t[key]) btn.innerText = t[key];
+            });
+
+            renderCards(getFilteredList());
+        }
+
+        // 3. Modal Controllers
+        const uploadModal = document.getElementById('uploadModal');
+        const detailsModal = document.getElementById('detailsModal');
+
+        function openUpload() { uploadModal.style.display = 'flex'; }
+        function closeUpload() { uploadModal.style.display = 'none'; }
+        function closeDetails() { detailsModal.style.display = 'none'; }
+
+        // 4. View Property Modal Loader
+        function showPropertyDetails(p) {
+            document.getElementById('detTitle').innerText = p.title || p.Title || 'Property';
+            document.getElementById('detLoc').innerText = "📍 " + (p.location || p.Location || 'Tamil Nadu');
+            document.getElementById('detPrice').innerText = p.price || p.Price || '';
+            document.getElementById('detAdv').innerText = p.advance || p.Advance || '-';
+            document.getElementById('detBHK').innerText = p.bhk || p.BHK || '-';
+            document.getElementById('detDesc').innerText = p.desc || p.Description || p.details || 'Good location with amenities.';
+            
+            const img = p.image || p.Image || p.images || p.Images || "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=600&q=80";
+            document.getElementById('detailImg').src = img.split(',')[0].trim();
+
+            const waMsg = encodeURIComponent(`வணக்கம் TN Rentals, இந்த வீட்டைப் பற்றி அறிய விரும்புகிறேன்:\nID: ${p.id || p.ID || ''}\n${p.title || p.Title || ''}\nஇடம்: ${p.location || p.Location || ''}`);
+            document.getElementById('detWhatsAppBtn').href = `https://wa.me/${WHATSAPP_PHONE}?text=${waMsg}`;
+
+            detailsModal.style.display = 'flex';
+        }
+
+        // 5. Filter & Search Logic
+        function getFilteredList() {
+            const district = (document.getElementById('districtSelect').value || '').toLowerCase().trim();
+            const area = (document.getElementById('areaInput').value || '').toLowerCase().trim();
+
+            return propertiesData.filter(item => {
+                const type = (item.type || item.Type || '').toLowerCase();
+                const loc = (item.location || item.Location || '').toLowerCase();
+                const title = (item.title || item.Title || '').toLowerCase();
+
+                let matchCategory = false;
+                if (activeCategory === 'all') matchCategory = true;
+                else if (activeCategory === 'rent') matchCategory = type.includes('rent') && !type.includes('shop');
+                else if (activeCategory === 'lease') matchCategory = type.includes('lease') && !type.includes('shop');
+                else if (activeCategory === 'shop-rent') matchCategory = type.includes('shop') && type.includes('rent');
+                else if (activeCategory === 'shop-lease') matchCategory = type.includes('shop') && type.includes('lease');
+
+                let matchDist = !district || loc.includes(district) || title.includes(district);
+                let matchArea = !area || loc.includes(area) || title.includes(area);
+
+                return matchCategory && matchDist && matchArea;
+            });
+        }
+
+        // 6. Render Cards to Grid
+        function renderCards(list) {
+            const listEl = document.getElementById('propertiesList');
+            const countEl = document.getElementById('propCount');
+            listEl.innerHTML = '';
+
+            countEl.innerText = `${list.length} சொத்துக்கள் (Properties)`;
+
+            if (list.length === 0) {
+                listEl.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 30px; color: #64748b;">
+                    எந்த விவரங்களும் கிடைக்கவில்லை (No matches found).
+                </div>`;
+                return;
+            }
+
+            list.forEach(item => {
+                const title = item.title || item.Title || 'House';
+                const loc = item.location || item.Location || 'Madurai';
+                const price = item.price || item.Price || '₹0';
+                const advance = item.advance || item.Advance || '₹0';
+                const type = item.type || item.Type || 'Rent';
+                const isLease = type.toLowerCase().includes('lease');
+                const img = (item.image || item.Image || item.images || item.Images || "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=600&q=80").split(',')[0].trim();
+
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-img-wrapper">
+                        <img src="${img}" alt="${title}" loading="lazy">
+                        <span class="tag-deal ${isLease ? 'lease' : ''}">${type}</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="price-row">
+                            <span class="price">${price}</span>
+                            <span class="deposit">Adv: ${advance}</span>
+                        </div>
+                        <h4 class="card-title">${title}</h4>
+                        <div class="location">📍 ${loc}</div>
+                        <div class="action-row">
+                            <button type="button" class="view-btn">விவரங்கள்</button>
+                            <a href="tel:+918610994817" class="btn-call-card">📞 Call</a>
+                            <a href="https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent('TN Rentals: ' + title + ' (' + loc + ') குறித்து அறிய விரும்புகிறேன்.')}" target="_blank" class="whatsapp-btn">WhatsApp</a>
+                        </div>
+                    </div>
+                `;
+
+                // Card Click & View Button Click opens details
+                card.querySelector('.card-img-wrapper').onclick = () => showPropertyDetails(item);
+                card.querySelector('.card-title').onclick = () => showPropertyDetails(item);
+                card.querySelector('.view-btn').onclick = () => showPropertyDetails(item);
+
+                listEl.appendChild(card);
+            });
+        }
+
+        // 7. Load Data from Sheet or Fallback
+        function initializeData() {
+            const loading = document.getElementById('loadingState');
+            const listEl = document.getElementById('propertiesList');
+
+            if (!SHEET_CSV_URL || SHEET_CSV_URL.includes("YOUR_GOOGLE_SHEET_CSV_URL_HERE")) {
+                propertiesData = defaultProperties;
+                if (loading) loading.style.display = 'none';
+                if (listEl) listEl.style.display = 'grid';
+                renderCards(propertiesData);
+                return;
+            }
+
+            if (typeof Papa !== 'undefined') {
+                Papa.parse(SHEET_CSV_URL, {
+                    download: true,
+                    header: true,
+                    skipEmptyLines: true,
+                    complete: function(res) {
+                        propertiesData = (res.data && res.data.length > 0) ? res.data : defaultProperties;
+                        if (loading) loading.style.display = 'none';
+                        if (listEl) listEl.style.display = 'grid';
+                        renderCards(propertiesData);
+                    },
+                    error: function() {
+                        propertiesData = defaultProperties;
+                        if (loading) loading.style.display = 'none';
+                        if (listEl) listEl.style.display = 'grid';
+                        renderCards(propertiesData);
+                    }
+                });
+            } else {
+                propertiesData = defaultProperties;
+                if (loading) loading.style.display = 'none';
+                if (listEl) listEl.style.display = 'grid';
+                renderCards(propertiesData);
+            }
+        }
+
+        // 8. Event Listeners Setup
+        document.addEventListener('DOMContentLoaded', () => {
+            // Button Listeners
+            document.getElementById('langBtn').addEventListener('click', toggleLang);
+            document.getElementById('uploadBtn').addEventListener('click', openUpload);
+            document.getElementById('ownerBannerBtn').addEventListener('click', openUpload);
+            document.getElementById('closeUploadModalBtn').addEventListener('click', closeUpload);
+            document.getElementById('closeDetailsModalBtn').addEventListener('click', closeDetails);
+
+            // Close modal when clicking outside box
+            window.addEventListener('click', (e) => {
+                if (e.target === uploadModal) closeUpload();
+                if (e.target === detailsModal) closeDetails();
+            });
+
+            // Search Bar triggers
+            document.getElementById('districtSelect').addEventListener('change', () => renderCards(getFilteredList()));
+            document.getElementById('areaInput').addEventListener('input', () => renderCards(getFilteredList()));
+            document.getElementById('searchSubmitBtn').addEventListener('click', () => renderCards(getFilteredList()));
+
+            // Category Filter Buttons
+            document.querySelectorAll('.btn-filter').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    activeCategory = this.getAttribute('data-filter');
+                    renderCards(getFilteredList());
+                });
+            });
+
+            // Free Upload Form Submission
+            document.getElementById('uploadForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const pType = document.getElementById('upPropType').value;
+                const loc = document.getElementById('upLocation').value;
+                const amt = document.getElementById('upAmount').value;
+                const specs = document.getElementById('upSpecs').value;
+                const details = document.getElementById('upDetails').value;
+
+                const text = `*இலவச சொத்து பதிவேற்றம் (New Free Listing)*%0A%0A` +
+                             `📌 *வகை:* ${encodeURIComponent(pType)}%0A` +
+                             `📍 *இடம்:* ${encodeURIComponent(loc)}%0A` +
+                             `💰 *வாடகை/அட்வான்ஸ்:* ${encodeURIComponent(amt)}%0A` +
+                             `🏠 *வசதிகள்:* ${encodeURIComponent(specs)}%0A` +
+                             `📝 *கூடுதல் தகவல்:* ${encodeURIComponent(details)}%0A%0A` +
+                             `_TN Rentals தளம் மூலம் அனுப்பப்பட்டது._`;
+
+                window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${text}`, '_blank');
+                closeUpload();
+                document.getElementById('uploadForm').reset();
+            });
+
+            // Initialize Properties
+            initializeData();
+        });
+    </script>
+</body>
+</html>
