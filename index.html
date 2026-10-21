@@ -7,21 +7,24 @@
     <meta name="description" content="Find verified rent house in Madurai, lease homes, and commercial shops. 100% Free & Zero Brokerage for both owners and tenants. Visit tnrental.in">
     <meta name="keywords" content="Madurai rent house, house for rent in Madurai, lease house Madurai, commercial shops for rent Madurai, zero brokerage rent Madurai, TN rentals">
     <meta name="google-site-verification" content="Db9vK6yljorC9fC08j7DZMAg9iJhNAnrMyJ8-fkLA7Q" />
+    
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+    
     <!-- PapaParse for Google Sheet CSV -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <!-- Pannellum 360 Viewer CSS & JS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css"/>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js"></script>
+
     <style>
-  .price, .advance-price, [class*="price"], [class*="rent"], [class*="advance"] {
-    white-space: nowrap !important;
-    letter-spacing: 0.8px !important;
-    display: inline-block !important;
-    word-spacing: 2px !important;
-  }
-  :root {
+        .price, .advance-price, [class*="price"], [class*="rent"], [class*="advance"] {
+            white-space: nowrap !important;
+            letter-spacing: 0.8px !important;
+            display: inline-block !important;
+            word-spacing: 2px !important;
+        }
+        :root {
             --primary: #0a1128;
             --brand: #1c3d5a;
             --accent: #c5a059;
@@ -42,6 +45,7 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Outfit', 'Noto Sans Tamil', sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -202,7 +206,6 @@
             margin: 0 auto;
         }
 
-        /* 100% Free Highlight Banner */
         .free-highlight-card {
             background: linear-gradient(135deg, #064e3b, #0f172a);
             border: 1px solid #10b981;
@@ -275,7 +278,6 @@
             cursor: pointer;
         }
 
-        /* Search Section */
         .search-container {
             max-width: 950px;
             background: #fff;
@@ -337,9 +339,7 @@
             gap: 6px;
             white-space: nowrap;
         }
-        .btn-search-trigger:hover {
-            background: var(--brand);
-        }
+        .btn-search-trigger:hover { background: var(--brand); }
 
         .filter-buttons {
             display: flex;
@@ -469,27 +469,10 @@
             animation: pulse-green 1.5s infinite;
         }
 
-        .pulse-dot-red {
-            width: 7px;
-            height: 7px;
-            background-color: #ef4444;
-            border-radius: 50%;
-            display: inline-block;
-        }
-
         @keyframes pulse-green {
-            0% {
-                transform: scale(0.95);
-                box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
-            }
-            70% {
-                transform: scale(1);
-                box-shadow: 0 0 0 6px rgba(74, 222, 128, 0);
-            }
-            100% {
-                transform: scale(0.95);
-                box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
-            }
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
         }
 
         .badge-pics {
@@ -566,6 +549,7 @@
             display: flex;
             gap: 6px;
             margin-bottom: 12px;
+            flex-wrap: wrap;
         }
         .pill-badge {
             background: #f1f5f9;
@@ -768,7 +752,6 @@
             color: #15803d;
         }
 
-        /* Updated Specs Box with Advance Highlight */
         .modal-specs-box {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
@@ -831,16 +814,8 @@
             border-radius: 4px;
             text-transform: uppercase;
         }
-        .yn-yes {
-            background: #dcfce7;
-            color: var(--yes-green);
-            border: 1px solid #86efac;
-        }
-        .yn-no {
-            background: #fee2e2;
-            color: var(--no-red);
-            border: 1px solid #fca5a5;
-        }
+        .yn-yes { background: #dcfce7; color: var(--yes-green); border: 1px solid #86efac; }
+        .yn-no { background: #fee2e2; color: var(--no-red); border: 1px solid #fca5a5; }
 
         .modal-desc-box {
             background: #f8fafc;
@@ -878,7 +853,6 @@
             gap: 6px;
         }
 
-        /* Free Promotion Section (Replacing Old Pricing Grid) */
         .pricing-section {
             background: #0f172a;
             color: #fff;
@@ -919,36 +893,6 @@
             border-radius: 8px;
             background: #f8fafc;
             border: 1px solid var(--card-border);
-        }
-
-        footer {
-            background: #060b18;
-            color: #cbd5e1;
-            padding: 40px 20px 75px;
-            border-top: 2px solid var(--accent);
-            font-size: 0.85rem;
-        }
-        .footer-grid {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 25px;
-            text-align: left;
-        }
-
-        .floating-action-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: #ffffff;
-            border-top: 1px solid var(--card-border);
-            padding: 8px 12px;
-            display: flex;
-            gap: 8px;
-            z-index: 1500;
-            box-shadow: 0 -4px 15px rgba(0,0,0,0.08);
         }
 
         #loadingState {
@@ -999,7 +943,6 @@
         <p data-i18n="hero_desc">உரிமையாளர் மற்றும் வாடகைதாரர் இருவருக்குமே முழு இலவசம். நேரடி தொடர்பு மற்றும் எளிய வழிகாட்டல்.</p>
     </section>
 
-    <!-- 100% Free Special Announcement Card -->
     <div class="free-highlight-card">
         <div class="free-badge-pill" data-i18n="free_pill">முழுக்க முழுக்க இலவசம்</div>
         <div class="free-highlight-title" data-i18n="free_title">உரிமையாளர் & வாடகைதாரர் இருவருக்குமே கமிஷன் கட்டணம் இல்லை!</div>
@@ -1015,47 +958,21 @@
         <div class="search-row">
             <select id="districtSelect" class="district-select" onchange="applyFilters()">
                 <option value="" data-i18n="opt_all_districts">📍 அனைத்து மாவட்டங்கள் (All Districts)</option>
-                <option value="madurai|மதுரை">மதுரை (Madurai)</option>
-                <option value="chennai|சென்னை">சென்னை (Chennai)</option>
-                <option value="coimbatore|கோயம்புத்தூர்|கோவை">கோயம்புத்தூர் (Coimbatore)</option>
-                <option value="tiruchirappalli|திருச்சிராப்பள்ளி|திருச்சி|trichy">திருச்சிராப்பள்ளி (Trichy)</option>
-                <option value="salem|சேலம்">சேலம் (Salem)</option>
-                <option value="tiruppur|திருப்பூர்">திருப்பூர் (Tiruppur)</option>
-                <option value="tirunelveli|திருநெல்வேலி|நெல்லை">திருநெல்வேலி (Tirunelveli)</option>
-                <option value="erode|ஈரோடு">ஈரோடு (Erode)</option>
-                <option value="vellore|வேலூர்">வேலூர் (Vellore)</option>
-                <option value="thanjavur|தஞ்சாவூர்|தஞ்சை">தஞ்சாவூர் (Thanjavur)</option>
-                <option value="dindigul|திண்டுக்கல்">திண்டுக்கல் (Dindigul)</option>
-                <option value="virudhunagar|விருதுநகர்">விருதுநகர் (Virudhunagar)</option>
-                <option value="thoothukudi|தூத்துக்குடி">தூத்துக்குடி (Thoothukudi)</option>
-                <option value="kanyakumari|கன்னியாகுமரி|நாகர்கோவில்">கன்னியாகுமரி (Kanyakumari)</option>
-                <option value="theni|தேனி">தேனி (Theni)</option>
-                <option value="sivaganga|சிவகங்கை">சிவகங்கை (Sivaganga)</option>
-                <option value="ramanathapuram|ராமநாதபுரம்">ராமநாதபுரம் (Ramanathapuram)</option>
-                <option value="tenkasi|தென்காசி">தென்காசி (Tenkasi)</option>
-                <option value="karur|கரூர்">கரூர் (Karur)</option>
-                <option value="namakkal|நாமக்கல்">நாமக்கல் (Namakkal)</option>
-                <option value="krishnagiri|கிருஷ்ணகிரி">கிருஷ்ணகிரி (Krishnagiri)</option>
-                <option value="dharmapuri|தர்மபுரி">தர்மபுரி (Dharmapuri)</option>
-                <option value="pudukkottai|புதுக்கோட்டை">புதுக்கோட்டை (Pudukkottai)</option>
-                <option value="ariyalur|அரியலூர்">அரியலூர் (Ariyalur)</option>
-                <option value="perambalur|பெரம்பலூர்">பெரம்பலூர் (Perambalur)</option>
-                <option value="nagapattinam|நாகப்பட்டினம்">நாகப்பட்டினம் (Nagapattinam)</option>
-                <option value="mayiladuthurai|மயிலாடுதுறை">மயிலாடுதுறை (Mayiladuthurai)</option>
-                <option value="tiruvarur|திருவாரூர்">திருவாரூர் (Tiruvarur)</option>
-                <option value="cuddalore|கடலூர்">கடலூர் (Cuddalore)</option>
-                <option value="villupuram|விழுப்புரம்">விழுப்புரம் (Villupuram)</option>
-                <option value="kallakurichi|கள்ளக்குறிச்சி">கள்ளக்குறிச்சி (Kallakurichi)</option>
-                <option value="tiruvannamalai|திருவண்ணாமலை">திருவண்ணாமலை (Tiruvannamalai)</option>
-                <option value="ranipet|ராணிப்பேட்டை">ராணிப்பேட்டை (Ranipet)</option>
-                <option value="tirupattur|திருப்பத்தூர்">திருப்பத்தூர் (Tirupattur)</option>
-                <option value="kanchipuram|காஞ்சிபுரம்">காஞ்சிபுரம் (Kanchipuram)</option>
-                <option value="chengalpattu|செங்கல்பட்டு">செங்கல்பட்டு (Chengalpattu)</option>
-                <option value="tiruvallur|திருவள்ளூர்">திருவள்ளூர் (Tiruvallur)</option>
-                <option value="nilgiris|நீலகிரி|ஊட்டி">நீலகிரி (Nilgiris)</option>
+                <option value="madurai">மதுரை (Madurai)</option>
+                <option value="chennai">சென்னை (Chennai)</option>
+                <option value="coimbatore">கோயம்புத்தூர் (Coimbatore)</option>
+                <option value="trichy">திருச்சிராப்பள்ளி (Trichy)</option>
+                <option value="salem">சேலம் (Salem)</option>
+                <option value="tiruppur">திருப்பூர் (Tiruppur)</option>
+                <option value="tirunelveli">திருநெல்வேலி (Tirunelveli)</option>
+                <option value="erode">ஈரோடு (Erode)</option>
+                <option value="vellore">வேலூர் (Vellore)</option>
+                <option value="dindigul">திண்டுக்கல் (Dindigul)</option>
+                <option value="theni">தேனி (Theni)</option>
+                <option value="virudhunagar">விருதுநகர் (Virudhunagar)</option>
             </select>
 
-            <input type="text" id="areaInput" class="search-input-box" placeholder="குறிப்பிட்ட ஏரியா (எ.கா: Anna Nagar, K.K. Nagar...)" onkeyup="if(event.key === 'Enter') applyFilters()">
+            <input type="text" id="areaInput" class="search-input-box" placeholder="குறிப்பிட்ட ஏரியா (எ.கா: Anna Nagar...)" onkeyup="applyFilters()">
 
             <button class="btn-search-trigger" onclick="applyFilters()">
                 🔍 <span data-i18n="btn_search_txt">தேட</span>
@@ -1082,7 +999,7 @@
         <div class="grid" id="propertiesList" style="display: none;"></div>
     </main>
 
-    <!-- Free Benefits Section (Commission Replaced) -->
+    <!-- Pricing / Zero Brokerage Section -->
     <section class="pricing-section">
         <h3 style="font-family: 'Cinzel', serif; font-size: 1.25rem; color: #4ade80;" data-i18n="free_sec_title">
             ஏன் எங்கள் தளம் 100% இலவசம்? (Zero Brokerage)
@@ -1108,7 +1025,7 @@
         </div>
     </section>
 
-    <!-- Why Choose Us -->
+    <!-- Trust Section -->
     <section class="trust-section">
         <div style="max-width: 1100px; margin: 0 auto; text-align: center;">
             <h3 style="font-family: 'Cinzel', serif; color: var(--primary); font-size: 1.2rem; margin-bottom: 18px;" data-i18n="why_title">
@@ -1134,7 +1051,7 @@
         </div>
     </section>
 
-    <!-- Details Modal with Live Status & Advance Highlights -->
+    <!-- Details Modal -->
     <div id="detailsModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeDetailsModal()">&times;</span>
@@ -1162,7 +1079,6 @@
                 <div class="modal-prop-price" id="detailPrice"></div>
             </div>
 
-            <!-- Specs Box with Advance Highlight -->
             <div class="modal-specs-box">
                 <div>
                     <span class="lbl" data-i18n="spec_lbl_advance">முன்பணம் (Advance)</span>
@@ -1214,52 +1130,3 @@
             <div style="display: flex; gap: 8px;">
                 <a href="tel:+918610994817" class="btn-call-card" style="flex: 1; padding: 12px; font-size: 0.9rem;" data-i18n="btn_call">
                     📞 அழைக்க
-                </a>
-                <button class="whatsapp-btn" style="flex: 1.2; padding: 12px; font-size: 0.9rem;" id="detailWhatsAppBtn">
-                    <svg class="wa-icon" viewBox="0 0 24 24"><path d="M12.031 2C6.511 2 2.016 6.477 2.016 11.976c0 1.761.46 3.483 1.332 5.003L2 22l5.176-1.338c1.466.797 3.123 1.218 4.855 1.218 5.52 0 10.016-4.477 10.016-9.976C22.047 6.477 17.551 2 12.031 2zm5.795 14.281c-.244.686-1.222 1.314-1.748 1.396-.48.074-.954.129-3.03-.686-2.525-.992-4.148-3.567-4.275-3.737-.123-.17-1.018-1.353-1.018-2.58 0-1.228.643-1.83.87-2.079.227-.249.5-.312.668-.312.167 0 .334.002.48.009.155.008.363-.059.567.433.213.513.727 1.77.79 1.9.064.129.108.281.022.451-.086.17-.129.278-.256.425-.128.148-.268.33-.383.444-.128.127-.26.265-.112.52.148.254.658 1.084 1.413 1.756.972.865 1.791 1.134 2.046 1.261.255.127.404.106.554-.064.15-.17.643-.746.814-1.002.17-.255.341-.213.576-.127.235.085 1.488.701 1.744.829.256.128.427.191.49.297.064.106.064.618-.18 1.304z"/></svg>
-                    WhatsApp
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Upload Modal -->
-    <div id="uploadModal" class="modal">
-        <div class="modal-content" style="max-width: 440px;">
-            <span class="close-btn" onclick="closeUploadModal()">&times;</span>
-            <h3 data-i18n="modal_title" style="font-size: 1.15rem; margin-bottom: 4px;">இலவசமாக சொத்தை பதிவேற்றவும்</h3>
-            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;" data-i18n="modal_sub">விவரங்களை உள்ளிடவும். வாட்ஸ்அப்பில் இருந்து அனுப்பப்படும்.</p>
-            
-            <form onsubmit="handleUploadSubmit(event)">
-                <div class="form-group">
-                    <label data-i18n="lbl_prop_type">சொத்தின் வகை</label>
-                    <select id="upPropType" required>
-                        <option value="House for Rent">வாடகை வீடு (House for Rent)</option>
-                        <option value="House for Lease">ஒத்தி/லீஸ் வீடு (House for Lease)</option>
-                        <option value="Shop for Rent">வாடகை கடை (Shop for Rent)</option>
-                        <option value="Shop for Lease">லீஸ் கடை (Shop for Lease)</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label data-i18n="lbl_location">மாவட்டம் & ஏரியா</label>
-                    <input type="text" id="upLocation" placeholder="Madurai, Anna Nagar..." required>
-                </div>
-
-                <div class="form-group">
-                    <label data-i18n="lbl_amount">எதிர்பார்க்கும் வாடகை & முன்பணம் (Advance)</label>
-                    <input type="text" id="upAmount" placeholder="வாடகை: ₹8,000, அட்வான்ஸ்: ₹40,000..." required>
-                </div>
-
-                <div class="form-group">
-                    <label data-i18n="lbl_specs_entry">படுக்கையறை, குளியலறை & பார்க்கிங் விவரம்</label>
-                    <input type="text" id="upSpecs" placeholder="2 BHK, Western Bath, Car/Bike Parking Yes, EV Socket Yes...">
-                </div>
-
-                <div class="form-group">
-                    <label data-i18n="lbl_details">கூடுதல் வசதிகள் & வீடியோ லிங்க்</label>
-                    <textarea id="upDetails" rows="2" placeholder="24/7 Water, Lift, YouTube video link..."></textarea>
-                </div>
-
-                <button type="submit" class="submit-upload-btn">
-                    <svg class="wa-icon" viewBox="0 0 24 24"><path d="M12.031 2C6.511 2 2.016 6.477 2.016 11.976c0 1.761.46 3.483 1.332 5.003L2 22l5.176-1.338c1.466.797 3.123 1.218 4.855 1.218 5.52 0 10.016-4.477 10.016-9.976C22.047 6.477 17.551 2 12.031 2zm5.795 14.281c-.244.686-1.222 1.314-1.748 1.396-.48.074-.954.129-3.03-.686-2.525-.992-4.148-3.567-4.275-3.737-.123-.17-1.018-1.353-1.018-2.58 0-1.228.643-1.83.87-2.079.227-.249.5-.312.668-.312.167 0 .334.002.48.009.155.008.363-.059.567.433.213.513.727 1.77.79 1.9.064.129.108.281.022.451-.086.17-.129.278-.256.425-.128.148-.268.33-.383.444-.128.127-.26.265-.112.52.148.254.658 1.084 1.413 1.756.972.865 1.791 1.134 2.046 1.261.255.127.404.106.554-.0
