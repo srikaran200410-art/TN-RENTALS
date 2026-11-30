@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>TN Rentals Madurai | நம்ம மதுரை வாடகை & லீஸ் வீடுகள்</title>
-    <meta name="description" content="நம்ம மதுரைக்கான பிரத்யேக வாடகை & லீஸ் வீடுகள் மற்றும் கடைகள். மிகக் குறைந்த சர்வீஸ் கட்டணம்: வாடகை 9.9% | லீஸ் 1% மட்டுமே.">
+    <title>TN Rentals Madurai | மதுரை வாடகை & லீஸ் வீடுகள்</title>
+    <meta name="description" content="மதுரையில் வாடகை & லீஸ் வீடுகள் மற்றும் கடைகள். நேரடி உரிமையாளர்கள். வாடகை: 9.9% | லீஸ்: 1% கட்டணம்.">
 
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Outfit:wght@400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -18,14 +18,11 @@
             --brand: #1c3d5a;
             --accent: #c5a059;
             --whatsapp: #25d366;
-            --whatsapp-dark: #1eb857;
             --bg-light: #f8fafc;
             --text-dark: #0f172a;
             --text-muted: #64748b;
             --card-border: #e2e8f0;
             --lease-color: #6366f1;
-            --yes-green: #15803d;
-            --no-red: #b91c1c;
         }
 
         * {
@@ -39,37 +36,14 @@
         body {
             background-color: var(--bg-light);
             color: var(--text-dark);
-            line-height: 1.6;
+            line-height: 1.5;
             overflow-x: hidden;
-        }
-
-        /* Top Notification Bar */
-        .topbar {
-            background: #060b18;
-            color: #e2e8f0;
-            padding: 8px 4%;
-            font-size: 0.78rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(197, 160, 89, 0.35);
-            flex-wrap: wrap;
-            gap: 4px;
-        }
-        .topbar-highlight {
-            background: rgba(251, 191, 36, 0.18);
-            border: 1px solid #fbbf24;
-            color: #fde68a;
-            padding: 2px 8px;
-            border-radius: 6px;
-            font-weight: 800;
-            font-size: 0.8rem;
         }
 
         /* Navigation Bar */
         nav {
             background: #ffffff;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
             padding: 10px 4%;
             display: flex;
             justify-content: space-between;
@@ -89,9 +63,9 @@
         }
 
         .brand-logo-icon {
-            width: 36px;
-            height: 36px;
-            min-width: 36px;
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
             background: linear-gradient(135deg, #0a1128, #1c3d5a);
             border: 1.5px solid var(--accent);
             border-radius: 6px;
@@ -101,25 +75,24 @@
         }
 
         .brand-logo-icon svg {
-            width: 19px;
-            height: 19px;
+            width: 18px;
+            height: 18px;
             fill: var(--accent);
         }
 
         .brand-name {
             font-family: 'Cinzel', serif;
-            font-size: 0.96rem;
+            font-size: 0.95rem;
             font-weight: 800;
             color: var(--primary);
             line-height: 1.1;
         }
         .brand-name span { color: var(--accent); }
         .brand-sub {
-            font-size: 0.65rem;
+            font-size: 0.62rem;
             font-weight: 800;
             color: #b45309;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
+            letter-spacing: 0.4px;
         }
 
         .nav-actions {
@@ -136,217 +109,95 @@
             font-weight: 700;
             font-size: 0.78rem;
             cursor: pointer;
-            border: 1px solid #22c55e;
+            border: none;
             white-space: nowrap;
-            outline: none;
-            touch-action: manipulation;
         }
-        .btn-upload:active { transform: scale(0.97); }
 
         .lang-switch-btn {
             background: #f1f5f9;
             border: 1px solid var(--card-border);
-            padding: 7px 12px;
+            padding: 7px 11px;
             border-radius: 20px;
             font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
             color: var(--primary);
             white-space: nowrap;
-            outline: none;
-            touch-action: manipulation;
         }
-        .lang-switch-btn:active { background: #e2e8f0; }
 
-        /* Owner Notice Bar */
-        .owner-banner {
-            background: linear-gradient(90deg, #1e293b, #0f172a);
-            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+        /* Clean & Compact Hero Section */
+        .hero {
+            background: linear-gradient(180deg, #0a1128 0%, #162447 100%);
             color: #fff;
-            padding: 9px 16px;
+            padding: 22px 16px 32px;
             text-align: center;
-            font-size: 0.82rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
         }
-        .owner-banner button {
-            background: #22c55e;
-            color: #ffffff;
-            border: none;
-            padding: 6px 14px;
-            border-radius: 4px;
+        .madurai-badge {
+            display: inline-block;
+            background: rgba(197, 160, 89, 0.2);
+            border: 1px solid var(--accent);
+            color: #fde68a;
             font-size: 0.75rem;
             font-weight: 700;
-            cursor: pointer;
-            touch-action: manipulation;
-        }
-
-        /* Hero Header - Madurai Landmarks & Highlighted Low Fees */
-        .hero {
-            background: linear-gradient(180deg, rgba(10, 17, 40, 0.9) 0%, rgba(10, 17, 40, 0.98) 100%), 
-                        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;
-            color: #fff;
-            padding: 26px 14px 36px;
-            text-align: center;
-        }
-        .madurai-trust-pill {
-            display: inline-block;
-            background: linear-gradient(90deg, rgba(197, 160, 89, 0.25), rgba(197, 160, 89, 0.15));
-            border: 1.5px solid var(--accent);
-            color: #fde68a;
-            font-size: 0.78rem;
-            font-weight: 800;
-            padding: 5px 14px;
-            border-radius: 25px;
-            margin-bottom: 10px;
-            letter-spacing: 0.3px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 8px;
         }
         .hero h1 {
-            font-size: 1.38rem;
+            font-size: 1.32rem;
             font-weight: 800;
-            line-height: 1.35;
-            margin-bottom: 8px;
+            line-height: 1.3;
+            margin-bottom: 14px;
             color: #ffffff;
         }
-        .hero h1 span {
-            color: #fbbf24;
-        }
-        .hero p {
-            color: #cbd5e1;
-            font-size: 0.85rem;
-            max-width: 640px;
-            margin: 0 auto 14px;
-        }
 
-        /* BIG HIGHLIGHTED FEE BANNER ON FRONT SCREEN */
-        .fee-highlight-box {
-            max-width: 680px;
-            margin: 0 auto 16px;
-            background: linear-gradient(135deg, rgba(22, 163, 74, 0.22), rgba(245, 158, 11, 0.22));
-            border: 2px solid #fbbf24;
-            border-radius: 14px;
-            padding: 12px 14px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-        }
-        .fee-highlight-title {
-            font-size: 0.76rem;
-            font-weight: 800;
-            color: #4ade80;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 8px;
-        }
-        .fee-split {
+        /* Compact Highlighted Fee Strip */
+        .fee-strip {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
+            max-width: 520px;
+            margin: 0 auto;
         }
-        .fee-pill {
-            background: rgba(10, 17, 40, 0.88);
-            border: 1.5px solid rgba(251, 191, 36, 0.6);
+        .fee-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid #fbbf24;
             border-radius: 10px;
             padding: 10px 8px;
             text-align: center;
         }
-        .fee-pill.lease-pill {
+        .fee-card.lease {
             border-color: #4ade80;
         }
-        .fee-big-num {
+        .fee-num {
             display: block;
-            font-size: 1.75rem;
+            font-size: 1.65rem;
             font-weight: 900;
             line-height: 1.1;
             color: #fbbf24;
-            margin-bottom: 2px;
         }
-        .fee-pill.lease-pill .fee-big-num {
+        .fee-card.lease .fee-num {
             color: #4ade80;
         }
-        .fee-label {
-            font-size: 0.78rem;
+        .fee-txt {
+            display: block;
+            font-size: 0.76rem;
             font-weight: 700;
-            color: #ffffff;
-            display: block;
-        }
-        .fee-sub {
-            font-size: 0.67rem;
-            color: #cbd5e1;
-            display: block;
-            margin-top: 2px;
-        }
-
-        /* Madurai 3 Iconic Landmarks Showcase on Front Screen */
-        .landmarks-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            max-width: 780px;
-            margin: 0 auto 14px;
-        }
-        .landmark-card {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(197, 160, 89, 0.45);
-            border-radius: 10px;
-            padding: 9px 6px;
-            text-align: center;
-            cursor: pointer;
-            transition: transform 0.15s ease, background 0.15s ease;
-        }
-        .landmark-card:active {
-            transform: scale(0.97);
-            background: rgba(197, 160, 89, 0.2);
-        }
-        .landmark-icon {
-            font-size: 1.4rem;
-            display: block;
-            margin-bottom: 3px;
-        }
-        .landmark-name {
-            font-size: 0.74rem;
-            font-weight: 800;
-            color: #fde68a;
-            line-height: 1.25;
-            margin-bottom: 2px;
-        }
-        .landmark-area {
-            font-size: 0.65rem;
-            color: #cbd5e1;
-            line-height: 1.2;
-        }
-
-        /* Trust Badges Row on Front Screen */
-        .trust-strip {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 7px;
-            max-width: 780px;
-            margin: 0 auto;
-        }
-        .trust-chip {
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.16);
             color: #f8fafc;
-            font-size: 0.73rem;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 8px;
+            margin-top: 2px;
         }
 
         /* Filter & Search Bar Area */
         .search-container {
-            max-width: 950px;
+            max-width: 900px;
             background: #ffffff;
             padding: 14px;
             border-radius: 12px;
-            margin: -18px auto 20px;
-            box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+            margin: -18px auto 18px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
             border: 1px solid var(--card-border);
             width: 92%;
             position: relative;
@@ -363,13 +214,13 @@
             padding: 10px 12px;
             border: 1.5px solid var(--card-border);
             border-radius: 8px;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             outline: none;
         }
 
         .district-select {
             flex: 1.2;
-            min-width: 160px;
+            min-width: 150px;
             background: #f8fafc;
             color: var(--text-dark);
             font-weight: 600;
@@ -377,19 +228,18 @@
 
         .search-input-box {
             flex: 2;
-            min-width: 170px;
+            min-width: 160px;
         }
 
         .btn-search-trigger {
             background: var(--primary);
             color: #fff;
             border: 1px solid var(--accent);
-            padding: 10px 18px;
+            padding: 10px 16px;
             border-radius: 8px;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 700;
             cursor: pointer;
-            touch-action: manipulation;
         }
 
         .filter-buttons {
@@ -399,15 +249,14 @@
         }
 
         .btn-filter {
-            padding: 7px 12px;
+            padding: 6px 11px;
             border: 1px solid var(--card-border);
             background: #f8fafc;
             border-radius: 6px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
             color: var(--text-dark);
             cursor: pointer;
-            touch-action: manipulation;
         }
 
         .btn-filter.active {
@@ -427,11 +276,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .section-header h2 { 
-            font-size: 1.2rem; 
+            font-size: 1.15rem; 
             font-weight: 800;
             color: var(--primary);
         }
@@ -439,7 +288,7 @@
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-            gap: 18px;
+            gap: 16px;
         }
 
         .card {
@@ -455,7 +304,7 @@
 
         .card-img-wrapper {
             position: relative;
-            height: 190px;
+            height: 185px;
             width: 100%;
             background: #cbd5e1;
         }
@@ -612,83 +461,35 @@
             border-radius: 6px;
         }
 
-        /* How It Works Section */
-        .how-section {
-            max-width: 1100px;
-            margin: 10px auto 0;
-            padding: 20px 16px;
-        }
-        .how-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 14px;
-        }
-        .how-card {
-            background: #ffffff;
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            padding: 16px;
-            text-align: center;
-        }
-        .how-step {
-            display: inline-block;
-            background: var(--primary);
-            color: var(--accent);
-            font-weight: 800;
-            font-size: 0.75rem;
-            padding: 3px 10px;
-            border-radius: 12px;
-            margin-bottom: 6px;
-        }
-        .how-card h4 {
-            font-size: 0.95rem;
-            color: var(--primary);
-            margin-bottom: 4px;
-        }
-        .how-card p {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-        }
-
         /* Footer */
         .site-footer {
             background: #0a1128;
             color: #cbd5e1;
-            padding: 32px 16px 75px;
+            padding: 26px 16px 70px;
             margin-top: 25px;
             border-top: 3px solid var(--accent);
             text-align: center;
         }
         .footer-inner {
-            max-width: 900px;
+            max-width: 800px;
             margin: 0 auto;
         }
         .footer-brand {
             color: #ffffff;
             font-family: 'Cinzel', serif;
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             font-weight: 800;
             margin-bottom: 6px;
         }
         .footer-brand span { color: var(--accent); }
-        .footer-sub {
+        .footer-info {
             font-size: 0.82rem;
-            max-width: 520px;
-            margin: 0 auto 16px;
             color: #94a3b8;
-        }
-        .footer-charge-box {
-            background: rgba(255,255,255,0.06);
-            padding: 14px;
-            border-radius: 10px;
-            max-width: 480px;
-            margin: 0 auto 16px;
-            font-size: 0.85rem;
-            border: 1.5px solid #fbbf24;
+            margin-bottom: 12px;
         }
         .footer-contact {
             font-size: 0.88rem;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .footer-contact a {
             color: #ffffff;
@@ -696,17 +497,17 @@
             text-decoration: none;
         }
         .footer-copy {
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             color: #64748b;
             border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 12px;
+            padding-top: 10px;
         }
 
         /* Floating WhatsApp Button */
         .floating-wa {
             position: fixed;
-            bottom: 18px;
-            right: 18px;
+            bottom: 16px;
+            right: 16px;
             background: var(--whatsapp);
             color: #ffffff;
             padding: 11px 16px;
@@ -756,7 +557,6 @@
             cursor: pointer;
             color: #64748b;
             padding: 4px 8px;
-            touch-action: manipulation;
         }
 
         .form-group { margin-bottom: 12px; }
@@ -780,24 +580,10 @@
             border: none;
             cursor: pointer;
             font-size: 0.92rem;
-            touch-action: manipulation;
-        }
-
-        #loadingState {
-            text-align: center;
-            padding: 30px 10px;
-            color: var(--text-muted);
-            font-size: 0.95rem;
         }
     </style>
 </head>
 <body>
-
-    <!-- Top Bar -->
-    <div class="topbar">
-        <div id="topbarLeft">🏛️ நம்ம மதுரைக்கான நம்பகமான வாடகை & லீஸ் தளம்</div>
-        <div><span class="topbar-highlight" id="topbarRight">🔥 மிகக் குறைந்த கட்டணம்: வாடகை 9.9% | லீஸ் 1%</span></div>
-    </div>
 
     <!-- Navigation -->
     <nav>
@@ -807,93 +593,55 @@
             </div>
             <div style="display:flex; flex-direction:column;">
                 <div class="brand-name">TN <span>RENTALS</span></div>
-                <div class="brand-sub">MADURAI • 9.9% & 1% ONLY</div>
+                <div class="brand-sub">MADURAI</div>
             </div>
         </div>
 
         <div class="nav-actions">
-            <button type="button" class="btn-upload" id="uploadBtn">+ வீட்டை பதிவேற்றம்</button>
+            <button type="button" class="btn-upload" id="uploadBtn">+ இலவச பதிவேற்றம்</button>
             <button type="button" class="lang-switch-btn" id="langBtn">🌐 EN</button>
         </div>
     </nav>
 
-    <!-- Owner Notice Banner -->
-    <div class="owner-banner">
-        <span id="ownerBannerText">📢 மதுரை வீட்டு உரிமையாளர்களா? உங்கள் வீட்டை இலவசமாகப் பதிவிடுங்கள்!</span>
-        <button type="button" id="ownerBannerBtn">இலவசமாக சேர்க்க</button>
-    </div>
-
-    <!-- Hero Header (Madurai Landmarks + Big Fee Highlight) -->
+    <!-- Simple & Clean Hero Section -->
     <section class="hero">
-        <div class="madurai-trust-pill" id="heroBadge">🏛️ நம்ம மதுரை மக்களுக்கான பிரத்யேக வீடு & கடை தளம்</div>
-        <h1 id="heroTitle">மதுரையில் வீடு & கடை தேடுகிறீர்களா? <span>நேரடி உரிமையாளர்களுடன்</span> இணையுங்கள்!</h1>
-        <p id="heroDesc">மீனாட்சி அம்மன் கோவில், புதூர் தேவாலயம், கோரிப்பாளையம் தர்கா உள்ளிட்ட மதுரையின் அனைத்து பகுதிகளிலும் சரிபார்க்கப்பட்ட வீடுகள்.</p>
+        <div class="madurai-badge" id="heroBadge">📍 மதுரை வாடகை & லீஸ் தளம்</div>
+        <h1 id="heroTitle">மதுரையில் நேரடி உரிமையாளர் வீடுகள் & கடைகள்</h1>
 
-        <!-- BIG HIGHLIGHTED FEE BOX -->
-        <div class="fee-highlight-box">
-            <div class="fee-highlight-title" id="feeBoxTitle">✨ பொதுமக்களுக்கு மிகக் குறைந்த சர்வீஸ் கட்டணம் மட்டுமே ✨</div>
-            <div class="fee-split">
-                <div class="fee-pill">
-                    <span class="fee-big-num">9.9%</span>
-                    <span class="fee-label" id="feeRentLbl">வாடகை வீடு & கடை</span>
-                    <span class="fee-sub" id="feeRentSub">மாத வாடகையில் 9.9% மட்டுமே</span>
-                </div>
-                <div class="fee-pill lease-pill">
-                    <span class="fee-big-num">1%</span>
-                    <span class="fee-label" id="feeLeaseLbl">லீஸ் / ஒத்தி வீடு & கடை</span>
-                    <span class="fee-sub" id="feeLeaseSub">லீஸ் தொகையில் 1% மட்டுமே</span>
-                </div>
+        <div class="fee-strip">
+            <div class="fee-card">
+                <span class="fee-num">9.9%</span>
+                <span class="fee-txt" id="feeRentLbl">வாடகை கட்டணம்</span>
             </div>
-        </div>
-
-        <!-- 3 Iconic Madurai Landmarks Cards -->
-        <div class="landmarks-grid">
-            <div class="landmark-card" onclick="selectLandmarkArea('simmakkal')">
-                <span class="landmark-icon">🛕</span>
-                <div class="landmark-name" id="lm1Title">மீனாட்சி அம்மன் கோவில்</div>
-                <div class="landmark-area" id="lm1Sub">மத்திய மதுரை பகுதிகள்</div>
+            <div class="fee-card lease">
+                <span class="fee-num">1%</span>
+                <span class="fee-txt" id="feeLeaseLbl">லீஸ் கட்டணம்</span>
             </div>
-            <div class="landmark-card" onclick="selectLandmarkArea('pudur')">
-                <span class="landmark-icon">⛪</span>
-                <div class="landmark-name" id="lm2Title">புதூர் தேவாலயம்</div>
-                <div class="landmark-area" id="lm2Sub">கே.புதூர் & சுற்றுவட்டாரம்</div>
-            </div>
-            <div class="landmark-card" onclick="selectLandmarkArea('goripalayam')">
-                <span class="landmark-icon">🕌</span>
-                <div class="landmark-name" id="lm3Title">கோரிப்பாளையம் தர்கா</div>
-                <div class="landmark-area" id="lm3Sub">கோரிப்பாளையம் & அண்ணா நகர்</div>
-            </div>
-        </div>
-        
-        <div class="trust-strip">
-            <div class="trust-chip" id="trustChip1">✅ 100% நேரடி உரிமையாளர்கள்</div>
-            <div class="trust-chip" id="trustChip2">🔍 மதுரையில் சரிபார்க்கப்பட்ட வீடுகள்</div>
-            <div class="trust-chip" id="trustChip3">🆓 வீட்டு உரிமையாளர்களுக்கு இலவசம்</div>
         </div>
     </section>
 
-    <!-- Search & Filter Controls (Madurai Only) -->
+    <!-- Search & Filter Controls -->
     <div class="search-container">
         <div class="search-row">
             <select id="maduraiAreaSelect" class="district-select">
-                <option value="">📍 மதுரை - அனைத்து ஏரியாக்களும் (All Madurai Areas)</option>
+                <option value="">📍 மதுரை - அனைத்து ஏரியாக்களும்</option>
                 <option value="anna nagar">அண்ணா நகர் (Anna Nagar)</option>
                 <option value="kk nagar">கே.கே. நகர் (K.K. Nagar)</option>
                 <option value="gomathipuram">கோமதிபுரம் (Gomathipuram)</option>
                 <option value="karuppayurani">கருப்பாயூரணி (Karuppayurani)</option>
                 <option value="pudur">கே.புதூர் (K. Pudur)</option>
                 <option value="goripalayam">கோரிப்பாளையம் (Goripalayam)</option>
-                <option value="simmakkal">சிம்மக்கல் / கோவில் பகுதி (Simmakkal / Temple Area)</option>
+                <option value="simmakkal">சிம்மக்கல் (Simmakkal)</option>
                 <option value="thirunagar">திருநகர் (Thirunagar)</option>
                 <option value="mattuthavani">மாட்டுத்தாவணி (Mattuthavani)</option>
                 <option value="teppakulam">தெப்பக்குளம் (Teppakulam)</option>
-                <option value="alagar kovil">அழகர் கோவில் ரோடு (Alagar Kovil Rd)</option>
+                <option value="alagar kovil">அழகர் கோவில் ரோடு</option>
                 <option value="arapalayam">ஆரப்பாளையம் (Arapalayam)</option>
                 <option value="ss colony">எஸ்.எஸ். காலனி (SS Colony)</option>
                 <option value="villapuram">வில்லாபுரம் (Villapuram)</option>
             </select>
 
-            <input type="text" id="areaInput" class="search-input-box" placeholder="மதுரை ஏரியா தேடுக (எ.கா: கோமதிபுரம், புதூர், Anna Nagar...)">
+            <input type="text" id="areaInput" class="search-input-box" placeholder="ஏரியா தேடுக (எ.கா: கோமதிபுரம்...)">
 
             <button type="button" class="btn-search-trigger" id="searchSubmitBtn">🔍 <span id="searchBtnTxt">தேட</span></button>
         </div>
@@ -911,58 +659,24 @@
     <main class="main-container" id="listingsSection">
         <div class="section-header">
             <h2 id="listingsHeading">மதுரையில் கிடைக்கும் சொத்துக்கள்</h2>
-            <span id="propCount" style="color: var(--text-muted); font-size: 0.85rem;">ஏற்றப்படுகிறது...</span>
+            <span id="propCount" style="color: var(--text-muted); font-size: 0.85rem;"></span>
         </div>
 
-        <div id="loadingState">🔄 மதுரை வீடுகளின் விவரங்கள் ஏற்றப்படுகின்றன...</div>
-        <div class="grid" id="propertiesList" style="display: none;"></div>
+        <div class="grid" id="propertiesList"></div>
     </main>
 
-    <!-- How It Works Section -->
-    <section class="how-section">
-        <div class="section-header">
-            <h2 id="howHeading">எப்படிச் செயல்படுகிறது?</h2>
-        </div>
-        <div class="how-grid">
-            <div class="how-card">
-                <span class="how-step">படி 1 / STEP 1</span>
-                <h4 id="how1Title">மதுரையில் வீடு அல்லது கடையைத் தேர்ந்தெடுக்கவும்</h4>
-                <p id="how1Desc">உங்களுக்கு விருப்பமான மதுரை ஏரியாவைத் தேடி பிடித்த வீட்டைத் தேர்வு செய்யுங்கள்.</p>
-            </div>
-            <div class="how-card">
-                <span class="how-step">படி 2 / STEP 2</span>
-                <h4 id="how2Title">நேரடியாகப் பார்த்து உறுதி செய்யவும்</h4>
-                <p id="how2Desc">WhatsApp அல்லது Call மூலம் தொடர்பு கொண்டு வீட்டை நேரில் சென்று பாருங்கள்.</p>
-            </div>
-            <div class="how-card">
-                <span class="how-step">படி 3 / STEP 3</span>
-                <h4 id="how3Title">மிகக் குறைந்த சர்வீஸ் கட்டணம்</h4>
-                <p id="how3Desc">வீடு முடிவான பிறகு வாடகைக்கு <strong>9.9%</strong> அல்லது லீஸுக்கு <strong>1%</strong> மட்டும் செலுத்தினால் போதும்.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
+    <!-- Simple Footer -->
     <footer class="site-footer">
         <div class="footer-inner">
             <div class="footer-brand">TN <span>RENTALS</span> • MADURAI</div>
-            <p class="footer-sub" id="footerSub">மீனாட்சி அம்மன் கோவில், புதூர் தேவாலயம், கோரிப்பாளையம் தர்கா உள்ளிட்ட நம்ம மதுரை மக்களுக்கான நம்பகமான தளம்.</p>
-            
-            <div class="footer-charge-box">
-                <div style="color: #fde68a; font-weight: 800; margin-bottom: 6px;" id="footerChargeTitle">மிகக் குறைந்த சர்வீஸ் கட்டணம்:</div>
-                <div id="footerChargeRates" style="font-size: 1rem;">
-                    🏠 வாடகை (Rent): <strong style="color:#fbbf24; font-size:1.15rem;">9.9%</strong> &nbsp;|&nbsp; 
-                    🔑 லீஸ் (Lease): <strong style="color:#4ade80; font-size:1.15rem;">1%</strong>
-                </div>
-                <div style="color: #4ade80; font-size: 0.78rem; margin-top: 6px;" id="footerOwnerFree">*மதுரை வீட்டு உரிமையாளர்களுக்கு பதிவேற்றம் முற்றிலும் இலவசம்</div>
-            </div>
+            <p class="footer-info" id="footerSub">வாடகை: 9.9% | லீஸ்: 1% • உரிமையாளர்களுக்கு பதிவேற்றம் இலவசம்</p>
 
             <div class="footer-contact">
                 📞 <span id="footerCallLabel">தொடர்புக்கு:</span> <a href="tel:+918610994817">+91 86109 94817</a>
             </div>
 
             <div class="footer-copy">
-                © 2026 TN Rentals Madurai (tnrental.in). அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.
+                © 2026 TN Rentals Madurai (tnrental.in)
             </div>
         </div>
     </footer>
@@ -977,27 +691,507 @@
         <div class="modal-content">
             <span class="close-btn" id="closeUploadModalBtn">&times;</span>
             <h3 id="upModalTitle" style="font-size: 1.15rem; margin-bottom: 4px;">மதுரை சொத்தை பதிவேற்றவும் (இலவசம்)</h3>
-            <p id="upModalSub" style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">விவரங்களை பூர்த்தி செய்யவும். WhatsApp மூலம் நேரடியாக பகிரப்படும்.</p>
+            <p id="upModalSub" style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">விவரங்களை பூர்த்தி செய்யவும். WhatsApp மூலம் பகிரப்படும்.</p>
             
             <form id="uploadForm">
                 <div class="form-group">
                     <label id="lblUpType">சொத்தின் வகை</label>
                     <select id="upPropType" required>
                         <option value="House for Rent">வாடகை வீடு (House for Rent)</option>
-                        <option value="House for Lease">ஒத்தி/லீஸ் வீடு (House for Lease)</option>
+                        <option value="House for Lease">லீஸ் வீடு (House for Lease)</option>
                         <option value="Shop for Rent">வாடகை கடை (Shop for Rent)</option>
                         <option value="Shop for Lease">லீஸ் கடை (Shop for Lease)</option>
                     </select>
                 </div>
 
                 <div class="form-group">
-                    <label id="lblUpLoc">மதுரை ஏரியா (Madurai Area)</label>
-                    <input type="text" id="upLocation" placeholder="உதாரணம்: Anna Nagar, K.Pudur, Goripalayam, Madurai..." required>
+                    <label id="lblUpLoc">மதுரை ஏரியா</label>
+                    <input type="text" id="upLocation" placeholder="உதாரணம்: Anna Nagar, Gomathipuram..." required>
                 </div>
 
                 <div class="form-group">
-                    <label id="lblUpRent">எதிர்பார்க்கும் வாடகை & முன்பணம் (Advance)</label>
+                    <label id="lblUpRent">வாடகை & அட்வான்ஸ்</label>
                     <input type="text" id="upAmount" placeholder="வாடகை: ₹8,000, அட்வான்ஸ்: ₹40,000..." required>
                 </div>
 
                 <div class="form-group">
+                    <label id="lblUpSpecs">படுக்கையறை & வசதிகள்</label>
+                    <input type="text" id="upSpecs" placeholder="2 BHK, Parking, 1st Floor...">
+                </div>
+
+                <div class="form-group">
+                    <label id="lblUpExtra">கூடுதல் தகவல்</label>
+                    <textarea id="upDetails" rows="2" placeholder="24/7 Water..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-upload-btn" id="btnSubmitForm">WhatsApp-ல் சமர்ப்பிக்க</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Property Details Modal -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeDetailsModalBtn">&times;</span>
+            
+            <div style="height: 210px; width:100%; border-radius: 8px; overflow:hidden; background:#000; margin-bottom:12px;">
+                <img id="detailImg" src="" alt="Property" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; gap:8px;">
+                <div>
+                    <h3 id="detTitle" style="font-size:1.15rem; color:var(--primary);"></h3>
+                    <p id="detLoc" style="font-size:0.85rem; color:var(--text-muted);"></p>
+                </div>
+                <div id="detPrice" style="font-size:1.15rem; font-weight:800; color:#15803d; white-space:nowrap;"></div>
+            </div>
+
+            <div style="background:#f8fafc; border:1px solid var(--card-border); padding:10px; border-radius:8px; margin-bottom:12px; font-size:0.82rem; line-height:1.6;">
+                <div><strong>Advance / Lease Amount:</strong> <span id="detAdv">-</span></div>
+                <div style="margin-top:4px;"><strong>Details:</strong> <span id="detDesc">-</span></div>
+                <div id="detSpecsGrid" class="spec-grid"></div>
+            </div>
+
+            <div style="display:flex; gap:8px;">
+                <a href="tel:+918610994817" class="btn-call-card" style="flex:1; padding:11px;">📞 Call</a>
+                <a href="#" id="detWhatsAppBtn" target="_blank" class="whatsapp-btn" style="flex:1.2; padding:11px;">WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT LOGIC -->
+    <script>
+        const WHATSAPP_PHONE = "918610994817";
+        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1X2Og4-ZDosVVGj50VQoOXcrFjR4k-8a7zh6y-Pgec9w/gviz/tq?tqx=out:csv&sheet=Sheet1";
+
+        let currentLang = 'ta';
+        let activeCategory = 'all';
+
+        // Instant Backup Data so properties appear immediately without waiting
+        const backupProperties = [
+            {
+                id: "prop-101",
+                category: "rent",
+                titleTa: "2 BHK தனித்த வீடு",
+                titleEn: "2 BHK Independent House",
+                priceTa: "₹10,000 / மாதம்",
+                priceEn: "₹10,000 / month",
+                advanceTa: "50,000",
+                advanceEn: "50,000",
+                locTa: "கோமதிபுரம், மதுரை",
+                locEn: "Gomathipuram, Madurai",
+                descTa: "முதல் தளம், கார் பார்க்கிங், 24 மணி நேர தண்ணீர் வசதி உண்டு.",
+                descEn: "First floor, car parking, 24/7 water supply available.",
+                features: "🚗 கார் பார்க்கிங், 💧 24/7 தண்ணீர், 👨‍👩‍👧 குடும்பம் மட்டும்",
+                sqft: "900",
+                bathrooms: "2",
+                "car parking": "no",
+                "bike parking": "yes",
+                "ev charging": "yes",
+                pets: "no",
+                floor: "1st",
+                status: "available"
+            },
+            {
+                id: "prop-102",
+                category: "lease",
+                titleTa: "1 BHK லீஸ் வீடு",
+                titleEn: "1 BHK Lease House",
+                priceTa: "",
+                priceEn: "",
+                advanceTa: "10,00,000",
+                advanceEn: "10,00,000",
+                locTa: "கருப்பாயூரணி, மதுரை",
+                locEn: "Karuppayurani, Madurai",
+                descTa: "முதல் தளம், அமைதியான குடியிருப்பு பகுதி.",
+                descEn: "First floor, peaceful residential area.",
+                features: "🚗 கார் பார்க்கிங், 🐾 Pets Allowed",
+                sqft: "300",
+                bathrooms: "1 indian",
+                "car parking": "yes",
+                "bike parking": "no",
+                "ev charging": "no",
+                pets: "yes",
+                floor: "1st",
+                status: "available"
+            }
+        ];
+
+        let propertiesData = [...backupProperties];
+
+        const langData = {
+            ta: {
+                btnUpload: "+ இலவச பதிவேற்றம்",
+                langBtn: "🌐 EN",
+                heroBadge: "📍 மதுரை வாடகை & லீஸ் தளம்",
+                heroTitle: "மதுரையில் நேரடி உரிமையாளர் வீடுகள் & கடைகள்",
+                feeRentLbl: "வாடகை கட்டணம்",
+                feeLeaseLbl: "லீஸ் கட்டணம்",
+                areaPlaceholder: "ஏரியா தேடுக (எ.கா: கோமதிபுரம்...)",
+                searchTxt: "தேட",
+                listingsHeading: "மதுரையில் கிடைக்கும் சொத்துக்கள்",
+                f_all: "அனைத்தும்",
+                f_rent: "வாடகை வீடு",
+                f_lease: "லீஸ் வீடு",
+                f_shop_rent: "வாடகை கடை",
+                f_shop_lease: "லீஸ் கடை",
+                footerSub: "வாடகை: 9.9% | லீஸ்: 1% • உரிமையாளர்களுக்கு பதிவேற்றம் இலவசம்",
+                footerCallLabel: "தொடர்புக்கு:",
+                floatingWa: "💬 WhatsApp உதவி",
+                upModalTitle: "மதுரை சொத்தை பதிவேற்றவும் (இலவசம்)",
+                upModalSub: "விவரங்களை பூர்த்தி செய்யவும். WhatsApp மூலம் பகிரப்படும்.",
+                lblUpType: "சொத்தின் வகை",
+                lblUpLoc: "மதுரை ஏரியா",
+                lblUpRent: "வாடகை & அட்வான்ஸ்",
+                lblUpSpecs: "படுக்கையறை & வசதிகள்",
+                lblUpExtra: "கூடுதல் தகவல்",
+                btnSubmitForm: "WhatsApp-ல் சமர்ப்பிக்க"
+            },
+            en: {
+                btnUpload: "+ Free Listing",
+                langBtn: "🌐 தமிழ்",
+                heroBadge: "📍 MADURAI RENT & LEASE PLATFORM",
+                heroTitle: "Direct Owner Houses & Shops in Madurai",
+                feeRentLbl: "Rental Charge",
+                feeLeaseLbl: "Lease Charge",
+                areaPlaceholder: "Search area (e.g. Gomathipuram...)",
+                searchTxt: "Search",
+                listingsHeading: "Available Properties in Madurai",
+                f_all: "All",
+                f_rent: "Rent House",
+                f_lease: "Lease House",
+                f_shop_rent: "Rent Shop",
+                f_shop_lease: "Lease Shop",
+                footerSub: "Rent: 9.9% | Lease: 1% • Free Listing for Owners",
+                footerCallLabel: "Contact:",
+                floatingWa: "💬 WhatsApp Help",
+                upModalTitle: "List Madurai Property (Free)",
+                upModalSub: "Fill details. Shared directly via WhatsApp.",
+                lblUpType: "Property Type",
+                lblUpLoc: "Madurai Area",
+                lblUpRent: "Rent & Advance",
+                lblUpSpecs: "BHK & Amenities",
+                lblUpExtra: "Additional Info",
+                btnSubmitForm: "Submit via WhatsApp"
+            }
+        };
+
+        function getField(item, key) {
+            for (const k in item) {
+                if (k.trim().toLowerCase() === key.toLowerCase()) {
+                    return (item[k] || '').toString().trim();
+                }
+            }
+            return '';
+        }
+
+        function formatRupee(val) {
+            if (!val) return '';
+            const cleaned = val.replace(/^₹+/g, '').trim();
+            return cleaned ? '₹' + cleaned : '';
+        }
+
+        function getLocalizedItem(item) {
+            const cat = (getField(item, 'category') || getField(item, 'type') || 'rent').toLowerCase();
+            const isLease = cat.includes('lease');
+
+            const title = currentLang === 'ta'
+                ? (getField(item, 'titleTa') || getField(item, 'titleEn') || 'வீடு')
+                : (getField(item, 'titleEn') || getField(item, 'titleTa') || 'House');
+
+            const loc = currentLang === 'ta'
+                ? (getField(item, 'locTa') || getField(item, 'locEn') || 'மதுரை')
+                : (getField(item, 'locEn') || getField(item, 'locTa') || 'Madurai');
+
+            const advRaw = currentLang === 'ta'
+                ? (getField(item, 'advanceTa') || getField(item, 'advanceEn') || '0')
+                : (getField(item, 'advanceEn') || getField(item, 'advanceTa') || '0');
+            const advance = formatRupee(advRaw) || '₹0';
+
+            let priceRaw = currentLang === 'ta'
+                ? (getField(item, 'priceTa') || getField(item, 'priceEn'))
+                : (getField(item, 'priceEn') || getField(item, 'priceTa'));
+            
+            if (!priceRaw && isLease) {
+                priceRaw = advRaw;
+            }
+            let price = formatRupee(priceRaw) || '₹0';
+            if (isLease && !price.toLowerCase().includes('lease') && !price.includes('லீஸ்')) {
+                price = `${price} (${currentLang === 'ta' ? 'லீஸ்' : 'Lease'})`;
+            }
+
+            let desc = currentLang === 'ta'
+                ? (getField(item, 'descTa') || getField(item, 'descEn'))
+                : (getField(item, 'descEn') || getField(item, 'descTa'));
+            desc = desc.replace(/^descTa:\s*/i, '').trim() || (currentLang === 'ta' ? 'நல்ல குடியிருப்பு பகுதி.' : 'Good residential location.');
+
+            const photos = getField(item, 'photos') || getField(item, 'image');
+            const defaultImg = isLease
+                ? "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80"
+                : "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=600&q=80";
+            const img = photos ? photos.split(',')[0].trim() : defaultImg;
+
+            const badgeLabel = isLease
+                ? (currentLang === 'ta' ? 'லீஸ்' : 'Lease')
+                : (currentLang === 'ta' ? 'வாடகை' : 'Rent');
+
+            return {
+                id: getField(item, 'id'),
+                category: cat,
+                isLease,
+                badgeLabel,
+                title,
+                loc,
+                price,
+                advance,
+                desc,
+                img,
+                features: getField(item, 'features'),
+                sqft: getField(item, 'sqft'),
+                bathrooms: getField(item, 'bathrooms'),
+                carParking: getField(item, 'car parking'),
+                bikeParking: getField(item, 'bike parking'),
+                evCharging: getField(item, 'ev charging') || getField(item, 'ev charging port'),
+                pets: getField(item, 'pets'),
+                floor: getField(item, 'floor'),
+                status: getField(item, 'status').toLowerCase()
+            };
+        }
+
+        function toggleLang() {
+            currentLang = (currentLang === 'ta') ? 'en' : 'ta';
+            const t = langData[currentLang];
+
+            document.getElementById('uploadBtn').innerText = t.btnUpload;
+            document.getElementById('langBtn').innerText = t.langBtn;
+            document.getElementById('heroBadge').innerText = t.heroBadge;
+            document.getElementById('heroTitle').innerText = t.heroTitle;
+            document.getElementById('feeRentLbl').innerText = t.feeRentLbl;
+            document.getElementById('feeLeaseLbl').innerText = t.feeLeaseLbl;
+            document.getElementById('areaInput').placeholder = t.areaPlaceholder;
+            document.getElementById('searchBtnTxt').innerText = t.searchTxt;
+            document.getElementById('listingsHeading').innerText = t.listingsHeading;
+            document.getElementById('footerSub').innerText = t.footerSub;
+            document.getElementById('footerCallLabel').innerText = t.footerCallLabel;
+            document.getElementById('floatingWaBtn').innerText = t.floatingWa;
+            document.getElementById('upModalTitle').innerText = t.upModalTitle;
+            document.getElementById('upModalSub').innerText = t.upModalSub;
+            document.getElementById('lblUpType').innerText = t.lblUpType;
+            document.getElementById('lblUpLoc').innerText = t.lblUpLoc;
+            document.getElementById('lblUpRent').innerText = t.lblUpRent;
+            document.getElementById('lblUpSpecs').innerText = t.lblUpSpecs;
+            document.getElementById('lblUpExtra').innerText = t.lblUpExtra;
+            document.getElementById('btnSubmitForm').innerText = t.btnSubmitForm;
+
+            const filters = document.querySelectorAll('.btn-filter');
+            filters.forEach(btn => {
+                const key = 'f_' + btn.getAttribute('data-filter').replace('-', '_');
+                if (t[key]) btn.innerText = t[key];
+            });
+
+            renderCards(getFilteredList());
+        }
+
+        const uploadModal = document.getElementById('uploadModal');
+        const detailsModal = document.getElementById('detailsModal');
+
+        function openUpload() { uploadModal.style.display = 'flex'; }
+        function closeUpload() { uploadModal.style.display = 'none'; }
+        function closeDetails() { detailsModal.style.display = 'none'; }
+
+        function showPropertyDetails(rawItem) {
+            const p = getLocalizedItem(rawItem);
+
+            document.getElementById('detTitle').innerText = p.title;
+            document.getElementById('detLoc').innerText = "📍 " + p.loc;
+            document.getElementById('detPrice').innerText = p.price;
+            document.getElementById('detAdv').innerText = (p.advance === '₹0' && p.isLease) ? p.price : p.advance;
+            document.getElementById('detDesc').innerText = p.desc;
+            document.getElementById('detailImg').src = p.img;
+
+            const specs = [
+                { label: '📐 Sqft', val: p.sqft },
+                { label: '🏢 Floor', val: p.floor },
+                { label: '🚿 Bathrooms', val: p.bathrooms },
+                { label: '🚗 Car Parking', val: p.carParking },
+                { label: '🏍️ Bike Parking', val: p.bikeParking },
+                { label: '⚡ EV Charging', val: p.evCharging },
+                { label: '🐾 Pets', val: p.pets }
+            ];
+            const specsGrid = document.getElementById('detSpecsGrid');
+            specsGrid.innerHTML = specs
+                .filter(s => s.val)
+                .map(s => `<div class="spec-item"><strong>${s.label}:</strong> ${s.val.toUpperCase()}</div>`)
+                .join('');
+
+            const waMsg = encodeURIComponent(`வணக்கம் TN Rentals Madurai, இந்த வீட்டைப் பற்றி அறிய விரும்புகிறேன்:\nID: ${p.id}\n${p.title}\nஇடம்: ${p.loc}`);
+            document.getElementById('detWhatsAppBtn').href = `https://wa.me/${WHATSAPP_PHONE}?text=${waMsg}`;
+
+            detailsModal.style.display = 'flex';
+        }
+
+        function getFilteredList() {
+            const selectedArea = (document.getElementById('maduraiAreaSelect').value || '').toLowerCase().trim();
+            const typedArea = (document.getElementById('areaInput').value || '').toLowerCase().trim();
+
+            const areaKeywords = {
+                'anna nagar': ['anna nagar', 'அண்ணா நகர்'],
+                'kk nagar': ['kk nagar', 'k.k. nagar', 'கே.கே. நகர்'],
+                'gomathipuram': ['gomathipuram', 'comathipuram', 'கோமதிபுரம்'],
+                'karuppayurani': ['karuppayurani', 'கருப்பாயூரணி'],
+                'pudur': ['pudur', 'புதூர்'],
+                'goripalayam': ['goripalayam', 'கோரிப்பாளையம்'],
+                'simmakkal': ['simmakkal', 'சிம்மக்கல்'],
+                'thirunagar': ['thirunagar', 'திருநகர்'],
+                'mattuthavani': ['mattuthavani', 'மாட்டுத்தாவணி'],
+                'teppakulam': ['teppakulam', 'தெப்பக்குளம்'],
+                'alagar kovil': ['alagar', 'அழகர்'],
+                'arapalayam': ['arapalayam', 'ஆரப்பாளையம்'],
+                'ss colony': ['ss colony', 'எஸ்.எஸ்'],
+                'villapuram': ['villapuram', 'வில்லாபுரம்']
+            };
+
+            return propertiesData.filter(item => {
+                const status = getField(item, 'status').toLowerCase();
+                if (status && status !== 'available') return false;
+
+                const cat = (getField(item, 'category') || getField(item, 'type')).toLowerCase();
+                const allLoc = (getField(item, 'locTa') + ' ' + getField(item, 'locEn')).toLowerCase();
+                const allTitle = (getField(item, 'titleTa') + ' ' + getField(item, 'titleEn')).toLowerCase();
+
+                let matchCategory = false;
+                if (activeCategory === 'all') matchCategory = true;
+                else if (activeCategory === 'rent') matchCategory = cat.includes('rent') && !cat.includes('shop');
+                else if (activeCategory === 'lease') matchCategory = cat.includes('lease') && !cat.includes('shop');
+                else if (activeCategory === 'shop-rent') matchCategory = cat.includes('shop') && cat.includes('rent');
+                else if (activeCategory === 'shop-lease') matchCategory = cat.includes('shop') && cat.includes('lease');
+
+                let matchSelect = true;
+                if (selectedArea) {
+                    const terms = areaKeywords[selectedArea] || [selectedArea];
+                    matchSelect = terms.some(term => allLoc.includes(term) || allTitle.includes(term));
+                }
+
+                let matchTyped = !typedArea || allLoc.includes(typedArea) || allTitle.includes(typedArea);
+
+                return matchCategory && matchSelect && matchTyped;
+            });
+        }
+
+        function renderCards(list) {
+            const listEl = document.getElementById('propertiesList');
+            const countEl = document.getElementById('propCount');
+            listEl.innerHTML = '';
+
+            countEl.innerText = `${list.length} ${currentLang === 'ta' ? 'சொத்துக்கள்' : 'Properties'}`;
+
+            if (list.length === 0) {
+                listEl.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 30px; color: #64748b;">
+                    ${currentLang === 'ta' ? 'இந்த ஏரியாவில் தற்போது வீடுகள் இல்லை.' : 'No properties found in this area.'}
+                </div>`;
+                return;
+            }
+
+            list.forEach(rawItem => {
+                const p = getLocalizedItem(rawItem);
+
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-img-wrapper">
+                        <img src="${p.img}" alt="${p.title}" loading="lazy">
+                        <span class="tag-deal ${p.isLease ? 'lease' : ''}">${p.badgeLabel}</span>
+                        <span class="tag-verified">✔ Verified</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="price-row">
+                            <span class="price">${p.price}</span>
+                            ${!p.isLease ? `<span class="deposit">Adv: ${p.advance}</span>` : ''}
+                        </div>
+                        <h4 class="card-title">${p.title}</h4>
+                        <div class="location">📍 ${p.loc}</div>
+                        ${p.features ? `<div class="card-features">${p.features}</div>` : ''}
+                        <div class="action-row">
+                            <button type="button" class="view-btn">${currentLang === 'ta' ? 'விவரங்கள்' : 'Details'}</button>
+                            <a href="tel:+918610994817" class="btn-call-card">📞 Call</a>
+                            <a href="https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent('TN Rentals Madurai (' + p.id + '): ' + p.title + ' - ' + p.loc + ' குறித்து அறிய விரும்புகிறேன்.')}" target="_blank" class="whatsapp-btn">WhatsApp</a>
+                        </div>
+                    </div>
+                `;
+
+                card.querySelector('.card-img-wrapper').onclick = () => showPropertyDetails(rawItem);
+                card.querySelector('.card-title').onclick = () => showPropertyDetails(rawItem);
+                card.querySelector('.view-btn').onclick = () => showPropertyDetails(rawItem);
+
+                listEl.appendChild(card);
+            });
+        }
+
+        function initializeData() {
+            // Render immediately so user never sees a blank loading screen
+            renderCards(getFilteredList());
+
+            if (typeof Papa !== 'undefined') {
+                Papa.parse(SHEET_CSV_URL, {
+                    download: true,
+                    header: true,
+                    skipEmptyLines: true,
+                    complete: function(res) {
+                        if (res.data && res.data.length > 0) {
+                            propertiesData = res.data;
+                            renderCards(getFilteredList());
+                        }
+                    }
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('langBtn').addEventListener('click', toggleLang);
+            document.getElementById('uploadBtn').addEventListener('click', openUpload);
+            document.getElementById('closeUploadModalBtn').addEventListener('click', closeUpload);
+            document.getElementById('closeDetailsModalBtn').addEventListener('click', closeDetails);
+
+            window.addEventListener('click', (e) => {
+                if (e.target === uploadModal) closeUpload();
+                if (e.target === detailsModal) closeDetails();
+            });
+
+            document.getElementById('maduraiAreaSelect').addEventListener('change', () => renderCards(getFilteredList()));
+            document.getElementById('areaInput').addEventListener('input', () => renderCards(getFilteredList()));
+            document.getElementById('searchSubmitBtn').addEventListener('click', () => renderCards(getFilteredList()));
+
+            document.querySelectorAll('.btn-filter').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    activeCategory = this.getAttribute('data-filter');
+                    renderCards(getFilteredList());
+                });
+            });
+
+            document.getElementById('uploadForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const pType = document.getElementById('upPropType').value;
+                const loc = document.getElementById('upLocation').value;
+                const amt = document.getElementById('upAmount').value;
+                const specs = document.getElementById('upSpecs').value;
+                const details = document.getElementById('upDetails').value;
+
+                const text = `*புதிய மதுரை சொத்து பதிவேற்றம்*%0A%0A` +
+                             `📌 *வகை:* ${encodeURIComponent(pType)}%0A` +
+                             `📍 *மதுரை ஏரியா:* ${encodeURIComponent(loc)}%0A` +
+                             `💰 *வாடகை/அட்வான்ஸ்:* ${encodeURIComponent(amt)}%0A` +
+                             `🏠 *வசதிகள்:* ${encodeURIComponent(specs)}%0A` +
+                             `📝 *கூடுதல் தகவல்:* ${encodeURIComponent(details)}`;
+
+                window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${text}`, '_blank');
+                closeUpload();
+                document.getElementById('uploadForm').reset();
+            });
+
+            initializeData();
+        });
+    </script>
+</body>
+</html>
