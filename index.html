@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>TN Rentals Madurai | Rent House & Lease</title>
-    <meta name="description" content="Find verified rent house in Madurai, lease homes, and commercial shops. 100% Free & Zero Brokerage.">
+    <meta name="description" content="Find verified rent house in Madurai, lease homes, and commercial shops. 9.9% Service Charge for Rent & 1% for Lease.">
 
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Outfit:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
@@ -57,7 +57,7 @@
             flex-wrap: wrap;
             gap: 4px;
         }
-        .topbar span { color: #4ade80; font-weight: 700; }
+        .topbar span { color: #fbbf24; font-weight: 700; }
 
         /* Navigation Bar */
         nav {
@@ -110,8 +110,8 @@
         .brand-sub {
             font-size: 0.6rem;
             font-weight: 700;
-            color: #16a34a;
-            letter-spacing: 0.8px;
+            color: #b45309;
+            letter-spacing: 0.5px;
             text-transform: uppercase;
         }
 
@@ -187,9 +187,9 @@
         }
         .hero-badge {
             display: inline-block;
-            background: rgba(34, 197, 94, 0.2);
-            border: 1px solid #22c55e;
-            color: #4ade80;
+            background: rgba(197, 160, 89, 0.2);
+            border: 1px solid var(--accent);
+            color: #fde68a;
             font-size: 0.75rem;
             font-weight: 800;
             padding: 4px 12px;
@@ -520,8 +520,8 @@
 
     <!-- Top Bar -->
     <div class="topbar">
-        <div id="topbarLeft">🎉 100% இலவச சேவை • Zero Brokerage • 24/7 உதவி</div>
-        <div><span id="topbarRight">இருவருக்குமே கமிஷன் இல்லை</span></div>
+        <div id="topbarLeft">🏠 நம்பகமான வீடு & கடை சேவை • 24/7 உதவி</div>
+        <div><span id="topbarRight">வாடகை: 9.9% | லீஸ்: 1% கட்டணம்</span></div>
     </div>
 
     <!-- Navigation -->
@@ -532,27 +532,27 @@
             </div>
             <div style="display:flex; flex-direction:column;">
                 <div class="brand-name">TN <span>RENTALS</span></div>
-                <div class="brand-sub">Zero Brokerage</div>
+                <div class="brand-sub">Rent 9.9% • Lease 1%</div>
             </div>
         </div>
 
         <div class="nav-actions">
-            <button type="button" class="btn-upload" id="uploadBtn">+ இலவச பதிவேற்றம்</button>
+            <button type="button" class="btn-upload" id="uploadBtn">+ வீட்டை பதிவேற்றம்</button>
             <button type="button" class="lang-switch-btn" id="langBtn">🌐 EN</button>
         </div>
     </nav>
 
     <!-- Owner Notice Banner -->
     <div class="owner-banner">
-        <span id="ownerBannerText">📢 வீட்டு உரிமையாளர்களா? வீட்டை இலவசமாகப் பதிவிடுங்கள்!</span>
+        <span id="ownerBannerText">📢 வீட்டு உரிமையாளர்களா? உங்கள் வீட்டை இலவசமாகப் பதிவிடுங்கள்!</span>
         <button type="button" id="ownerBannerBtn">இலவசமாக சேர்க்க</button>
     </div>
 
     <!-- Hero Header -->
     <section class="hero">
-        <div class="hero-badge">100% FREE & ZERO BROKERAGE</div>
+        <div class="hero-badge" id="heroBadge">RENT: 9.9% CHARGE • LEASE: 1% CHARGE</div>
         <h1 id="heroTitle">வாடகை & ஒத்தி வீடுகள் மற்றும் கடைகள்</h1>
-        <p id="heroDesc">உரிமையாளர் மற்றும் வாடகைதாரர் இருவருக்குமே முழு இலவசம். நேரடி தொடர்பு மற்றும் எளிய வழிகாட்டல்.</p>
+        <p id="heroDesc">சரிபார்க்கப்பட்ட உரிமையாளர்கள் மற்றும் நேரடி தொடர்பு. வாடகைக்கு 9.9% மற்றும் லீஸுக்கு 1% மட்டுமே சர்வீஸ் கட்டணம்.</p>
     </section>
 
     <!-- Search & Filter Controls -->
@@ -599,7 +599,7 @@
     <div id="uploadModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" id="closeUploadModalBtn">&times;</span>
-            <h3 id="upModalTitle" style="font-size: 1.15rem; margin-bottom: 4px;">இலவசமாக சொத்தை பதிவேற்றவும்</h3>
+            <h3 id="upModalTitle" style="font-size: 1.15rem; margin-bottom: 4px;">சொத்தை பதிவேற்றவும் (உரிமையாளர்களுக்கு இலவசம்)</h3>
             <p id="upModalSub" style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">விவரங்களை பூர்த்தி செய்யவும். WhatsApp மூலம் நேரடியாக பகிரப்படும்.</p>
             
             <form id="uploadForm">
@@ -633,7 +633,7 @@
                     <textarea id="upDetails" rows="2" placeholder="24/7 Water, Near main road..."></textarea>
                 </div>
 
-                <button type="submit" class="submit-upload-btn" id="btnSubmitForm">WhatsApp-ல் இலவசமாக சமர்ப்பிக்க</button>
+                <button type="submit" class="submit-upload-btn" id="btnSubmitForm">WhatsApp-ல் சமர்ப்பிக்க</button>
             </form>
         </div>
     </div>
@@ -658,6 +658,7 @@
             <div style="background:#f8fafc; border:1px solid var(--card-border); padding:10px; border-radius:8px; margin-bottom:12px; font-size:0.82rem; line-height:1.7;">
                 <div><strong>Advance:</strong> <span id="detAdv">-</span></div>
                 <div><strong>BHK:</strong> <span id="detBHK">-</span></div>
+                <div><strong>Service Charge:</strong> <span id="detCharge" style="color:#b45309; font-weight:700;">9.9% Applicable</span></div>
                 <div><strong>Details:</strong> <span id="detDesc">-</span></div>
             </div>
 
@@ -679,7 +680,7 @@
         let propertiesData = [];
         let activeCategory = 'all';
 
-        // Verified Backup Sample Properties (Always loads if Sheet is still empty or loading)
+        // Verified Backup Sample Properties
         const defaultProperties = [
             {
                 id: "MDU101",
@@ -719,14 +720,15 @@
         // Multilingual Text Map
         const langData = {
             ta: {
-                topbarLeft: "🎉 100% இலவச சேவை • Zero Brokerage • 24/7 உதவி",
-                topbarRight: "இருவருக்குமே கமிஷன் இல்லை",
-                btnUpload: "+ இலவச பதிவேற்றம்",
+                topbarLeft: "🏠 நம்பகமான வீடு & கடை சேவை • 24/7 உதவி",
+                topbarRight: "வாடகை: 9.9% | லீஸ்: 1% கட்டணம்",
+                btnUpload: "+ வீட்டை பதிவேற்றம்",
                 langBtn: "🌐 EN",
-                ownerText: "📢 வீட்டு உரிமையாளர்களா? வீட்டை இலவசமாகப் பதிவிடுங்கள்!",
+                ownerText: "📢 வீட்டு உரிமையாளர்களா? உங்கள் வீட்டை இலவசமாகப் பதிவிடுங்கள்!",
                 ownerBtn: "இலவசமாக சேர்க்க",
+                heroBadge: "RENT: 9.9% CHARGE • LEASE: 1% CHARGE",
                 heroTitle: "வாடகை & ஒத்தி வீடுகள் மற்றும் கடைகள்",
-                heroDesc: "உரிமையாளர் மற்றும் வாடகைதாரர் இருவருக்குமே முழு இலவசம். நேரடி தொடர்பு மற்றும் எளிய வழிகாட்டல்.",
+                heroDesc: "சரிபார்க்கப்பட்ட உரிமையாளர்கள் மற்றும் நேரடி தொடர்பு. வாடகைக்கு 9.9% மற்றும் லீஸுக்கு 1% மட்டுமே சர்வீஸ் கட்டணம்.",
                 areaPlaceholder: "ஏரியா தேடுக (எ.கா: Anna Nagar...)",
                 searchTxt: "தேட",
                 listingsHeading: "கிடைக்கும் சொத்துக்கள்",
@@ -735,24 +737,25 @@
                 f_lease: "லீஸ் வீடு",
                 f_shop_rent: "வாடகை கடை",
                 f_shop_lease: "லீஸ் கடை",
-                upModalTitle: "இலவசமாக சொத்தை பதிவேற்றவும்",
+                upModalTitle: "சொத்தை பதிவேற்றவும் (உரிமையாளர்களுக்கு இலவசம்)",
                 upModalSub: "விவரங்களை பூர்த்தி செய்யவும். WhatsApp மூலம் நேரடியாக பகிரப்படும்.",
                 lblUpType: "சொத்தின் வகை",
                 lblUpLoc: "மாவட்டம் & ஏரியா",
                 lblUpRent: "எதிர்பார்க்கும் வாடகை & முன்பணம் (Advance)",
                 lblUpSpecs: "படுக்கையறை & வசதிகள்",
                 lblUpExtra: "கூடுதல் தகவல்",
-                btnSubmitForm: "WhatsApp-ல் இலவசமாக சமர்ப்பிக்க"
+                btnSubmitForm: "WhatsApp-ல் சமர்ப்பிக்க"
             },
             en: {
-                topbarLeft: "🎉 100% Free Service • Zero Brokerage • 24/7 Support",
-                topbarRight: "Zero Commission for Both",
-                btnUpload: "+ Free Listing",
+                topbarLeft: "🏠 Trusted Rental & Lease Service • 24/7 Support",
+                topbarRight: "Rent: 9.9% | Lease: 1% Service Charge",
+                btnUpload: "+ List Property",
                 langBtn: "🌐 தமிழ்",
-                ownerText: "📢 Property Owners? List your property 100% Free!",
+                ownerText: "📢 Property Owners? List your property for FREE!",
                 ownerBtn: "Add Free",
+                heroBadge: "RENT: 9.9% CHARGE • LEASE: 1% CHARGE",
                 heroTitle: "Rent & Lease Houses & Shops",
-                heroDesc: "Direct connection with verified owners & tenants. Zero brokerage, honest guidance.",
+                heroDesc: "Direct connection with verified owners. Transparent 9.9% service charge for Rent & 1% for Lease.",
                 areaPlaceholder: "Search area (e.g. Anna Nagar...)",
                 searchTxt: "Search",
                 listingsHeading: "Available Properties",
@@ -761,7 +764,7 @@
                 f_lease: "Lease House",
                 f_shop_rent: "Rent Shop",
                 f_shop_lease: "Lease Shop",
-                upModalTitle: "List Property for Free",
+                upModalTitle: "List Property (Free for Owners)",
                 upModalSub: "Fill details. It will be shared directly via WhatsApp.",
                 lblUpType: "Property Type",
                 lblUpLoc: "District & Area",
@@ -772,7 +775,7 @@
             }
         };
 
-        // 2. Language Switcher (Crash-Proof)
+        // 2. Language Switcher
         function toggleLang() {
             currentLang = (currentLang === 'ta') ? 'en' : 'ta';
             const t = langData[currentLang];
@@ -783,6 +786,7 @@
             document.getElementById('langBtn').innerText = t.langBtn;
             document.getElementById('ownerBannerText').innerText = t.ownerText;
             document.getElementById('ownerBannerBtn').innerText = t.ownerBtn;
+            document.getElementById('heroBadge').innerText = t.heroBadge;
             document.getElementById('heroTitle').innerText = t.heroTitle;
             document.getElementById('heroDesc').innerText = t.heroDesc;
             document.getElementById('areaInput').placeholder = t.areaPlaceholder;
@@ -797,7 +801,6 @@
             document.getElementById('lblUpExtra').innerText = t.lblUpExtra;
             document.getElementById('btnSubmitForm').innerText = t.btnSubmitForm;
 
-            // Update filter bar names
             const filters = document.querySelectorAll('.btn-filter');
             filters.forEach(btn => {
                 const key = 'f_' + btn.getAttribute('data-filter').replace('-', '_');
@@ -817,11 +820,15 @@
 
         // 4. View Property Modal Loader
         function showPropertyDetails(p) {
+            const type = (p.type || p.Type || '').toLowerCase();
+            const isLease = type.includes('lease');
+
             document.getElementById('detTitle').innerText = p.title || p.Title || 'Property';
             document.getElementById('detLoc').innerText = "📍 " + (p.location || p.Location || 'Tamil Nadu');
             document.getElementById('detPrice').innerText = p.price || p.Price || '';
             document.getElementById('detAdv').innerText = p.advance || p.Advance || '-';
             document.getElementById('detBHK').innerText = p.bhk || p.BHK || '-';
+            document.getElementById('detCharge').innerText = isLease ? '1% Service Charge (Lease)' : '9.9% Service Charge (Rent)';
             document.getElementById('detDesc').innerText = p.desc || p.Description || p.details || 'Good location with amenities.';
             
             const img = p.image || p.Image || p.images || p.Images || "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=600&q=80";
@@ -903,7 +910,6 @@
                     </div>
                 `;
 
-                // Card Click & View Button Click opens details
                 card.querySelector('.card-img-wrapper').onclick = () => showPropertyDetails(item);
                 card.querySelector('.card-title').onclick = () => showPropertyDetails(item);
                 card.querySelector('.view-btn').onclick = () => showPropertyDetails(item);
@@ -953,25 +959,21 @@
 
         // 8. Event Listeners Setup
         document.addEventListener('DOMContentLoaded', () => {
-            // Button Listeners
             document.getElementById('langBtn').addEventListener('click', toggleLang);
             document.getElementById('uploadBtn').addEventListener('click', openUpload);
             document.getElementById('ownerBannerBtn').addEventListener('click', openUpload);
             document.getElementById('closeUploadModalBtn').addEventListener('click', closeUpload);
             document.getElementById('closeDetailsModalBtn').addEventListener('click', closeDetails);
 
-            // Close modal when clicking outside box
             window.addEventListener('click', (e) => {
                 if (e.target === uploadModal) closeUpload();
                 if (e.target === detailsModal) closeDetails();
             });
 
-            // Search Bar triggers
             document.getElementById('districtSelect').addEventListener('change', () => renderCards(getFilteredList()));
             document.getElementById('areaInput').addEventListener('input', () => renderCards(getFilteredList()));
             document.getElementById('searchSubmitBtn').addEventListener('click', () => renderCards(getFilteredList()));
 
-            // Category Filter Buttons
             document.querySelectorAll('.btn-filter').forEach(btn => {
                 btn.addEventListener('click', function() {
                     document.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
@@ -981,7 +983,6 @@
                 });
             });
 
-            // Free Upload Form Submission
             document.getElementById('uploadForm').addEventListener('submit', (e) => {
                 e.preventDefault();
                 const pType = document.getElementById('upPropType').value;
@@ -990,7 +991,7 @@
                 const specs = document.getElementById('upSpecs').value;
                 const details = document.getElementById('upDetails').value;
 
-                const text = `*இலவச சொத்து பதிவேற்றம் (New Free Listing)*%0A%0A` +
+                const text = `*புதிய சொத்து பதிவேற்றம் (New Property Listing)*%0A%0A` +
                              `📌 *வகை:* ${encodeURIComponent(pType)}%0A` +
                              `📍 *இடம்:* ${encodeURIComponent(loc)}%0A` +
                              `💰 *வாடகை/அட்வான்ஸ்:* ${encodeURIComponent(amt)}%0A` +
@@ -1003,7 +1004,6 @@
                 document.getElementById('uploadForm').reset();
             });
 
-            // Initialize Properties
             initializeData();
         });
     </script>
