@@ -348,6 +348,7 @@
             font-size: 0.7rem;
             font-weight: 700;
             background: var(--brand);
+            text-transform: uppercase;
         }
         .tag-deal.lease { background: var(--lease-color); }
 
@@ -363,16 +364,18 @@
             justify-content: space-between;
             align-items: baseline;
             margin-bottom: 4px;
+            gap: 6px;
+            flex-wrap: wrap;
         }
 
         .price {
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             font-weight: 800;
             color: var(--primary);
         }
 
         .deposit {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: #047857;
             font-weight: 700;
             background: #ecfdf5;
@@ -390,7 +393,16 @@
         .location {
             color: var(--text-muted);
             font-size: 0.82rem;
+            margin-bottom: 8px;
+        }
+
+        .card-features {
+            font-size: 0.76rem;
+            color: #475569;
             margin-bottom: 12px;
+            background: #f8fafc;
+            padding: 5px 8px;
+            border-radius: 6px;
         }
 
         .action-row {
@@ -443,6 +455,21 @@
             cursor: pointer;
             border: none;
             text-decoration: none;
+        }
+
+        /* Spec badges in Modal */
+        .spec-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 0.78rem;
+        }
+        .spec-item {
+            background: #ffffff;
+            border: 1px solid var(--card-border);
+            padding: 5px 8px;
+            border-radius: 6px;
         }
 
         /* How It Works Section */
@@ -678,7 +705,7 @@
                 <option value="virudhunagar">விருதுநகர் (Virudhunagar)</option>
             </select>
 
-            <input type="text" id="areaInput" class="search-input-box" placeholder="ஏரியா தேடுக (எ.கா: Anna Nagar...)">
+            <input type="text" id="areaInput" class="search-input-box" placeholder="ஏரியா தேடுக (எ.கா: Anna Nagar, கோமதிபுரம்...)">
 
             <button type="button" class="btn-search-trigger" id="searchSubmitBtn">🔍 <span id="searchBtnTxt">தேட</span></button>
         </div>
@@ -783,3 +810,510 @@
                 </div>
 
                 <div class="form-group">
+                    <label id="lblUpSpecs">படுக்கையறை & வசதிகள்</label>
+                    <input type="text" id="upSpecs" placeholder="2 BHK, Car/Bike Parking, 1st Floor...">
+                </div>
+
+                <div class="form-group">
+                    <label id="lblUpExtra">கூடுதல் தகவல்</label>
+                    <textarea id="upDetails" rows="2" placeholder="24/7 Water, Near main road..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-upload-btn" id="btnSubmitForm">WhatsApp-ல் சமர்ப்பிக்க</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Property Details Modal -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeDetailsModalBtn">&times;</span>
+            
+            <div style="height: 210px; width:100%; border-radius: 8px; overflow:hidden; background:#000; margin-bottom:12px;">
+                <img id="detailImg" src="" alt="Property" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; gap:8px;">
+                <div>
+                    <h3 id="detTitle" style="font-size:1.15rem; color:var(--primary);"></h3>
+                    <p id="detLoc" style="font-size:0.85rem; color:var(--text-muted);"></p>
+                </div>
+                <div id="detPrice" style="font-size:1.15rem; font-weight:800; color:#15803d; white-space:nowrap;"></div>
+            </div>
+
+            <div style="background:#f8fafc; border:1px solid var(--card-border); padding:10px; border-radius:8px; margin-bottom:12px; font-size:0.82rem; line-height:1.6;">
+                <div><strong>Advance / Lease Amount:</strong> <span id="detAdv">-</span></div>
+                <div><strong>Service Charge:</strong> <span id="detCharge" style="color:#b45309; font-weight:700;">9.9% Applicable</span></div>
+                <div style="margin-top:4px;"><strong>Details:</strong> <span id="detDesc">-</span></div>
+                <div id="detSpecsGrid" class="spec-grid"></div>
+            </div>
+
+            <div style="display:flex; gap:8px;">
+                <a href="tel:+918610994817" class="btn-call-card" style="flex:1; padding:11px;">📞 Call</a>
+                <a href="#" id="detWhatsAppBtn" target="_blank" class="whatsapp-btn" style="flex:1.2; padding:11px;">WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT LOGIC -->
+    <script>
+        // 1. WhatsApp Contact & Your Connected Google Sheet CSV Link
+        const WHATSAPP_PHONE = "918610994817";
+        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1X2Og4-ZDosVVGj50VQoOXcrFjR4k-8a7zh6y-Pgec9w/gviz/tq?tqx=out:csv&sheet=Sheet1";
+
+        let currentLang = 'ta';
+        let propertiesData = [];
+        let activeCategory = 'all';
+
+        // Backup Data matching your exact Google Sheet structure
+        const backupProperties = [
+            {
+                id: "prop-101",
+                category: "rent",
+                titleTa: "2 BHK தனித்த வீடு",
+                titleEn: "2 BHK Independent House",
+                priceTa: "₹10,000 / மாதம்",
+                priceEn: "₹10,000 / month",
+                advanceTa: "₹50,000",
+                advanceEn: "₹50,000",
+                locTa: "கோமதிபுரம், மதுரை",
+                locEn: "Gomathipuram, Madurai",
+                descTa: "முதல் தளம், கார் பார்க்கிங், 24 மணி நேர தண்ணீர் வசதி உண்டு.",
+                descEn: "First floor, car parking, 24/7 water supply available.",
+                features: "🚗 கார் பார்க்கிங், 💧 24/7 தண்ணீர், 👨‍👩‍👧 குடும்பம் மட்டும்",
+                sqft: "900",
+                bathrooms: "2",
+                "car parking": "no",
+                "bike parking": "yes",
+                "ev charging": "yes",
+                pets: "no",
+                floor: "1st",
+                status: "available"
+            },
+            {
+                id: "prop-102",
+                category: "lease",
+                titleTa: "1 BHK லீஸ் வீடு",
+                titleEn: "1 BHK Lease House",
+                priceTa: "₹10,00,000 (லீஸ்)",
+                priceEn: "₹10,00,000 (Lease)",
+                advanceTa: "₹10,00,000",
+                advanceEn: "₹10,00,000",
+                locTa: "கருப்பாயூரணி, மதுரை",
+                locEn: "Karuppayurani, Madurai",
+                descTa: "முதல் தளம், அமைதியான குடியிருப்பு பகுதி.",
+                descEn: "First floor, peaceful residential area.",
+                features: "🚗 கார் பார்க்கிங், 🐾 Pets Allowed",
+                sqft: "300",
+                bathrooms: "1 indian",
+                "car parking": "yes",
+                "bike parking": "no",
+                "ev charging": "no",
+                pets: "yes",
+                floor: "1st",
+                status: "available"
+            }
+        ];
+
+        // Multilingual Text Map
+        const langData = {
+            ta: {
+                topbarLeft: "🏠 நம்பகமான வீடு & கடை சேவை • 24/7 உதவி",
+                topbarRight: "வாடகை: 9.9% | லீஸ்: 1% கட்டணம்",
+                btnUpload: "+ வீட்டை பதிவேற்றம்",
+                langBtn: "🌐 EN",
+                ownerText: "📢 வீட்டு உரிமையாளர்களா? உங்கள் வீட்டை இலவசமாகப் பதிவிடுங்கள்!",
+                ownerBtn: "இலவசமாக சேர்க்க",
+                heroBadge: "RENT: 9.9% CHARGE • LEASE: 1% CHARGE",
+                heroTitle: "வாடகை & ஒத்தி வீடுகள் மற்றும் கடைகள்",
+                heroDesc: "சரிபார்க்கப்பட்ட உரிமையாளர்கள் மற்றும் நேரடி தொடர்பு. வாடகைக்கு 9.9% மற்றும் லீஸுக்கு 1% மட்டுமே சர்வீஸ் கட்டணம்.",
+                areaPlaceholder: "ஏரியா தேடுக (எ.கா: கோமதிபுரம், Anna Nagar...)",
+                searchTxt: "தேட",
+                listingsHeading: "கிடைக்கும் சொத்துக்கள்",
+                f_all: "அனைத்தும்",
+                f_rent: "வாடகை வீடு",
+                f_lease: "லீஸ் வீடு",
+                f_shop_rent: "வாடகை கடை",
+                f_shop_lease: "லீஸ் கடை",
+                howHeading: "எப்படிச் செயல்படுகிறது?",
+                how1Title: "வீடு அல்லது கடையைத் தேர்ந்தெடுக்கவும்",
+                how1Desc: "உங்கள் மாவட்டத்தையும் ஏரியாவையும் தேடி பிடித்த வீட்டைத் தேர்வு செய்யுங்கள்.",
+                how2Title: "நேரடியாகப் பார்த்து உறுதி செய்யவும்",
+                how2Desc: "WhatsApp அல்லது Call மூலம் தொடர்பு கொண்டு வீட்டை நேரில் சென்று பாருங்கள்.",
+                how3Title: "எளிய சர்வீஸ் கட்டணம்",
+                how3Desc: "வீடு முடிவான பிறகு வாடகைக்கு 9.9% அல்லது லீஸுக்கு 1% மட்டும் செலுத்தினால் போதும்.",
+                footerSub: "மதுரை மற்றும் தமிழ்நாடு முழுவதும் சரிபார்க்கப்பட்ட வாடகை & லீஸ் வீடுகள் மற்றும் கடைகள்.",
+                footerChargeTitle: "வெளிப்படையான சர்வீஸ் கட்டணம்:",
+                footerOwnerFree: "*வீட்டு உரிமையாளர்களுக்கு பதிவேற்றம் முற்றிலும் இலவசம்",
+                footerCallLabel: "தொடர்புக்கு:",
+                floatingWa: "💬 WhatsApp உதவி",
+                upModalTitle: "சொத்தை பதிவேற்றவும் (உரிமையாளர்களுக்கு இலவசம்)",
+                upModalSub: "விவரங்களை பூர்த்தி செய்யவும். WhatsApp மூலம் நேரடியாக பகிரப்படும்.",
+                lblUpType: "சொத்தின் வகை",
+                lblUpLoc: "மாவட்டம் & ஏரியா",
+                lblUpRent: "எதிர்பார்க்கும் வாடகை & முன்பணம் (Advance)",
+                lblUpSpecs: "படுக்கையறை & வசதிகள்",
+                lblUpExtra: "கூடுதல் தகவல்",
+                btnSubmitForm: "WhatsApp-ல் சமர்ப்பிக்க"
+            },
+            en: {
+                topbarLeft: "🏠 Trusted Rental & Lease Service • 24/7 Support",
+                topbarRight: "Rent: 9.9% | Lease: 1% Service Charge",
+                btnUpload: "+ List Property",
+                langBtn: "🌐 தமிழ்",
+                ownerText: "📢 Property Owners? List your property for FREE!",
+                ownerBtn: "Add Free",
+                heroBadge: "RENT: 9.9% CHARGE • LEASE: 1% CHARGE",
+                heroTitle: "Rent & Lease Houses & Shops",
+                heroDesc: "Direct connection with verified owners. Transparent 9.9% service charge for Rent & 1% for Lease.",
+                areaPlaceholder: "Search area (e.g. Gomathipuram, Anna Nagar...)",
+                searchTxt: "Search",
+                listingsHeading: "Available Properties",
+                f_all: "All",
+                f_rent: "Rent House",
+                f_lease: "Lease House",
+                f_shop_rent: "Rent Shop",
+                f_shop_lease: "Lease Shop",
+                howHeading: "How It Works?",
+                how1Title: "Choose House or Shop",
+                how1Desc: "Select your district and area to browse verified properties.",
+                how2Title: "Visit & Confirm Directly",
+                how2Desc: "Contact via WhatsApp or Call to schedule a direct property visit.",
+                how3Title: "Transparent Service Charge",
+                how3Desc: "Pay only 9.9% for Rental or 1% for Lease after finalization.",
+                footerSub: "Verified Rent & Lease Houses and Commercial Shops across Madurai and Tamil Nadu.",
+                footerChargeTitle: "Transparent Service Charge:",
+                footerOwnerFree: "*100% Free Listing for Property Owners",
+                footerCallLabel: "Contact:",
+                floatingWa: "💬 WhatsApp Help",
+                upModalTitle: "List Property (Free for Owners)",
+                upModalSub: "Fill details. It will be shared directly via WhatsApp.",
+                lblUpType: "Property Type",
+                lblUpLoc: "District & Area",
+                lblUpRent: "Expected Rent & Advance",
+                lblUpSpecs: "BHK & Amenities",
+                lblUpExtra: "Additional Information",
+                btnSubmitForm: "Submit via WhatsApp"
+            }
+        };
+
+        // Helper to normalize fields from your Google Sheet
+        function getField(item, key) {
+            for (const k in item) {
+                if (k.trim().toLowerCase() === key.toLowerCase()) {
+                    return (item[k] || '').toString().trim();
+                }
+            }
+            return '';
+        }
+
+        function getLocalizedItem(item) {
+            const cat = (getField(item, 'category') || getField(item, 'type') || 'rent').toLowerCase();
+            const isLease = cat.includes('lease');
+
+            const title = currentLang === 'ta'
+                ? (getField(item, 'titleTa') || getField(item, 'titleEn') || 'வீடு')
+                : (getField(item, 'titleEn') || getField(item, 'titleTa') || 'House');
+
+            const loc = currentLang === 'ta'
+                ? (getField(item, 'locTa') || getField(item, 'locEn') || 'மதுரை')
+                : (getField(item, 'locEn') || getField(item, 'locTa') || 'Madurai');
+
+            const advRaw = currentLang === 'ta'
+                ? (getField(item, 'advanceTa') || getField(item, 'advanceEn') || '0')
+                : (getField(item, 'advanceEn') || getField(item, 'advanceTa') || '0');
+            const advance = advRaw.startsWith('₹') ? advRaw : '₹' + advRaw;
+
+            let price = currentLang === 'ta'
+                ? (getField(item, 'priceTa') || getField(item, 'priceEn'))
+                : (getField(item, 'priceEn') || getField(item, 'priceTa'));
+            
+            // For Lease properties where priceTa is empty, show Lease Amount cleanly
+            if (!price) {
+                price = isLease ? `${advance} (${currentLang === 'ta' ? 'லீஸ்' : 'Lease'})` : '₹0';
+            }
+
+            let desc = currentLang === 'ta'
+                ? (getField(item, 'descTa') || getField(item, 'descEn'))
+                : (getField(item, 'descEn') || getField(item, 'descTa'));
+            desc = desc.replace(/^descTa:\s*/i, '').trim() || (currentLang === 'ta' ? 'நல்ல குடியிருப்பு பகுதி.' : 'Good residential location.');
+
+            const photos = getField(item, 'photos') || getField(item, 'image');
+            const defaultImg = isLease
+                ? "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80"
+                : "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=600&q=80";
+            const img = photos ? photos.split(',')[0].trim() : defaultImg;
+
+            const badgeLabel = isLease
+                ? (currentLang === 'ta' ? 'லீஸ் (Lease)' : 'Lease')
+                : (currentLang === 'ta' ? 'வாடகை (Rent)' : 'Rent');
+
+            return {
+                id: getField(item, 'id'),
+                category: cat,
+                isLease,
+                badgeLabel,
+                title,
+                loc,
+                price,
+                advance,
+                desc,
+                img,
+                features: getField(item, 'features'),
+                sqft: getField(item, 'sqft'),
+                bathrooms: getField(item, 'bathrooms'),
+                carParking: getField(item, 'car parking'),
+                bikeParking: getField(item, 'bike parking'),
+                evCharging: getField(item, 'ev charging') || getField(item, 'ev charging port'),
+                pets: getField(item, 'pets'),
+                floor: getField(item, 'floor'),
+                status: getField(item, 'status').toLowerCase()
+            };
+        }
+
+        // 2. Language Switcher
+        function toggleLang() {
+            currentLang = (currentLang === 'ta') ? 'en' : 'ta';
+            const t = langData[currentLang];
+
+            document.getElementById('topbarLeft').innerText = t.topbarLeft;
+            document.getElementById('topbarRight').innerText = t.topbarRight;
+            document.getElementById('uploadBtn').innerText = t.btnUpload;
+            document.getElementById('langBtn').innerText = t.langBtn;
+            document.getElementById('ownerBannerText').innerText = t.ownerText;
+            document.getElementById('ownerBannerBtn').innerText = t.ownerBtn;
+            document.getElementById('heroBadge').innerText = t.heroBadge;
+            document.getElementById('heroTitle').innerText = t.heroTitle;
+            document.getElementById('heroDesc').innerText = t.heroDesc;
+            document.getElementById('areaInput').placeholder = t.areaPlaceholder;
+            document.getElementById('searchBtnTxt').innerText = t.searchTxt;
+            document.getElementById('listingsHeading').innerText = t.listingsHeading;
+            document.getElementById('howHeading').innerText = t.howHeading;
+            document.getElementById('how1Title').innerText = t.how1Title;
+            document.getElementById('how1Desc').innerText = t.how1Desc;
+            document.getElementById('how2Title').innerText = t.how2Title;
+            document.getElementById('how2Desc').innerText = t.how2Desc;
+            document.getElementById('how3Title').innerText = t.how3Title;
+            document.getElementById('how3Desc').innerText = t.how3Desc;
+            document.getElementById('footerSub').innerText = t.footerSub;
+            document.getElementById('footerChargeTitle').innerText = t.footerChargeTitle;
+            document.getElementById('footerOwnerFree').innerText = t.footerOwnerFree;
+            document.getElementById('footerCallLabel').innerText = t.footerCallLabel;
+            document.getElementById('floatingWaBtn').innerText = t.floatingWa;
+            document.getElementById('upModalTitle').innerText = t.upModalTitle;
+            document.getElementById('upModalSub').innerText = t.upModalSub;
+            document.getElementById('lblUpType').innerText = t.lblUpType;
+            document.getElementById('lblUpLoc').innerText = t.lblUpLoc;
+            document.getElementById('lblUpRent').innerText = t.lblUpRent;
+            document.getElementById('lblUpSpecs').innerText = t.lblUpSpecs;
+            document.getElementById('lblUpExtra').innerText = t.lblUpExtra;
+            document.getElementById('btnSubmitForm').innerText = t.btnSubmitForm;
+
+            const filters = document.querySelectorAll('.btn-filter');
+            filters.forEach(btn => {
+                const key = 'f_' + btn.getAttribute('data-filter').replace('-', '_');
+                if (t[key]) btn.innerText = t[key];
+            });
+
+            renderCards(getFilteredList());
+        }
+
+        // 3. Modal Controllers
+        const uploadModal = document.getElementById('uploadModal');
+        const detailsModal = document.getElementById('detailsModal');
+
+        function openUpload() { uploadModal.style.display = 'flex'; }
+        function closeUpload() { uploadModal.style.display = 'none'; }
+        function closeDetails() { detailsModal.style.display = 'none'; }
+
+        // 4. View Property Modal Loader
+        function showPropertyDetails(rawItem) {
+            const p = getLocalizedItem(rawItem);
+
+            document.getElementById('detTitle').innerText = p.title;
+            document.getElementById('detLoc').innerText = "📍 " + p.loc;
+            document.getElementById('detPrice').innerText = p.price;
+            document.getElementById('detAdv').innerText = p.advance;
+            document.getElementById('detCharge').innerText = p.isLease ? '1% Service Charge (Lease)' : '9.9% Service Charge (Rent)';
+            document.getElementById('detDesc').innerText = p.desc;
+            document.getElementById('detailImg').src = p.img;
+
+            // Populate facility specs from your Sheet columns
+            const specs = [
+                { label: '📐 Sqft', val: p.sqft },
+                { label: '🏢 Floor', val: p.floor },
+                { label: '🚿 Bathrooms', val: p.bathrooms },
+                { label: '🚗 Car Parking', val: p.carParking },
+                { label: '🏍️ Bike Parking', val: p.bikeParking },
+                { label: '⚡ EV Charging', val: p.evCharging },
+                { label: '🐾 Pets', val: p.pets }
+            ];
+            const specsGrid = document.getElementById('detSpecsGrid');
+            specsGrid.innerHTML = specs
+                .filter(s => s.val)
+                .map(s => `<div class="spec-item"><strong>${s.label}:</strong> ${s.val.toUpperCase()}</div>`)
+                .join('');
+
+            const waMsg = encodeURIComponent(`வணக்கம் TN Rentals, இந்த வீட்டைப் பற்றி அறிய விரும்புகிறேன்:\nID: ${p.id}\n${p.title}\nஇடம்: ${p.loc}`);
+            document.getElementById('detWhatsAppBtn').href = `https://wa.me/${WHATSAPP_PHONE}?text=${waMsg}`;
+
+            detailsModal.style.display = 'flex';
+        }
+
+        // 5. Filter & Search Logic
+        function getFilteredList() {
+            const district = (document.getElementById('districtSelect').value || '').toLowerCase().trim();
+            const area = (document.getElementById('areaInput').value || '').toLowerCase().trim();
+
+            return propertiesData.filter(item => {
+                const status = getField(item, 'status').toLowerCase();
+                if (status && status !== 'available') return false;
+
+                const cat = (getField(item, 'category') || getField(item, 'type')).toLowerCase();
+                const allLoc = (getField(item, 'locTa') + ' ' + getField(item, 'locEn')).toLowerCase();
+                const allTitle = (getField(item, 'titleTa') + ' ' + getField(item, 'titleEn')).toLowerCase();
+
+                let matchCategory = false;
+                if (activeCategory === 'all') matchCategory = true;
+                else if (activeCategory === 'rent') matchCategory = cat.includes('rent') && !cat.includes('shop');
+                else if (activeCategory === 'lease') matchCategory = cat.includes('lease') && !cat.includes('shop');
+                else if (activeCategory === 'shop-rent') matchCategory = cat.includes('shop') && cat.includes('rent');
+                else if (activeCategory === 'shop-lease') matchCategory = cat.includes('shop') && cat.includes('lease');
+
+                let matchDist = !district || allLoc.includes(district) || allTitle.includes(district);
+                let matchArea = !area || allLoc.includes(area) || allTitle.includes(area);
+
+                return matchCategory && matchDist && matchArea;
+            });
+        }
+
+        // 6. Render Cards to Grid
+        function renderCards(list) {
+            const listEl = document.getElementById('propertiesList');
+            const countEl = document.getElementById('propCount');
+            listEl.innerHTML = '';
+
+            countEl.innerText = `${list.length} ${currentLang === 'ta' ? 'சொத்துக்கள்' : 'Properties'}`;
+
+            if (list.length === 0) {
+                listEl.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 30px; color: #64748b;">
+                    ${currentLang === 'ta' ? 'எந்த விவரங்களும் கிடைக்கவில்லை.' : 'No matching properties found.'}
+                </div>`;
+                return;
+            }
+
+            list.forEach(rawItem => {
+                const p = getLocalizedItem(rawItem);
+
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-img-wrapper">
+                        <img src="${p.img}" alt="${p.title}" loading="lazy">
+                        <span class="tag-deal ${p.isLease ? 'lease' : ''}">${p.badgeLabel}</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="price-row">
+                            <span class="price">${p.price}</span>
+                            ${!p.isLease ? `<span class="deposit">Adv: ${p.advance}</span>` : ''}
+                        </div>
+                        <h4 class="card-title">${p.title}</h4>
+                        <div class="location">📍 ${p.loc}</div>
+                        ${p.features ? `<div class="card-features">${p.features}</div>` : ''}
+                        <div class="action-row">
+                            <button type="button" class="view-btn">${currentLang === 'ta' ? 'விவரங்கள்' : 'Details'}</button>
+                            <a href="tel:+918610994817" class="btn-call-card">📞 Call</a>
+                            <a href="https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent('TN Rentals (' + p.id + '): ' + p.title + ' - ' + p.loc + ' குறித்து அறிய விரும்புகிறேன்.')}" target="_blank" class="whatsapp-btn">WhatsApp</a>
+                        </div>
+                    </div>
+                `;
+
+                card.querySelector('.card-img-wrapper').onclick = () => showPropertyDetails(rawItem);
+                card.querySelector('.card-title').onclick = () => showPropertyDetails(rawItem);
+                card.querySelector('.view-btn').onclick = () => showPropertyDetails(rawItem);
+
+                listEl.appendChild(card);
+            });
+        }
+
+        // 7. Load Data from Your Google Sheet
+        function initializeData() {
+            const loading = document.getElementById('loadingState');
+            const listEl = document.getElementById('propertiesList');
+
+            function showData(data) {
+                propertiesData = (data && data.length > 0) ? data : backupProperties;
+                if (loading) loading.style.display = 'none';
+                if (listEl) listEl.style.display = 'grid';
+                renderCards(getFilteredList());
+            }
+
+            if (typeof Papa !== 'undefined') {
+                Papa.parse(SHEET_CSV_URL, {
+                    download: true,
+                    header: true,
+                    skipEmptyLines: true,
+                    complete: function(res) {
+                        showData(res.data);
+                    },
+                    error: function() {
+                        showData(backupProperties);
+                    }
+                });
+            } else {
+                showData(backupProperties);
+            }
+        }
+
+        // 8. Event Listeners Setup
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('langBtn').addEventListener('click', toggleLang);
+            document.getElementById('uploadBtn').addEventListener('click', openUpload);
+            document.getElementById('ownerBannerBtn').addEventListener('click', openUpload);
+            document.getElementById('closeUploadModalBtn').addEventListener('click', closeUpload);
+            document.getElementById('closeDetailsModalBtn').addEventListener('click', closeDetails);
+
+            window.addEventListener('click', (e) => {
+                if (e.target === uploadModal) closeUpload();
+                if (e.target === detailsModal) closeDetails();
+            });
+
+            document.getElementById('districtSelect').addEventListener('change', () => renderCards(getFilteredList()));
+            document.getElementById('areaInput').addEventListener('input', () => renderCards(getFilteredList()));
+            document.getElementById('searchSubmitBtn').addEventListener('click', () => renderCards(getFilteredList()));
+
+            document.querySelectorAll('.btn-filter').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    activeCategory = this.getAttribute('data-filter');
+                    renderCards(getFilteredList());
+                });
+            });
+
+            document.getElementById('uploadForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const pType = document.getElementById('upPropType').value;
+                const loc = document.getElementById('upLocation').value;
+                const amt = document.getElementById('upAmount').value;
+                const specs = document.getElementById('upSpecs').value;
+                const details = document.getElementById('upDetails').value;
+
+                const text = `*புதிய சொத்து பதிவேற்றம் (New Property Listing)*%0A%0A` +
+                             `📌 *வகை:* ${encodeURIComponent(pType)}%0A` +
+                             `📍 *இடம்:* ${encodeURIComponent(loc)}%0A` +
+                             `💰 *வாடகை/அட்வான்ஸ்:* ${encodeURIComponent(amt)}%0A` +
+                             `🏠 *வசதிகள்:* ${encodeURIComponent(specs)}%0A` +
+                             `📝 *கூடுதல் தகவல்:* ${encodeURIComponent(details)}%0A%0A` +
+                             `_TN Rentals தளம் மூலம் அனுப்பப்பட்டது._`;
+
+                window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${text}`, '_blank');
+                closeUpload();
+                document.getElementById('uploadForm').reset();
+            });
+
+            initializeData();
+        });
+    </script>
+</body>
+</html>
