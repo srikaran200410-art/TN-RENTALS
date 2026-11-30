@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>TN Rentals Madurai | Rent House & Lease</title>
-    <meta name="description" content="Find verified rent house in Madurai, lease homes, and commercial shops. 9.9% Service Charge for Rent & 1% for Lease.">
+    <title>TN Rentals Madurai | நம்ம மதுரை வாடகை & லீஸ் வீடுகள்</title>
+    <meta name="description" content="நம்ம மதுரைக்கான பிரத்யேக வாடகை & லீஸ் வீடுகள் மற்றும் கடைகள். 100% நேரடி உரிமையாளர்கள். வாடகை: 9.9% | லீஸ்: 1% கட்டணம்.">
 
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Outfit:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Outfit:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet">
     
     <!-- PapaParse for Google Sheet CSV -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
@@ -46,13 +46,13 @@
         /* Top Notification Bar */
         .topbar {
             background: #060b18;
-            color: #94a3b8;
+            color: #e2e8f0;
             padding: 8px 4%;
-            font-size: 0.75rem;
+            font-size: 0.76rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
             flex-wrap: wrap;
             gap: 4px;
         }
@@ -81,9 +81,9 @@
         }
 
         .brand-logo-icon {
-            width: 34px;
-            height: 34px;
-            min-width: 34px;
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
             background: linear-gradient(135deg, #0a1128, #1c3d5a);
             border: 1.5px solid var(--accent);
             border-radius: 6px;
@@ -93,24 +93,24 @@
         }
 
         .brand-logo-icon svg {
-            width: 18px;
-            height: 18px;
+            width: 19px;
+            height: 19px;
             fill: var(--accent);
         }
 
         .brand-name {
             font-family: 'Cinzel', serif;
-            font-size: 0.95rem;
+            font-size: 0.96rem;
             font-weight: 800;
             color: var(--primary);
             line-height: 1.1;
         }
         .brand-name span { color: var(--accent); }
         .brand-sub {
-            font-size: 0.6rem;
-            font-weight: 700;
+            font-size: 0.62rem;
+            font-weight: 800;
             color: #b45309;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             text-transform: uppercase;
         }
 
@@ -155,7 +155,7 @@
             background: linear-gradient(90deg, #1e293b, #0f172a);
             border-bottom: 1px solid rgba(197, 160, 89, 0.3);
             color: #fff;
-            padding: 10px 16px;
+            padding: 9px 16px;
             text-align: center;
             font-size: 0.82rem;
             display: flex;
@@ -176,36 +176,60 @@
             touch-action: manipulation;
         }
 
-        /* Hero Header */
+        /* Hero Header - Madurai Trust Focused */
         .hero {
-            background: linear-gradient(180deg, rgba(10, 17, 40, 0.9) 0%, rgba(10, 17, 40, 0.95) 100%), 
+            background: linear-gradient(180deg, rgba(10, 17, 40, 0.88) 0%, rgba(10, 17, 40, 0.96) 100%), 
                         url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;
             color: #fff;
-            padding: 35px 16px 25px;
+            padding: 32px 16px 32px;
             text-align: center;
         }
-        .hero-badge {
+        .madurai-trust-pill {
             display: inline-block;
-            background: rgba(197, 160, 89, 0.2);
-            border: 1px solid var(--accent);
+            background: linear-gradient(90deg, rgba(197, 160, 89, 0.25), rgba(197, 160, 89, 0.15));
+            border: 1.5px solid var(--accent);
             color: #fde68a;
-            font-size: 0.75rem;
+            font-size: 0.8rem;
             font-weight: 800;
-            padding: 4px 12px;
-            border-radius: 20px;
-            margin-bottom: 10px;
+            padding: 5px 14px;
+            border-radius: 25px;
+            margin-bottom: 12px;
+            letter-spacing: 0.3px;
         }
         .hero h1 {
-            font-family: 'Cinzel', serif;
-            font-size: 1.45rem;
-            line-height: 1.3;
-            margin-bottom: 6px;
+            font-size: 1.48rem;
+            font-weight: 800;
+            line-height: 1.35;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+        .hero h1 span {
+            color: #fbbf24;
         }
         .hero p {
             color: #cbd5e1;
             font-size: 0.88rem;
-            max-width: 600px;
+            max-width: 620px;
+            margin: 0 auto 16px;
+        }
+
+        /* Trust Badges Row on Front Screen */
+        .trust-strip {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            max-width: 750px;
             margin: 0 auto;
+        }
+        .trust-chip {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #f8fafc;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 8px;
         }
 
         /* Filter & Search Bar Area */
@@ -214,8 +238,8 @@
             background: #ffffff;
             padding: 14px;
             border-radius: 12px;
-            margin: -15px auto 20px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin: -18px auto 20px;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.1);
             display: flex;
             flex-direction: column;
             gap: 12px;
@@ -303,8 +327,8 @@
         }
 
         .section-header h2 { 
-            font-family: 'Cinzel', serif;
-            font-size: 1.25rem; 
+            font-size: 1.2rem; 
+            font-weight: 800;
             color: var(--primary);
         }
 
@@ -351,6 +375,18 @@
             text-transform: uppercase;
         }
         .tag-deal.lease { background: var(--lease-color); }
+
+        .tag-verified {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(10, 17, 40, 0.85);
+            color: #4ade80;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.68rem;
+            font-weight: 700;
+        }
 
         .card-body {
             padding: 14px;
@@ -655,7 +691,7 @@
 
     <!-- Top Bar -->
     <div class="topbar">
-        <div id="topbarLeft">🏠 நம்பகமான வீடு & கடை சேவை • 24/7 உதவி</div>
+        <div id="topbarLeft">🏛️ நம்ம மதுரைக்கான நம்பகமான வாடகை & லீஸ் தளம்</div>
         <div><span id="topbarRight">வாடகை: 9.9% | லீஸ்: 1% கட்டணம்</span></div>
     </div>
 
@@ -667,7 +703,7 @@
             </div>
             <div style="display:flex; flex-direction:column;">
                 <div class="brand-name">TN <span>RENTALS</span></div>
-                <div class="brand-sub">Rent 9.9% • Lease 1%</div>
+                <div class="brand-sub">MADURAI • RENT 9.9% • LEASE 1%</div>
             </div>
         </div>
 
@@ -679,33 +715,43 @@
 
     <!-- Owner Notice Banner -->
     <div class="owner-banner">
-        <span id="ownerBannerText">📢 வீட்டு உரிமையாளர்களா? உங்கள் வீட்டை இலவசமாகப் பதிவிடுங்கள்!</span>
+        <span id="ownerBannerText">📢 மதுரை வீட்டு உரிமையாளர்களா? உங்கள் வீட்டை இலவசமாகப் பதிவிடுங்கள்!</span>
         <button type="button" id="ownerBannerBtn">இலவசமாக சேர்க்க</button>
     </div>
 
-    <!-- Hero Header -->
+    <!-- Hero Header (Front Screen Madurai Focus) -->
     <section class="hero">
-        <div class="hero-badge" id="heroBadge">RENT: 9.9% CHARGE • LEASE: 1% CHARGE</div>
-        <h1 id="heroTitle">வாடகை & ஒத்தி வீடுகள் மற்றும் கடைகள்</h1>
-        <p id="heroDesc">சரிபார்க்கப்பட்ட உரிமையாளர்கள் மற்றும் நேரடி தொடர்பு. வாடகைக்கு 9.9% மற்றும் லீஸுக்கு 1% மட்டுமே சர்வீஸ் கட்டணம்.</p>
+        <div class="madurai-trust-pill" id="heroBadge">🏛️ நம்ம மதுரை மக்களுக்கான பிரத்யேக வீடு & கடை தளம்</div>
+        <h1 id="heroTitle">மதுரையில் வீடு & கடை தேடுகிறீர்களா? <span>நேரடி உரிமையாளர்களுடன்</span> இணையுங்கள்!</h1>
+        <p id="heroDesc">மதுரையின் அனைத்து ஏரியாக்களிலும் நேரில் சரிபார்க்கப்பட்ட வாடகை & ஒத்தி (Lease) வீடுகள். நம்பிக்கையான சேவை மற்றும் எளிய வழிகாட்டல்.</p>
+        
+        <div class="trust-strip">
+            <div class="trust-chip" id="trustChip1">✅ 100% நேரடி உரிமையாளர்கள்</div>
+            <div class="trust-chip" id="trustChip2">🔍 மதுரையில் சரிபார்க்கப்பட்ட வீடுகள்</div>
+            <div class="trust-chip" id="trustChip3">💰 வாடகை 9.9% | லீஸ் 1% மட்டுமே</div>
+        </div>
     </section>
 
-    <!-- Search & Filter Controls -->
+    <!-- Search & Filter Controls (Madurai Only) -->
     <div class="search-container">
         <div class="search-row">
-            <select id="districtSelect" class="district-select">
-                <option value="">📍 அனைத்து மாவட்டங்கள் (All Districts)</option>
-                <option value="madurai">மதுரை (Madurai)</option>
-                <option value="chennai">சென்னை (Chennai)</option>
-                <option value="coimbatore">கோயம்புத்தூர் (Coimbatore)</option>
-                <option value="trichy">திருச்சிராப்பள்ளி (Trichy)</option>
-                <option value="salem">சேலம் (Salem)</option>
-                <option value="dindigul">திண்டுக்கல் (Dindigul)</option>
-                <option value="theni">தேனி (Theni)</option>
-                <option value="virudhunagar">விருதுநகர் (Virudhunagar)</option>
+            <select id="maduraiAreaSelect" class="district-select">
+                <option value="">📍 மதுரை - அனைத்து ஏரியாக்களும் (All Madurai Areas)</option>
+                <option value="anna nagar">அண்ணா நகர் (Anna Nagar)</option>
+                <option value="kk nagar">கே.கே. நகர் (K.K. Nagar)</option>
+                <option value="gomathipuram">கோமதிபுரம் (Gomathipuram)</option>
+                <option value="karuppayurani">கருப்பாயூரணி (Karuppayurani)</option>
+                <option value="simmakkal">சிம்மக்கல் (Simmakkal)</option>
+                <option value="thirunagar">திருநகர் (Thirunagar)</option>
+                <option value="mattuthavani">மாட்டுத்தாவணி (Mattuthavani)</option>
+                <option value="teppakulam">தெப்பக்குளம் (Teppakulam)</option>
+                <option value="alagar kovil">அழகர் கோவில் ரோடு (Alagar Kovil Rd)</option>
+                <option value="arapalayam">ஆரப்பாளையம் (Arapalayam)</option>
+                <option value="ss colony">எஸ்.எஸ். காலனி (SS Colony)</option>
+                <option value="villapuram">வில்லாபுரம் (Villapuram)</option>
             </select>
 
-            <input type="text" id="areaInput" class="search-input-box" placeholder="ஏரியா தேடுக (எ.கா: Anna Nagar, கோமதிபுரம்...)">
+            <input type="text" id="areaInput" class="search-input-box" placeholder="மதுரை ஏரியா தேடுக (எ.கா: கோமதிபுரம், Anna Nagar...)">
 
             <button type="button" class="btn-search-trigger" id="searchSubmitBtn">🔍 <span id="searchBtnTxt">தேட</span></button>
         </div>
@@ -722,11 +768,11 @@
     <!-- Main Content Area -->
     <main class="main-container">
         <div class="section-header">
-            <h2 id="listingsHeading">கிடைக்கும் சொத்துக்கள்</h2>
+            <h2 id="listingsHeading">மதுரையில் கிடைக்கும் சொத்துக்கள்</h2>
             <span id="propCount" style="color: var(--text-muted); font-size: 0.85rem;">ஏற்றப்படுகிறது...</span>
         </div>
 
-        <div id="loadingState">🔄 விவரங்கள் ஏற்றப்படுகின்றன...</div>
+        <div id="loadingState">🔄 மதுரை வீடுகளின் விவரங்கள் ஏற்றப்படுகின்றன...</div>
         <div class="grid" id="propertiesList" style="display: none;"></div>
     </main>
 
@@ -738,8 +784,8 @@
         <div class="how-grid">
             <div class="how-card">
                 <span class="how-step">படி 1 / STEP 1</span>
-                <h4 id="how1Title">வீடு அல்லது கடையைத் தேர்ந்தெடுக்கவும்</h4>
-                <p id="how1Desc">உங்கள் மாவட்டத்தையும் ஏரியாவையும் தேடி பிடித்த வீட்டைத் தேர்வு செய்யுங்கள்.</p>
+                <h4 id="how1Title">மதுரையில் வீடு அல்லது கடையைத் தேர்ந்தெடுக்கவும்</h4>
+                <p id="how1Desc">உங்களுக்கு விருப்பமான மதுரை ஏரியாவைத் தேடி பிடித்த வீட்டைத் தேர்வு செய்யுங்கள்.</p>
             </div>
             <div class="how-card">
                 <span class="how-step">படி 2 / STEP 2</span>
@@ -757,13 +803,13 @@
     <!-- Footer -->
     <footer class="site-footer">
         <div class="footer-inner">
-            <div class="footer-brand">TN <span>RENTALS</span></div>
-            <p class="footer-sub" id="footerSub">மதுரை மற்றும் தமிழ்நாடு முழுவதும் சரிபார்க்கப்பட்ட வாடகை & லீஸ் வீடுகள் மற்றும் கடைகள்.</p>
+            <div class="footer-brand">TN <span>RENTALS</span> • MADURAI</div>
+            <p class="footer-sub" id="footerSub">நம்ம மதுரை மக்களுக்கான சரிபார்க்கப்பட்ட வாடகை & லீஸ் வீடுகள் மற்றும் கடைகள்.</p>
             
             <div class="footer-charge-box">
                 <div style="color: #fde68a; font-weight: 700; margin-bottom: 4px;" id="footerChargeTitle">வெளிப்படையான சர்வீஸ் கட்டணம்:</div>
                 <div id="footerChargeRates">🏠 வாடகை (Rent): <strong>9.9%</strong> &nbsp;|&nbsp; 🔑 லீஸ் (Lease): <strong>1%</strong></div>
-                <div style="color: #4ade80; font-size: 0.75rem; margin-top: 4px;" id="footerOwnerFree">*வீட்டு உரிமையாளர்களுக்கு பதிவேற்றம் முற்றிலும் இலவசம்</div>
+                <div style="color: #4ade80; font-size: 0.75rem; margin-top: 4px;" id="footerOwnerFree">*மதுரை வீட்டு உரிமையாளர்களுக்கு பதிவேற்றம் முற்றிலும் இலவசம்</div>
             </div>
 
             <div class="footer-contact">
@@ -771,13 +817,13 @@
             </div>
 
             <div class="footer-copy">
-                © 2026 TN Rentals (tnrental.in). அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.
+                © 2026 TN Rentals Madurai (tnrental.in). அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.
             </div>
         </div>
     </footer>
 
     <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/918610994817?text=வணக்கம்%20TN%20Rentals,%20எனக்கு%20வாடகை/லீஸ்%20வீடு%20தேவை." target="_blank" class="floating-wa" id="floatingWaBtn">
+    <a href="https://wa.me/918610994817?text=வணக்கம்%20TN%20Rentals,%20மதுரையில்%20எனக்கு%20வாடகை/லீஸ்%20வீடு%20தேவை." target="_blank" class="floating-wa" id="floatingWaBtn">
         💬 WhatsApp உதவி
     </a>
 
@@ -785,7 +831,7 @@
     <div id="uploadModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" id="closeUploadModalBtn">&times;</span>
-            <h3 id="upModalTitle" style="font-size: 1.15rem; margin-bottom: 4px;">சொத்தை பதிவேற்றவும் (உரிமையாளர்களுக்கு இலவசம்)</h3>
+            <h3 id="upModalTitle" style="font-size: 1.15rem; margin-bottom: 4px;">மதுரை சொத்தை பதிவேற்றவும் (இலவசம்)</h3>
             <p id="upModalSub" style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">விவரங்களை பூர்த்தி செய்யவும். WhatsApp மூலம் நேரடியாக பகிரப்படும்.</p>
             
             <form id="uploadForm">
@@ -800,8 +846,8 @@
                 </div>
 
                 <div class="form-group">
-                    <label id="lblUpLoc">மாவட்டம் & ஏரியா</label>
-                    <input type="text" id="upLocation" placeholder="Madurai, Anna Nagar..." required>
+                    <label id="lblUpLoc">மதுரை ஏரியா (Madurai Area)</label>
+                    <input type="text" id="upLocation" placeholder="உதாரணம்: Anna Nagar, Gomathipuram, Madurai..." required>
                 </div>
 
                 <div class="form-group">
@@ -874,8 +920,8 @@
                 titleEn: "2 BHK Independent House",
                 priceTa: "₹10,000 / மாதம்",
                 priceEn: "₹10,000 / month",
-                advanceTa: "₹50,000",
-                advanceEn: "₹50,000",
+                advanceTa: "50,000",
+                advanceEn: "50,000",
                 locTa: "கோமதிபுரம், மதுரை",
                 locEn: "Gomathipuram, Madurai",
                 descTa: "முதல் தளம், கார் பார்க்கிங், 24 மணி நேர தண்ணீர் வசதி உண்டு.",
@@ -895,10 +941,10 @@
                 category: "lease",
                 titleTa: "1 BHK லீஸ் வீடு",
                 titleEn: "1 BHK Lease House",
-                priceTa: "₹10,00,000 (லீஸ்)",
-                priceEn: "₹10,00,000 (Lease)",
-                advanceTa: "₹10,00,000",
-                advanceEn: "₹10,00,000",
+                priceTa: "",
+                priceEn: "",
+                advanceTa: "10,00,000",
+                advanceEn: "10,00,000",
                 locTa: "கருப்பாயூரணி, மதுரை",
                 locEn: "Karuppayurani, Madurai",
                 descTa: "முதல் தளம், அமைதியான குடியிருப்பு பகுதி.",
@@ -918,78 +964,84 @@
         // Multilingual Text Map
         const langData = {
             ta: {
-                topbarLeft: "🏠 நம்பகமான வீடு & கடை சேவை • 24/7 உதவி",
+                topbarLeft: "🏛️ நம்ம மதுரைக்கான நம்பகமான வாடகை & லீஸ் தளம்",
                 topbarRight: "வாடகை: 9.9% | லீஸ்: 1% கட்டணம்",
                 btnUpload: "+ வீட்டை பதிவேற்றம்",
                 langBtn: "🌐 EN",
-                ownerText: "📢 வீட்டு உரிமையாளர்களா? உங்கள் வீட்டை இலவசமாகப் பதிவிடுங்கள்!",
+                ownerText: "📢 மதுரை வீட்டு உரிமையாளர்களா? உங்கள் வீட்டை இலவசமாகப் பதிவிடுங்கள்!",
                 ownerBtn: "இலவசமாக சேர்க்க",
-                heroBadge: "RENT: 9.9% CHARGE • LEASE: 1% CHARGE",
-                heroTitle: "வாடகை & ஒத்தி வீடுகள் மற்றும் கடைகள்",
-                heroDesc: "சரிபார்க்கப்பட்ட உரிமையாளர்கள் மற்றும் நேரடி தொடர்பு. வாடகைக்கு 9.9% மற்றும் லீஸுக்கு 1% மட்டுமே சர்வீஸ் கட்டணம்.",
-                areaPlaceholder: "ஏரியா தேடுக (எ.கா: கோமதிபுரம், Anna Nagar...)",
+                heroBadge: "🏛️ நம்ம மதுரை மக்களுக்கான பிரத்யேக வீடு & கடை தளம்",
+                heroTitleHTML: "மதுரையில் வீடு & கடை தேடுகிறீர்களா? <span>நேரடி உரிமையாளர்களுடன்</span> இணையுங்கள்!",
+                heroDesc: "மதுரையின் அனைத்து ஏரியாக்களிலும் நேரில் சரிபார்க்கப்பட்ட வாடகை & ஒத்தி (Lease) வீடுகள். நம்பிக்கையான சேவை மற்றும் எளிய வழிகாட்டல்.",
+                trustChip1: "✅ 100% நேரடி உரிமையாளர்கள்",
+                trustChip2: "🔍 மதுரையில் சரிபார்க்கப்பட்ட வீடுகள்",
+                trustChip3: "💰 வாடகை 9.9% | லீஸ் 1% மட்டுமே",
+                areaPlaceholder: "மதுரை ஏரியா தேடுக (எ.கா: கோமதிபுரம், Anna Nagar...)",
                 searchTxt: "தேட",
-                listingsHeading: "கிடைக்கும் சொத்துக்கள்",
+                listingsHeading: "மதுரையில் கிடைக்கும் சொத்துக்கள்",
                 f_all: "அனைத்தும்",
                 f_rent: "வாடகை வீடு",
                 f_lease: "லீஸ் வீடு",
                 f_shop_rent: "வாடகை கடை",
                 f_shop_lease: "லீஸ் கடை",
                 howHeading: "எப்படிச் செயல்படுகிறது?",
-                how1Title: "வீடு அல்லது கடையைத் தேர்ந்தெடுக்கவும்",
-                how1Desc: "உங்கள் மாவட்டத்தையும் ஏரியாவையும் தேடி பிடித்த வீட்டைத் தேர்வு செய்யுங்கள்.",
+                how1Title: "மதுரையில் வீடு அல்லது கடையைத் தேர்ந்தெடுக்கவும்",
+                how1Desc: "உங்களுக்கு விருப்பமான மதுரை ஏரியாவைத் தேடி பிடித்த வீட்டைத் தேர்வு செய்யுங்கள்.",
                 how2Title: "நேரடியாகப் பார்த்து உறுதி செய்யவும்",
                 how2Desc: "WhatsApp அல்லது Call மூலம் தொடர்பு கொண்டு வீட்டை நேரில் சென்று பாருங்கள்.",
                 how3Title: "எளிய சர்வீஸ் கட்டணம்",
                 how3Desc: "வீடு முடிவான பிறகு வாடகைக்கு 9.9% அல்லது லீஸுக்கு 1% மட்டும் செலுத்தினால் போதும்.",
-                footerSub: "மதுரை மற்றும் தமிழ்நாடு முழுவதும் சரிபார்க்கப்பட்ட வாடகை & லீஸ் வீடுகள் மற்றும் கடைகள்.",
+                footerSub: "நம்ம மதுரை மக்களுக்கான சரிபார்க்கப்பட்ட வாடகை & லீஸ் வீடுகள் மற்றும் கடைகள்.",
                 footerChargeTitle: "வெளிப்படையான சர்வீஸ் கட்டணம்:",
-                footerOwnerFree: "*வீட்டு உரிமையாளர்களுக்கு பதிவேற்றம் முற்றிலும் இலவசம்",
+                footerOwnerFree: "*மதுரை வீட்டு உரிமையாளர்களுக்கு பதிவேற்றம் முற்றிலும் இலவசம்",
                 footerCallLabel: "தொடர்புக்கு:",
                 floatingWa: "💬 WhatsApp உதவி",
-                upModalTitle: "சொத்தை பதிவேற்றவும் (உரிமையாளர்களுக்கு இலவசம்)",
+                upModalTitle: "மதுரை சொத்தை பதிவேற்றவும் (இலவசம்)",
                 upModalSub: "விவரங்களை பூர்த்தி செய்யவும். WhatsApp மூலம் நேரடியாக பகிரப்படும்.",
                 lblUpType: "சொத்தின் வகை",
-                lblUpLoc: "மாவட்டம் & ஏரியா",
+                lblUpLoc: "மதுரை ஏரியா (Madurai Area)",
                 lblUpRent: "எதிர்பார்க்கும் வாடகை & முன்பணம் (Advance)",
                 lblUpSpecs: "படுக்கையறை & வசதிகள்",
                 lblUpExtra: "கூடுதல் தகவல்",
                 btnSubmitForm: "WhatsApp-ல் சமர்ப்பிக்க"
             },
             en: {
-                topbarLeft: "🏠 Trusted Rental & Lease Service • 24/7 Support",
+                topbarLeft: "🏛️ Madurai's Trusted House & Shop Rental Platform",
                 topbarRight: "Rent: 9.9% | Lease: 1% Service Charge",
                 btnUpload: "+ List Property",
                 langBtn: "🌐 தமிழ்",
-                ownerText: "📢 Property Owners? List your property for FREE!",
+                ownerText: "📢 Madurai Property Owners? List your property for FREE!",
                 ownerBtn: "Add Free",
-                heroBadge: "RENT: 9.9% CHARGE • LEASE: 1% CHARGE",
-                heroTitle: "Rent & Lease Houses & Shops",
-                heroDesc: "Direct connection with verified owners. Transparent 9.9% service charge for Rent & 1% for Lease.",
-                areaPlaceholder: "Search area (e.g. Gomathipuram, Anna Nagar...)",
+                heroBadge: "🏛️ EXCLUSIVE FOR NAMMA MADURAI PEOPLE",
+                heroTitleHTML: "Looking for House or Shop in Madurai? Connect with <span>Direct Owners!</span>",
+                heroDesc: "Verified Rent & Lease houses and shops across all areas in Madurai. Trusted service & transparent guidance.",
+                trustChip1: "✅ 100% Direct Owners",
+                trustChip2: "🔍 Verified in Madurai",
+                trustChip3: "💰 Rent 9.9% | Lease 1% Only",
+                areaPlaceholder: "Search Madurai area (e.g. Gomathipuram, Anna Nagar...)",
                 searchTxt: "Search",
-                listingsHeading: "Available Properties",
+                listingsHeading: "Available Properties in Madurai",
                 f_all: "All",
                 f_rent: "Rent House",
                 f_lease: "Lease House",
                 f_shop_rent: "Rent Shop",
                 f_shop_lease: "Lease Shop",
                 howHeading: "How It Works?",
-                how1Title: "Choose House or Shop",
-                how1Desc: "Select your district and area to browse verified properties.",
+                how1Title: "Choose House or Shop in Madurai",
+                how1Desc: "Select your preferred Madurai area to browse verified properties.",
                 how2Title: "Visit & Confirm Directly",
                 how2Desc: "Contact via WhatsApp or Call to schedule a direct property visit.",
                 how3Title: "Transparent Service Charge",
                 how3Desc: "Pay only 9.9% for Rental or 1% for Lease after finalization.",
-                footerSub: "Verified Rent & Lease Houses and Commercial Shops across Madurai and Tamil Nadu.",
+                footerSub: "Verified Rent & Lease Houses and Commercial Shops for Namma Madurai.",
                 footerChargeTitle: "Transparent Service Charge:",
-                footerOwnerFree: "*100% Free Listing for Property Owners",
+                footerOwnerFree: "*100% Free Listing for Madurai Property Owners",
                 footerCallLabel: "Contact:",
                 floatingWa: "💬 WhatsApp Help",
-                upModalTitle: "List Property (Free for Owners)",
+                upModalTitle: "List Madurai Property (Free for Owners)",
                 upModalSub: "Fill details. It will be shared directly via WhatsApp.",
                 lblUpType: "Property Type",
-                lblUpLoc: "District & Area",
+                lblUpLoc: "Madurai Area",
                 lblUpRent: "Expected Rent & Advance",
                 lblUpSpecs: "BHK & Amenities",
                 lblUpExtra: "Additional Information",
@@ -1007,6 +1059,12 @@
             return '';
         }
 
+        function formatRupee(val) {
+            if (!val) return '';
+            const cleaned = val.replace(/^₹+/g, '').trim();
+            return cleaned ? '₹' + cleaned : '';
+        }
+
         function getLocalizedItem(item) {
             const cat = (getField(item, 'category') || getField(item, 'type') || 'rent').toLowerCase();
             const isLease = cat.includes('lease');
@@ -1022,14 +1080,14 @@
             const advRaw = currentLang === 'ta'
                 ? (getField(item, 'advanceTa') || getField(item, 'advanceEn') || '0')
                 : (getField(item, 'advanceEn') || getField(item, 'advanceTa') || '0');
-            const advance = advRaw.startsWith('₹') ? advRaw : '₹' + advRaw;
+            const advance = formatRupee(advRaw) || '₹0';
 
-            let price = currentLang === 'ta'
+            let priceRaw = currentLang === 'ta'
                 ? (getField(item, 'priceTa') || getField(item, 'priceEn'))
                 : (getField(item, 'priceEn') || getField(item, 'priceTa'));
+            let price = formatRupee(priceRaw);
             
-            // For Lease properties where priceTa is empty, show Lease Amount cleanly
-            if (!price) {
+            if (!price || price === '₹0') {
                 price = isLease ? `${advance} (${currentLang === 'ta' ? 'லீஸ்' : 'Lease'})` : '₹0';
             }
 
@@ -1083,8 +1141,11 @@
             document.getElementById('ownerBannerText').innerText = t.ownerText;
             document.getElementById('ownerBannerBtn').innerText = t.ownerBtn;
             document.getElementById('heroBadge').innerText = t.heroBadge;
-            document.getElementById('heroTitle').innerText = t.heroTitle;
+            document.getElementById('heroTitle').innerHTML = t.heroTitleHTML;
             document.getElementById('heroDesc').innerText = t.heroDesc;
+            document.getElementById('trustChip1').innerText = t.trustChip1;
+            document.getElementById('trustChip2').innerText = t.trustChip2;
+            document.getElementById('trustChip3').innerText = t.trustChip3;
             document.getElementById('areaInput').placeholder = t.areaPlaceholder;
             document.getElementById('searchBtnTxt').innerText = t.searchTxt;
             document.getElementById('listingsHeading').innerText = t.listingsHeading;
@@ -1138,7 +1199,6 @@
             document.getElementById('detDesc').innerText = p.desc;
             document.getElementById('detailImg').src = p.img;
 
-            // Populate facility specs from your Sheet columns
             const specs = [
                 { label: '📐 Sqft', val: p.sqft },
                 { label: '🏢 Floor', val: p.floor },
@@ -1154,16 +1214,31 @@
                 .map(s => `<div class="spec-item"><strong>${s.label}:</strong> ${s.val.toUpperCase()}</div>`)
                 .join('');
 
-            const waMsg = encodeURIComponent(`வணக்கம் TN Rentals, இந்த வீட்டைப் பற்றி அறிய விரும்புகிறேன்:\nID: ${p.id}\n${p.title}\nஇடம்: ${p.loc}`);
+            const waMsg = encodeURIComponent(`வணக்கம் TN Rentals Madurai, இந்த வீட்டைப் பற்றி அறிய விரும்புகிறேன்:\nID: ${p.id}\n${p.title}\nஇடம்: ${p.loc}`);
             document.getElementById('detWhatsAppBtn').href = `https://wa.me/${WHATSAPP_PHONE}?text=${waMsg}`;
 
             detailsModal.style.display = 'flex';
         }
 
-        // 5. Filter & Search Logic
+        // 5. Filter & Search Logic (Madurai Areas)
         function getFilteredList() {
-            const district = (document.getElementById('districtSelect').value || '').toLowerCase().trim();
-            const area = (document.getElementById('areaInput').value || '').toLowerCase().trim();
+            const selectedArea = (document.getElementById('maduraiAreaSelect').value || '').toLowerCase().trim();
+            const typedArea = (document.getElementById('areaInput').value || '').toLowerCase().trim();
+
+            const areaKeywords = {
+                'anna nagar': ['anna nagar', 'அண்ணா நகர்'],
+                'kk nagar': ['kk nagar', 'k.k. nagar', 'கே.கே. நகர்'],
+                'gomathipuram': ['gomathipuram', 'comathipuram', 'கோமதிபுரம்'],
+                'karuppayurani': ['karuppayurani', 'கருப்பாயூரணி'],
+                'simmakkal': ['simmakkal', 'சிம்மக்கல்'],
+                'thirunagar': ['thirunagar', 'திருநகர்'],
+                'mattuthavani': ['mattuthavani', 'மாட்டுத்தாவணி'],
+                'teppakulam': ['teppakulam', 'தெப்பக்குளம்'],
+                'alagar kovil': ['alagar', 'அழகர்'],
+                'arapalayam': ['arapalayam', 'ஆரப்பாளையம்'],
+                'ss colony': ['ss colony', 'எஸ்.எஸ்'],
+                'villapuram': ['villapuram', 'வில்லாபுரம்']
+            };
 
             return propertiesData.filter(item => {
                 const status = getField(item, 'status').toLowerCase();
@@ -1180,10 +1255,15 @@
                 else if (activeCategory === 'shop-rent') matchCategory = cat.includes('shop') && cat.includes('rent');
                 else if (activeCategory === 'shop-lease') matchCategory = cat.includes('shop') && cat.includes('lease');
 
-                let matchDist = !district || allLoc.includes(district) || allTitle.includes(district);
-                let matchArea = !area || allLoc.includes(area) || allTitle.includes(area);
+                let matchSelect = true;
+                if (selectedArea) {
+                    const terms = areaKeywords[selectedArea] || [selectedArea];
+                    matchSelect = terms.some(term => allLoc.includes(term) || allTitle.includes(term));
+                }
 
-                return matchCategory && matchDist && matchArea;
+                let matchTyped = !typedArea || allLoc.includes(typedArea) || allTitle.includes(typedArea);
+
+                return matchCategory && matchSelect && matchTyped;
             });
         }
 
@@ -1197,7 +1277,7 @@
 
             if (list.length === 0) {
                 listEl.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 30px; color: #64748b;">
-                    ${currentLang === 'ta' ? 'எந்த விவரங்களும் கிடைக்கவில்லை.' : 'No matching properties found.'}
+                    ${currentLang === 'ta' ? 'இந்த ஏரியாவில் தற்போது வீடுகள் இல்லை.' : 'No matching properties found in this Madurai area.'}
                 </div>`;
                 return;
             }
@@ -1211,6 +1291,7 @@
                     <div class="card-img-wrapper">
                         <img src="${p.img}" alt="${p.title}" loading="lazy">
                         <span class="tag-deal ${p.isLease ? 'lease' : ''}">${p.badgeLabel}</span>
+                        <span class="tag-verified">✔ Madurai Verified</span>
                     </div>
                     <div class="card-body">
                         <div class="price-row">
@@ -1223,7 +1304,7 @@
                         <div class="action-row">
                             <button type="button" class="view-btn">${currentLang === 'ta' ? 'விவரங்கள்' : 'Details'}</button>
                             <a href="tel:+918610994817" class="btn-call-card">📞 Call</a>
-                            <a href="https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent('TN Rentals (' + p.id + '): ' + p.title + ' - ' + p.loc + ' குறித்து அறிய விரும்புகிறேன்.')}" target="_blank" class="whatsapp-btn">WhatsApp</a>
+                            <a href="https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent('TN Rentals Madurai (' + p.id + '): ' + p.title + ' - ' + p.loc + ' குறித்து அறிய விரும்புகிறேன்.')}" target="_blank" class="whatsapp-btn">WhatsApp</a>
                         </div>
                     </div>
                 `;
@@ -1278,7 +1359,7 @@
                 if (e.target === detailsModal) closeDetails();
             });
 
-            document.getElementById('districtSelect').addEventListener('change', () => renderCards(getFilteredList()));
+            document.getElementById('maduraiAreaSelect').addEventListener('change', () => renderCards(getFilteredList()));
             document.getElementById('areaInput').addEventListener('input', () => renderCards(getFilteredList()));
             document.getElementById('searchSubmitBtn').addEventListener('click', () => renderCards(getFilteredList()));
 
@@ -1299,13 +1380,13 @@
                 const specs = document.getElementById('upSpecs').value;
                 const details = document.getElementById('upDetails').value;
 
-                const text = `*புதிய சொத்து பதிவேற்றம் (New Property Listing)*%0A%0A` +
+                const text = `*புதிய மதுரை சொத்து பதிவேற்றம் (New Madurai Listing)*%0A%0A` +
                              `📌 *வகை:* ${encodeURIComponent(pType)}%0A` +
-                             `📍 *இடம்:* ${encodeURIComponent(loc)}%0A` +
+                             `📍 *மதுரை ஏரியா:* ${encodeURIComponent(loc)}%0A` +
                              `💰 *வாடகை/அட்வான்ஸ்:* ${encodeURIComponent(amt)}%0A` +
                              `🏠 *வசதிகள்:* ${encodeURIComponent(specs)}%0A` +
                              `📝 *கூடுதல் தகவல்:* ${encodeURIComponent(details)}%0A%0A` +
-                             `_TN Rentals தளம் மூலம் அனுப்பப்பட்டது._`;
+                             `_TN Rentals Madurai தளம் மூலம் அனுப்பப்பட்டது._`;
 
                 window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${text}`, '_blank');
                 closeUpload();
