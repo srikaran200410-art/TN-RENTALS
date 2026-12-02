@@ -44,6 +44,15 @@
             }
         }
 
+        @keyframes footerEdgeGlow {
+            0%, 100% {
+                box-shadow: 0 -4px 20px rgba(251, 191, 36, 0.25), 0 0 24px rgba(34, 211, 238, 0.22), inset 0 1px 12px rgba(251, 191, 36, 0.14);
+            }
+            50% {
+                box-shadow: 0 -4px 24px rgba(34, 211, 238, 0.35), 0 0 28px rgba(251, 191, 36, 0.3), inset 0 1px 16px rgba(34, 211, 238, 0.18);
+            }
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -522,7 +531,6 @@
             text-decoration: none;
         }
 
-        /* Multi-Photo Strip inside Modal */
         .gallery-thumbs {
             display: flex;
             gap: 6px;
@@ -558,46 +566,125 @@
             border-radius: 6px;
         }
 
+        /* Model F5: Architectural Amber & Cyan Edge Footer */
         .site-footer {
-            background: rgba(7, 12, 26, 0.92);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            padding: 28px 16px 76px;
-            margin-top: 24px;
-            border-top: 1.5px solid rgba(251, 191, 36, 0.45);
-            text-align: center;
+            max-width: 920px;
+            width: 92%;
+            margin: 24px auto 20px;
+            padding-bottom: 64px;
         }
-        .footer-inner {
-            max-width: 820px;
-            margin: 0 auto;
+        .footer-edge-card {
+            background: linear-gradient(160deg, rgba(16, 25, 48, 0.92), rgba(7, 12, 26, 0.96));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid transparent;
+            background-image:
+                linear-gradient(160deg, rgba(16, 25, 48, 0.94), rgba(7, 12, 26, 0.98)),
+                linear-gradient(135deg, var(--neon-gold), rgba(34, 211, 238, 0.45), var(--neon-cyan));
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            border-radius: 18px;
+            padding: 24px 18px 20px;
+            text-align: center;
+            animation: footerEdgeGlow 4.5s infinite ease-in-out;
+        }
+        .footer-home-badge {
+            width: 42px;
+            height: 42px;
+            margin: 0 auto 8px;
+            background: rgba(251, 191, 36, 0.14);
+            border: 1.5px solid var(--neon-gold);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 14px rgba(251, 191, 36, 0.3);
+        }
+        .footer-home-badge svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--neon-gold);
         }
         .footer-brand {
             color: #ffffff;
             font-family: 'Cinzel', serif;
-            font-size: 1.18rem;
+            font-size: 1.22rem;
             font-weight: 800;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
+            letter-spacing: 0.4px;
         }
         .footer-brand span { color: var(--neon-gold); }
+        .footer-verified-line {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 8px;
+        }
         .footer-info {
             font-size: 0.82rem;
             color: #cbd5e1;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
-        .footer-contact {
+        .footer-info strong.f-gold { color: var(--neon-gold); }
+        .footer-info strong.f-cyan { color: #4ade80; }
+
+        .footer-contact-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: rgba(5, 9, 20, 0.75);
+            border: 1px solid rgba(34, 211, 238, 0.45);
+            border-radius: 12px;
+            padding: 9px 16px;
             font-size: 0.88rem;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
+            box-shadow: 0 0 14px rgba(34, 211, 238, 0.18);
         }
-        .footer-contact a {
+        .footer-contact-pill a {
             color: var(--neon-cyan);
-            font-weight: 700;
+            font-weight: 800;
             text-decoration: none;
         }
+
+        .footer-quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .footer-q-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #e2e8f0;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .footer-q-btn:hover {
+            border-color: var(--neon-gold);
+            color: var(--neon-gold);
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.4), rgba(34, 211, 238, 0.4), transparent);
+            margin: 12px auto;
+            max-width: 420px;
+        }
         .footer-copy {
-            font-size: 0.72rem;
-            color: #64748b;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding-top: 10px;
+            font-size: 0.74rem;
+            color: #94a3b8;
+            margin-bottom: 4px;
+        }
+        .footer-tagline-end {
+            font-size: 0.74rem;
+            color: var(--neon-gold);
+            font-weight: 600;
         }
 
         .floating-wa {
@@ -758,18 +845,34 @@
         <div class="grid" id="propertiesList"></div>
     </main>
 
+    <!-- Model F5: Architectural Amber & Cyan Edge Footer -->
     <footer class="site-footer">
-        <div class="footer-inner">
+        <div class="footer-edge-card">
+            <div class="footer-home-badge">
+                <svg viewBox="0 0 24 24"><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3zm0 2.84L18 11v7h-2v-6H8v6H6v-7l6-5.16z"/></svg>
+            </div>
             <div class="footer-brand">TN <span>RENTALS</span> • MADURAI</div>
-            <p class="footer-info" id="footerSub">Rent: 9.9% | Lease: 1% • Direct Owner Verified Listings in Madurai</p>
+            <div class="footer-verified-line" id="footerVerifiedLine">Direct Owner Verified in Madurai</div>
+            <p class="footer-info" id="footerSub">
+                Rent: <strong class="f-gold">9.9%</strong> | Lease: <strong class="f-cyan">1%</strong> • Free Listing for Owners
+            </p>
 
-            <div class="footer-contact">
-                📞 <span id="footerCallLabel">தொடர்புக்கு:</span> <a href="tel:+918610994817">+91 86109 94817</a>
+            <div class="footer-contact-pill">
+                📞 <span id="footerCallLabel">தொடர்புக்கு / Contact:</span>
+                <a href="tel:+918610994817">+91 86109 94817</a>
             </div>
 
-            <div class="footer-copy">
-                © 2026 TN Rentals Madurai (tnrental.in)
+            <div class="footer-quick-links">
+                <button type="button" class="footer-q-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" id="fLinkTop">🏠 Top</button>
+                <button type="button" class="footer-q-btn" onclick="document.getElementById('listingsSection').scrollIntoView({behavior:'smooth'})" id="fLinkProps">🏘️ Properties</button>
+                <button type="button" class="footer-q-btn" onclick="openUpload()" id="fLinkAdd">+ Add Property</button>
+                <a href="https://wa.me/918610994817?text=வணக்கம்%20TN%20Rentals,%20மதுரையில்%20எனக்கு%20வாடகை/லீஸ்%20வீடு%20தேவை." target="_blank" class="footer-q-btn" id="fLinkWa">💬 WhatsApp</a>
             </div>
+
+            <div class="footer-divider"></div>
+
+            <div class="footer-copy">© 2026 TN Rentals Madurai (tnrental.in)</div>
+            <div class="footer-tagline-end" id="footerEndTag">Madurai Rental & Lease Platform</div>
         </div>
     </footer>
 
@@ -876,7 +979,7 @@
                 bathrooms: "1",
                 "car parking": "no",
                 "bike parking": "yes",
-                "ev charging": "yes",
+                "ev charging": "no",
                 pets: "no",
                 floor: "1st",
                 status: "available",
@@ -927,8 +1030,14 @@
                 f_lease: "Lease House (லீஸ் வீடு)",
                 f_shop_rent: "Rent Shop",
                 f_shop_lease: "Lease Shop",
-                footerSub: "Rent: 9.9% | Lease: 1% • Direct Owner Verified Listings in Madurai",
-                footerCallLabel: "தொடர்புக்கு:",
+                footerVerifiedLine: "Direct Owner Verified in Madurai",
+                footerSubHTML: 'Rent: <strong class="f-gold">9.9%</strong> | Lease: <strong class="f-cyan">1%</strong> • Free Listing for Owners',
+                footerCallLabel: "தொடர்புக்கு / Contact:",
+                fLinkTop: "🏠 Top",
+                fLinkProps: "🏘️ Properties",
+                fLinkAdd: "+ Add Property",
+                fLinkWa: "💬 WhatsApp",
+                footerEndTag: "Madurai Rental & Lease Platform",
                 floatingWa: "💬 WhatsApp Help",
                 upModalTitle: "List Madurai Property (Free)",
                 upModalSub: "Fill details. Shared directly via WhatsApp.",
@@ -955,8 +1064,14 @@
                 f_lease: "லீஸ் வீடு",
                 f_shop_rent: "வாடகை கடை",
                 f_shop_lease: "லீஸ் கடை",
-                footerSub: "வாடகை: 9.9% | லீஸ்: 1% • மதுரையில் நேரடி உரிமையாளர் சொத்துக்கள்",
+                footerVerifiedLine: "மதுரையில் நேரடி உரிமையாளர் சொத்துக்கள்",
+                footerSubHTML: 'வாடகை: <strong class="f-gold">9.9%</strong> | லீஸ்: <strong class="f-cyan">1%</strong> • உரிமையாளர்களுக்கு இலவசம்',
                 footerCallLabel: "தொடர்புக்கு:",
+                fLinkTop: "🏠 மேல்",
+                fLinkProps: "🏘️ சொத்துக்கள்",
+                fLinkAdd: "+ வீடு சேர்க்க",
+                fLinkWa: "💬 WhatsApp",
+                footerEndTag: "நம்ம மதுரை வாடகை & லீஸ் தளம்",
                 floatingWa: "💬 WhatsApp உதவி",
                 upModalTitle: "மதுரை சொத்தை பதிவேற்றவும் (இலவசம்)",
                 upModalSub: "விவரங்களை பூர்த்தி செய்யவும். WhatsApp மூலம் பகிரப்படும்.",
@@ -1078,8 +1193,14 @@
             document.getElementById('searchBtnTxt').innerText = t.searchTxt;
             document.getElementById('catLabel').innerText = t.catLabel;
             document.getElementById('listingsHeading').innerText = t.listingsHeading;
-            document.getElementById('footerSub').innerText = t.footerSub;
+            document.getElementById('footerVerifiedLine').innerText = t.footerVerifiedLine;
+            document.getElementById('footerSub').innerHTML = t.footerSubHTML;
             document.getElementById('footerCallLabel').innerText = t.footerCallLabel;
+            document.getElementById('fLinkTop').innerText = t.fLinkTop;
+            document.getElementById('fLinkProps').innerText = t.fLinkProps;
+            document.getElementById('fLinkAdd').innerText = t.fLinkAdd;
+            document.getElementById('fLinkWa').innerText = t.fLinkWa;
+            document.getElementById('footerEndTag').innerText = t.footerEndTag;
             document.getElementById('floatingWaBtn').innerText = t.floatingWa;
             document.getElementById('upModalTitle').innerText = t.upModalTitle;
             document.getElementById('upModalSub').innerText = t.upModalSub;
