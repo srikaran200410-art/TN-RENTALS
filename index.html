@@ -4,7 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>TN Rentals Madurai | மதுரை வாடகை & லீஸ் வீடுகள்</title>
-    <meta name="description" content="நம்ம மதுரைக்கான பிரத்யேக வாடகை & லீஸ் வீடுகள் மற்றும் கடைகள். 360° வியூ பார்த்து ₹25 செலுத்தி நேரடி உரிமையாளர் எண்ணைப் பெறுங்கள்.">
+    <meta name="description" content="நம்ம மதுரைக்கான பிரத்யேக வாடகை & லீஸ் வீடுகள் மற்றும் கடைகள். நேரடி உரிமையாளர் எண்ணைப் பெறுங்கள்.">
+
+    <!-- Open Graph / WhatsApp Share Preview Tags -->
+    <meta property="og:title" content="TN Rentals Madurai | மதுரை வாடகை & லீஸ் வீடுகள்">
+    <meta property="og:description" content="புரோக்கரேஜ் இல்லை! நேரடி உரிமையாளர் எண்ணைப் பெறுங்கள். மதுரையில் வீடு & கடை தேட சிறந்த தளம்.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=85">
+    <meta property="og:url" content="https://tnrental.in">
+    <meta property="og:type" content="website">
 
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Outfit:wght@400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -53,6 +60,11 @@
             }
         }
 
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -66,6 +78,26 @@
             color: var(--text-main);
             line-height: 1.55;
             overflow-x: hidden;
+        }
+
+        .loader-container {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            color: var(--neon-cyan);
+            font-weight: 700;
+            gap: 12px;
+        }
+        .spinner {
+            width: 38px;
+            height: 38px;
+            border: 4px solid rgba(34, 211, 238, 0.2);
+            border-top: 4px solid var(--neon-gold);
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
         }
 
         nav {
@@ -547,40 +579,6 @@
             border: 1px solid #38bdf8;
         }
 
-        .btn-call-card {
-            flex: 1;
-            background: rgba(34, 211, 238, 0.15);
-            color: var(--neon-cyan);
-            text-align: center;
-            padding: 9px 4px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 0.78rem;
-            border: 1px solid rgba(34, 211, 238, 0.45);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .whatsapp-btn {
-            flex: 1.2;
-            background: linear-gradient(135deg, #25d366, #16a34a);
-            color: #ffffff;
-            text-align: center;
-            padding: 9px 4px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 0.78rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 4px;
-            cursor: pointer;
-            border: none;
-            text-decoration: none;
-        }
-
         .gallery-thumbs {
             display: flex;
             gap: 6px;
@@ -829,16 +827,16 @@
             font-weight: 900;
             color: #0f172a;
         }
-        .trust-guarantee-box {
-            background: #fffbeb;
-            border: 1px solid #fcd34d;
-            color: #92400e;
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 8px 10px;
+        .trust-box {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
             border-radius: 8px;
-            margin-bottom: 10px;
-            line-height: 1.4;
+            padding: 8px 10px;
+            font-size: 0.76rem;
+            color: #065f46;
+            text-align: left;
+            margin: 8px 0 10px;
+            line-height: 1.45;
         }
         .upi-id-bar {
             display: flex;
@@ -886,21 +884,6 @@
             cursor: pointer;
             margin-top: 6px;
         }
-        .unlocked-owner-card {
-            background: #ecfdf5;
-            border: 1.5px solid #10b981;
-            border-radius: 10px;
-            padding: 12px;
-            text-align: center;
-            margin-top: 10px;
-        }
-        .unlocked-owner-card .owner-num {
-            font-size: 1.25rem;
-            font-weight: 900;
-            color: #065f46;
-            letter-spacing: 0.5px;
-            margin: 4px 0 10px;
-        }
     </style>
 </head>
 <body>
@@ -923,19 +906,19 @@
     </nav>
 
     <section class="hero">
-        <div class="hero-tagline" id="heroTagline">மதுரையின் நம்பகமான வாடகை & லீஸ் தளம்</div>
-        <h1 id="heroTitle">மதுரையில் நேரடி உரிமையாளர் வீடுகள் & கடைகள்</h1>
-        <div class="hero-sub" id="heroSub">360° வீட்டுச் சுற்றுலா & நேரடி உரிமையாளர் எண்</div>
+        <div class="hero-tagline" id="heroTagline">நம்ம மதுரைக்கான நம்பகமான வாடகை & லீஸ் தளம்</div>
+        <h1 id="heroTitle">மதுரையில் சிறந்த வீடு & கடை தேடுகிறீர்களா?</h1>
+        <div class="hero-sub" id="heroSub">நேரடி உரிமையாளர் எண் • புரோக்கரேஜ் இல்லை</div>
 
         <div class="neon-rate-pill">
-            <span class="r-gold">₹25 Direct Owner No</span>
+            <span class="r-gold">Direct Owner No from ₹29</span>
             <span style="color:#64748b;">|</span>
-            <span class="r-cyan">🔄 360° Virtual Tour</span>
+            <span class="r-cyan">✓ Verified Madurai Homes</span>
         </div>
     </section>
 
     <div class="glass-search-panel">
-        <span class="search-panel-title" id="searchPanelTitle">ஏரியா தேடுக</span>
+        <span class="search-panel-title" id="searchPanelTitle">ஏரியா தேடுக / Search Area</span>
         <div class="search-row">
             <select id="maduraiAreaSelect" class="area-select">
                 <option value="">📍 மதுரை - அனைத்து ஏரியாக்களும்</option>
@@ -956,28 +939,33 @@
                 <option value="villapuram">வில்லாபுரம் (Villapuram)</option>
             </select>
 
-            <input type="text" id="areaInput" class="search-input-box" placeholder="ஏரியா தேடுக (எ.கா: கோசகுளம், மதுரை)...">
+            <input type="text" id="areaInput" class="search-input-box" placeholder="Search area (e.g. Kosakulam, Madurai)...">
 
-            <button type="button" class="btn-search-trigger" id="searchSubmitBtn">🔍 <span id="searchBtnTxt">தேட</span></button>
+            <button type="button" class="btn-search-trigger" id="searchSubmitBtn">🔍 <span id="searchBtnTxt">Search</span></button>
         </div>
 
-        <span class="cat-label" id="catLabel">வகைகள்</span>
+        <span class="cat-label" id="catLabel">Categories</span>
         <div class="filter-buttons">
-            <button type="button" class="btn-filter active" data-filter="all">அனைத்தும்</button>
-            <button type="button" class="btn-filter" data-filter="rent">வாடகை வீடு</button>
-            <button type="button" class="btn-filter" data-filter="lease">லீஸ் வீடு</button>
-            <button type="button" class="btn-filter" data-filter="shop-rent">வாடகை கடை</button>
-            <button type="button" class="btn-filter" data-filter="shop-lease">லீஸ் கடை</button>
+            <button type="button" class="btn-filter active" data-filter="all">All</button>
+            <button type="button" class="btn-filter" data-filter="rent">Rent House (வாடகை வீடு)</button>
+            <button type="button" class="btn-filter" data-filter="lease">Lease House (லீஸ் வீடு)</button>
+            <button type="button" class="btn-filter" data-filter="shop-rent">Rent Shop</button>
+            <button type="button" class="btn-filter" data-filter="shop-lease">Lease Shop</button>
         </div>
     </div>
 
     <main class="main-container" id="listingsSection">
         <div class="section-header">
-            <h2 id="listingsHeading">மதுரையில் கிடைக்கும் சொத்துக்கள்</h2>
+            <h2 id="listingsHeading">Available Properties in Madurai</h2>
             <span id="propCount" style="color: var(--neon-cyan); font-size: 0.84rem; font-weight: 700;"></span>
         </div>
 
-        <div class="grid" id="propertiesList"></div>
+        <div class="grid" id="propertiesList">
+            <div class="loader-container">
+                <div class="spinner"></div>
+                <span>மதுரை வீடுகள் லோட் ஆகின்றன...</span>
+            </div>
+        </div>
     </main>
 
     <footer class="site-footer">
@@ -986,32 +974,33 @@
                 <svg viewBox="0 0 24 24"><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3zm0 2.84L18 11v7h-2v-6H8v6H6v-7l6-5.16z"/></svg>
             </div>
             <div class="footer-brand">TN <span>RENTALS</span> • MADURAI</div>
-            <div class="footer-verified-line" id="footerVerifiedLine">மதுரையில் நேரடி உரிமையாளர் சொத்துக்கள்</div>
+            <div class="footer-verified-line" id="footerVerifiedLine">Direct Owner Verified in Madurai</div>
             <p class="footer-info" id="footerSub">
-                உரிமையாளர் எண்: <strong class="f-gold">₹25</strong> | <strong class="f-cyan">புரோக்கரேஜ் இல்லை</strong> • உரிமையாளர்களுக்கு இலவசம்
+                Owner Contact: <strong class="f-gold">₹29 onwards</strong> | <strong class="f-cyan">No Brokerage</strong> • Free Listing for Owners
             </p>
 
             <div class="footer-contact-pill">
-                📞 <span id="footerCallLabel">தொடர்புக்கு:</span>
+                📞 <span id="footerCallLabel">தொடர்புக்கு / Contact:</span>
                 <a href="tel:+918610994817">+91 86109 94817</a>
             </div>
 
             <div class="footer-quick-links">
-                <button type="button" class="footer-q-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" id="fLinkTop">🏠 மேல்</button>
-                <button type="button" class="footer-q-btn" onclick="document.getElementById('listingsSection').scrollIntoView({behavior:'smooth'})" id="fLinkProps">🏘️ சொத்துக்கள்</button>
-                <button type="button" class="footer-q-btn" onclick="openUpload()" id="fLinkAdd">+ வீடு சேர்க்க</button>
+                <button type="button" class="footer-q-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" id="fLinkTop">🏠 Top</button>
+                <button type="button" class="footer-q-btn" onclick="document.getElementById('listingsSection').scrollIntoView({behavior:'smooth'})" id="fLinkProps">🏘️ Properties</button>
+                <button type="button" class="footer-q-btn" onclick="openUpload()" id="fLinkAdd">+ Add Property</button>
                 <a href="https://wa.me/918610994817?text=வணக்கம்%20TN%20Rentals,%20மதுரையில்%20எனக்கு%20வாடகை/லீஸ்%20வீடு%20தேவை." target="_blank" class="footer-q-btn" id="fLinkWa">💬 WhatsApp</a>
+                <a href="https://www.instagram.com/tnrental.in/" target="_blank" class="footer-q-btn" style="border-color: #e1306c; color: #f472b6;">📸 Instagram</a>
             </div>
 
             <div class="footer-divider"></div>
 
             <div class="footer-copy">© 2026 TN Rentals Madurai (tnrental.in)</div>
-            <div class="footer-tagline-end" id="footerEndTag">நம்ம மதுரை வாடகை & லீஸ் தளம்</div>
+            <div class="footer-tagline-end" id="footerEndTag">Madurai Rental & Lease Platform</div>
         </div>
     </footer>
 
     <a href="https://wa.me/918610994817?text=வணக்கம்%20TN%20Rentals,%20மதுரையில்%20எனக்கு%20வாடகை/லீஸ்%20வீடு%20தேவை." target="_blank" class="floating-wa" id="floatingWaBtn">
-        💬 WhatsApp உதவி
+        💬 WhatsApp Help
     </a>
 
     <!-- Upload Property Modal -->
@@ -1068,7 +1057,7 @@
 
             <div id="detailThumbs" class="gallery-thumbs"></div>
 
-            <!-- 360° Virtual Tour Button Container -->
+            <!-- 360° & Instagram Reel Buttons Container -->
             <div id="det360Container"></div>
 
             <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; gap:8px;">
@@ -1089,41 +1078,37 @@
         </div>
     </div>
 
-    <!-- ₹25 Payment & Unlock Owner Number Modal -->
+    <!-- Tiered Payment & Verification Modal (Secured Manual Flow) -->
     <div id="paymentModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" id="closePaymentModalBtn">&times;</span>
-            <h3 style="font-size: 1.18rem; color:#0f172a; margin-bottom: 4px;" id="payModalTitle">🔓 உரிமையாளர் எண்ணை Unlock செய்க</h3>
+            <h3 style="font-size: 1.18rem; color:#0f172a; margin-bottom: 4px;" id="payModalTitle">🔓 உரிமையாளர் எண்ணைப் பெறுக</h3>
             <p style="font-size: 0.82rem; color:#64748b;" id="payPropSummary">-</p>
 
             <div class="pay-box">
-                <div class="trust-guarantee-box">
-                    🛡️ 24-மணி நேர பாதுகாப்பு: இந்த வீடு ஏற்கனவே வாடகைக்குப் போயிருந்தால், அதே ₹25-ல் வேறொரு வீட்டின் எண்ணை இலவசமாக Unlock செய்து கொள்ளலாம்.
-                </div>
+                <div style="font-size:0.8rem; color:#475569; font-weight:600;">நேரடி உரிமையாளர் எண் சரிபார்ப்புக் கட்டணம்</div>
+                <div class="pay-amount" id="payAmountDisplay">₹29</div>
 
-                <div style="font-size:0.8rem; color:#475569; font-weight:600;">நேரடி உரிமையாளர் எண் கட்டணம்</div>
-                <div class="pay-amount">₹25</div>
+                <div class="trust-box">
+                    ✅ <strong>புரோக்கரேஜ் இல்லை:</strong> நேரடி உரிமையாளர் எண்ணைச் சரிபார்த்து அனுப்புவதற்கான சேவைக் கட்டணம் மட்டுமே. <strong>நம்பர் வேலை செய்யாவிட்டால் மாற்று வீடு / எண் வழங்கப்படும்.</strong>
+                </div>
 
                 <div class="upi-id-bar">
                     <span id="upiIdDisplay">srikaran9865-1@okicici</span>
                     <button type="button" class="copy-upi-btn" id="copyUpiBtn">Copy UPI</button>
                 </div>
 
-                <a href="#" id="upiDeepLinkBtn" class="upi-pay-btn">📲 GPay / PhonePe / Paytm-ல் ₹25 செலுத்த</a>
+                <a href="#" id="upiDeepLinkBtn" class="upi-pay-btn">📲 GPay / PhonePe / Paytm-ல் ₹29 செலுத்த</a>
 
-                <p style="font-size:0.75rem; color:#64748b; margin-top:6px;">
-                    பணம் செலுத்திய பிறகு 12-இலக்க UTR எண்ணை உள்ளிடவும் அல்லது WhatsApp-ல் Screenshot அனுப்பவும்.
+                <p style="font-size:0.75rem; color:#475569; margin-top:8px; font-weight:600;">
+                    பணம் செலுத்திய பிறகு 12-இலக்க UTR எண்ணை உள்ளிட்டு கீழே உள்ள WhatsApp பட்டனை அழுத்தவும். 2 நிமிடங்களில் உரிமையாளர் எண் அனுப்பப்படும்.
                 </p>
 
-                <div class="form-group" style="margin-top:10px; text-align:left;">
-                    <input type="text" id="utrInput" placeholder="UTR / Reference No (Optional)" style="font-size:0.84rem;">
+                <div class="form-group" style="margin-top:8px; text-align:left;">
+                    <input type="text" id="utrInput" placeholder="12-இலக்க UTR / Ref No (எ.கா: 412345678901)" style="font-size:0.84rem;" maxlength="20">
                 </div>
 
-                <button type="button" class="confirm-paid-btn" id="confirmPaidBtn">✅ பணம் செலுத்திவிட்டேன் - Unlock செய்க</button>
-
-                <a href="#" id="sendScreenshotWaBtn" target="_blank" style="display:block; margin-top:8px; font-size:0.8rem; color:#15803d; font-weight:700; text-decoration:none;">
-                    💬 WhatsApp-ல் Payment Screenshot அனுப்ப
-                </a>
+                <button type="button" class="confirm-paid-btn" id="confirmPaidBtn">💬 WhatsApp-ல் UTR / Screenshot அனுப்புக</button>
             </div>
         </div>
     </div>
@@ -1132,97 +1117,22 @@
         const WHATSAPP_PHONE = "918610994817";
         const MERCHANT_UPI_ID = "srikaran9865-1@okicici";
         const MERCHANT_NAME = "TN Rentals Madurai";
-        const UNLOCK_FEE = 25;
 
         const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1X2Og4-ZDosVVGj50VQoOXcrFjR4k-8a7zh6y-Pgec9w/gviz/tq?tqx=out:csv&sheet=Sheet1";
 
         let currentLang = 'ta';
         let activeCategory = 'all';
         let currentUnlockItem = null;
-
-        function getUnlockedIds() {
-            try {
-                return JSON.parse(localStorage.getItem('tnrental_unlocked_ids') || '[]');
-            } catch (e) {
-                return [];
-            }
-        }
-        function markAsUnlocked(id) {
-            if (!id) return;
-            const list = getUnlockedIds();
-            if (!list.includes(id)) {
-                list.push(id);
-                localStorage.setItem('tnrental_unlocked_ids', JSON.stringify(list));
-            }
-        }
-        function isUnlocked(id) {
-            return getUnlockedIds().includes(id);
-        }
-
-        const backupProperties = [
-            {
-                id: "prop-101",
-                category: "rent",
-                titleTa: "2 BHK முதல் மாடி",
-                titleEn: "2 BHK First Floor",
-                priceTa: "₹9000 / மாதம்",
-                priceEn: "₹9000 / மாதம்",
-                advanceTa: "50,000",
-                advanceEn: "50,000",
-                locTa: "கோசகுளம் , CEOA மதுரை",
-                locEn: "kosakulam CEOA School, madurai",
-                descTa: "முதல் தளம், 24 மணி நேர தண்ணீர் வசதி",
-                descEn: "First floor, 24/7 water supply available",
-                features: "💧 24/7 தண்ணீர், bachelors and working staffs",
-                sqft: "",
-                bathrooms: "1",
-                "car parking": "no",
-                "bike parking": "yes",
-                "ev charging": "no",
-                pets: "no",
-                floor: "1st",
-                status: "available",
-                owner_phone: "8610994817",
-                tour_link: "",
-                photos: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=700&q=80"
-            },
-            {
-                id: "prop-102",
-                category: "lease",
-                titleTa: "1BHK",
-                titleEn: "1 BHK",
-                priceTa: "₹10,00,000/ லீஸ்",
-                priceEn: "₹10,00,000(lease)",
-                advanceTa: "10,00,000",
-                advanceEn: "10,00,000",
-                locTa: "கருப்பாயூரணி, மதுரை",
-                locEn: "karuppayurani , madurai",
-                descTa: "முதல் தளம்",
-                descEn: "dharshini",
-                features: "park",
-                sqft: "300",
-                bathrooms: "1 indian",
-                "car parking": "yes",
-                "bike parking": "no",
-                "ev charging": "no",
-                pets: "yes",
-                floor: "1st",
-                status: "available",
-                owner_phone: "8610994817",
-                tour_link: "",
-                photos: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80"
-            }
-        ];
-
-        let propertiesData = [...backupProperties];
+        let currentUnlockFee = 29;
+        let propertiesData = [];
 
         const langData = {
             en: {
                 btnUpload: "+ Free Listing",
                 langBtn: "EN / தமிழ்",
-                heroTagline: "Madurai's Trusted Rent & Lease Platform",
-                heroTitle: "Direct Owner Houses & Shops in Madurai",
-                heroSub: "360° Virtual Tour & Direct Owner Contact",
+                heroTagline: "Trusted Madurai Rental & Lease Platform",
+                heroTitle: "Looking for the Best Home or Shop in Madurai?",
+                heroSub: "Direct Owner Contact • No Brokerage",
                 searchPanelTitle: "Search Area",
                 areaPlaceholder: "Search area (e.g. Kosakulam, Madurai)...",
                 searchTxt: "Search",
@@ -1234,7 +1144,7 @@
                 f_shop_rent: "Rent Shop",
                 f_shop_lease: "Lease Shop",
                 footerVerifiedLine: "Direct Owner Verified in Madurai",
-                footerSubHTML: 'Owner Contact: <strong class="f-gold">₹25</strong> | <strong class="f-cyan">No Brokerage</strong> • Free Listing for Owners',
+                footerSubHTML: 'Owner Contact: <strong class="f-gold">₹29 onwards</strong> | <strong class="f-cyan">No Brokerage</strong> • Free Listing for Owners',
                 footerCallLabel: "Contact:",
                 fLinkTop: "🏠 Top",
                 fLinkProps: "🏘️ Properties",
@@ -1256,7 +1166,7 @@
                 langBtn: "தமிழ் / EN",
                 heroTagline: "மதுரையின் நம்பகமான வாடகை & லீஸ் தளம்",
                 heroTitle: "மதுரையில் நேரடி உரிமையாளர் வீடுகள் & கடைகள்",
-                heroSub: "360° வீட்டுச் சுற்றுலா & நேரடி உரிமையாளர் எண்",
+                heroSub: "நேரடி உரிமையாளர் எண் • புரோக்கரேஜ் இல்லை",
                 searchPanelTitle: "ஏரியா தேடுக",
                 areaPlaceholder: "ஏரியா தேடுக (எ.கா: கோசகுளம், மதுரை)...",
                 searchTxt: "தேட",
@@ -1268,7 +1178,7 @@
                 f_shop_rent: "வாடகை கடை",
                 f_shop_lease: "லீஸ் கடை",
                 footerVerifiedLine: "மதுரையில் நேரடி உரிமையாளர் சொத்துக்கள்",
-                footerSubHTML: 'உரிமையாளர் எண்: <strong class="f-gold">₹25</strong> | <strong class="f-cyan">புரோக்கரேஜ் இல்லை</strong> • உரிமையாளர்களுக்கு இலவசம்',
+                footerSubHTML: 'உரிமையாளர் எண்: <strong class="f-gold">₹29 முதல்</strong> | <strong class="f-cyan">புரோக்கரேஜ் இல்லை</strong> • உரிமையாளர்களுக்கு இலவசம்',
                 footerCallLabel: "தொடர்புக்கு:",
                 fLinkTop: "🏠 மேல்",
                 fLinkProps: "🏘️ சொத்துக்கள்",
@@ -1300,6 +1210,17 @@
             if (!val) return '';
             const cleaned = val.replace(/^₹+\s*/g, '').trim();
             return cleaned ? '₹' + cleaned : '';
+        }
+
+        // Calculate tiered unlock fee based on category & price
+        function calculateUnlockFee(priceRaw, isLease) {
+            if (isLease) return 299;
+            const numStr = (priceRaw || '').replace(/[^0-9]/g, '');
+            const amount = parseInt(numStr, 10) || 0;
+            if (amount > 0 && amount < 6000) return 29;
+            if (amount >= 6000 && amount < 10000) return 39;
+            if (amount >= 10000) return 49;
+            return 29;
         }
 
         function parsePhotoList(rawPhotos, isLease) {
@@ -1339,6 +1260,8 @@
             if (!priceRaw && isLease) {
                 priceRaw = advRaw;
             }
+            const unlockFee = calculateUnlockFee(priceRaw, isLease);
+
             let price = formatRupee(priceRaw) || '₹0';
             if (isLease && !price.toLowerCase().includes('lease') && !price.includes('லீஸ்')) {
                 price = `${price} (${currentLang === 'ta' ? 'லீஸ்' : 'Lease'})`;
@@ -1358,11 +1281,11 @@
 
             const rawFeatures = getField(item, 'features').replace(/^,\s*/, '').trim();
 
-            const rawOwnerPhone = getField(item, 'owner_phone') || getField(item, 'ownerPhone') || WHATSAPP_PHONE;
-            const cleanOwnerPhone = rawOwnerPhone.replace(/\D/g, '').slice(-10) || WHATSAPP_PHONE.slice(-10);
-
             const rawTourLink = getField(item, 'tour_link') || getField(item, 'tourLink') || '';
             const tourLink = (rawTourLink.startsWith('http://') || rawTourLink.startsWith('https://')) ? rawTourLink : '';
+
+            const rawInstaLink = getField(item, 'insta_link') || getField(item, 'instaLink') || '';
+            const instaLink = (rawInstaLink.startsWith('http://') || rawInstaLink.startsWith('https://')) ? rawInstaLink : '';
 
             return {
                 id: getField(item, 'id'),
@@ -1372,6 +1295,7 @@
                 title,
                 loc,
                 price,
+                unlockFee,
                 advance,
                 desc,
                 photoList,
@@ -1385,8 +1309,8 @@
                 pets: getField(item, 'pets'),
                 floor: getField(item, 'floor'),
                 status: getField(item, 'status').toLowerCase(),
-                ownerPhone: cleanOwnerPhone,
-                tourLink
+                tourLink,
+                instaLink
             };
         }
 
@@ -1430,7 +1354,9 @@
         function toggleLang() {
             currentLang = (currentLang === 'en') ? 'ta' : 'en';
             applyLangUI();
-            renderCards(getFilteredList());
+            if (propertiesData.length > 0) {
+                renderCards(getFilteredList());
+            }
         }
 
         const uploadModal = document.getElementById('uploadModal');
@@ -1445,24 +1371,24 @@
         function openPaymentModal(rawItem) {
             currentUnlockItem = rawItem;
             const p = getLocalizedItem(rawItem);
+            currentUnlockFee = p.unlockFee;
 
             document.getElementById('payPropSummary').innerText = `${p.title} • ${p.loc} (ID: ${p.id})`;
+            document.getElementById('payAmountDisplay').innerText = `₹${currentUnlockFee}`;
             document.getElementById('upiIdDisplay').innerText = MERCHANT_UPI_ID;
             document.getElementById('utrInput').value = '';
 
             const note = encodeURIComponent(`TN Rental Unlock ${p.id}`);
-            const upiLink = `upi://pay?pa=${encodeURIComponent(MERCHANT_UPI_ID)}&pn=${encodeURIComponent(MERCHANT_NAME)}&am=${UNLOCK_FEE}&cu=INR&tn=${note}`;
-            document.getElementById('upiDeepLinkBtn').href = upiLink;
-
-            const waMsg = encodeURIComponent(`வணக்கம் TN Rentals, நான் ₹${UNLOCK_FEE} செலுத்திவிட்டேன். இந்த வீட்டின் உரிமையாளர் எண்ணை அனுப்பவும்.\nID: ${p.id}\nவீடு: ${p.title}\nஇடம்: ${p.loc}`);
-            document.getElementById('sendScreenshotWaBtn').href = `https://wa.me/${WHATSAPP_PHONE}?text=${waMsg}`;
+            const upiLink = `upi://pay?pa=${encodeURIComponent(MERCHANT_UPI_ID)}&pn=${encodeURIComponent(MERCHANT_NAME)}&am=${currentUnlockFee}&cu=INR&tn=${note}`;
+            const upiBtn = document.getElementById('upiDeepLinkBtn');
+            upiBtn.href = upiLink;
+            upiBtn.innerText = `📲 GPay / PhonePe / Paytm-ல் ₹${currentUnlockFee} செலுத்த`;
 
             paymentModal.style.display = 'flex';
         }
 
         function showPropertyDetails(rawItem) {
             const p = getLocalizedItem(rawItem);
-            const unlocked = isUnlocked(p.id);
 
             document.getElementById('detTitle').innerText = p.title;
             document.getElementById('detLoc').innerText = "📍 " + p.loc;
@@ -1491,14 +1417,22 @@
             }
 
             const det360Container = document.getElementById('det360Container');
+            det360Container.innerHTML = '';
+
             if (p.tourLink) {
-                det360Container.innerHTML = `
+                det360Container.innerHTML += `
                     <a href="${p.tourLink}" target="_blank" class="btn-360-modal">
                         ${currentLang === 'ta' ? '🔄 360° வீட்டுச் சுற்றுலா பார்க்க (Virtual Tour)' : '🔄 Open 360° Virtual Tour'}
                     </a>
                 `;
-            } else {
-                det360Container.innerHTML = '';
+            }
+
+            if (p.instaLink) {
+                det360Container.innerHTML += `
+                    <a href="${p.instaLink}" target="_blank" class="btn-360-modal" style="background: linear-gradient(135deg, #e1306c, #c13584); border-color: #f472b6;">
+                        📸 ${currentLang === 'ta' ? 'இந்த வீட்டின் Instagram Reel பார்க்க' : 'Watch Instagram Reel'}
+                    </a>
+                `;
             }
 
             const specs = [
@@ -1517,35 +1451,15 @@
                 .join('');
 
             const actionContainer = document.getElementById('detActionContainer');
-            if (unlocked) {
-                const waMsg = encodeURIComponent(`வணக்கம், TN Rentals Madurai மூலம் உங்கள் வீட்டு எண்ணைப் பெற்றேன்:\nID: ${p.id}\n${p.title} - ${p.loc}`);
-                const repWaMsg = encodeURIComponent(`வணக்கம் TN Rentals, நான் ₹25 செலுத்தி (${p.id} - ${p.title}, ${p.loc}) உரிமையாளர் எண்ணைப் பெற்றேன். ஆனால் அந்த வீடு ஏற்கனவே வாடகைக்குப் போய்விட்டது. தயவுசெய்து வேறொரு வீட்டின் எண்ணை இலவசமாக (Free Replacement) தரவும்.`);
-                actionContainer.innerHTML = `
-                    <div class="unlocked-owner-card">
-                        <div style="font-size:0.78rem; color:#047857; font-weight:700;">✅ உரிமையாளர் எண் Unlock செய்யப்பட்டது</div>
-                        <div class="owner-num">+91 ${p.ownerPhone}</div>
-                        <div style="display:flex; gap:8px;">
-                            <a href="tel:+91${p.ownerPhone}" class="btn-call-card" style="flex:1; padding:10px; background:#0a1128; color:#ffffff; border:none;">📞 Call Owner</a>
-                            <a href="https://wa.me/91${p.ownerPhone}?text=${waMsg}" target="_blank" class="whatsapp-btn" style="flex:1.2; padding:10px;">💬 WhatsApp</a>
-                        </div>
-                        <div style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed #6ee7b7;">
-                            <a href="https://wa.me/${WHATSAPP_PHONE}?text=${repWaMsg}" target="_blank" style="font-size: 0.76rem; color: #b45309; font-weight: 700; text-decoration: none;">
-                                ⚠️ வீடு வாடகைக்குப் போயிருச்சா? வேறொரு எண் இலவசமாகப் பெற
-                            </a>
-                        </div>
-                    </div>
-                `;
-            } else {
-                actionContainer.innerHTML = `
-                    <button type="button" class="unlock-btn" id="modalUnlockBtn" style="width:100%; padding:12px; font-size:0.9rem;">
-                        🔓 ₹25 செலுத்தி உரிமையாளர் எண் பெறுக
-                    </button>
-                `;
-                document.getElementById('modalUnlockBtn').onclick = () => {
-                    closeDetails();
-                    openPaymentModal(rawItem);
-                };
-            }
+            actionContainer.innerHTML = `
+                <button type="button" class="unlock-btn" id="modalUnlockBtn" style="width:100%; padding:12px; font-size:0.9rem;">
+                    ${currentLang === 'ta' ? `🔓 ₹${p.unlockFee} செலுத்தி உரிமையாளர் எண் பெறுக` : `🔓 Pay ₹${p.unlockFee} & Get Owner Number`}
+                </button>
+            `;
+            document.getElementById('modalUnlockBtn').onclick = () => {
+                closeDetails();
+                openPaymentModal(rawItem);
+            };
 
             detailsModal.style.display = 'flex';
         }
@@ -1607,44 +1521,17 @@
             countEl.innerText = `${list.length} ${currentLang === 'ta' ? 'சொத்துக்கள்' : 'Properties'}`;
 
             if (list.length === 0) {
-                const selectedAreaName = document.getElementById('areaInput').value.trim() || 
-                                         document.getElementById('maduraiAreaSelect').value || 
-                                         (currentLang === 'ta' ? 'நீங்கள் தேடிய ஏரியா' : 'your selected area');
-                const alertWaMsg = encodeURIComponent(`வணக்கம் TN Rentals Madurai, எனக்கு "${selectedAreaName}" பகுதியில் வாடகை/லீஸ் வீடு தேவை. புதிய வீடு வந்தவுடன் எனக்குத் தகவல் அனுப்பவும்.`);
-                
-                listEl.innerHTML = `
-                    <div style="grid-column: 1/-1; text-align: center; padding: 32px 20px; background: rgba(16, 26, 52, 0.78); border: 1px dashed rgba(34, 211, 238, 0.45); border-radius: 14px;">
-                        <div style="font-size: 1.6rem; margin-bottom: 8px;">🔍</div>
-                        <div style="color: #f8fafc; font-weight: 700; font-size: 1rem; margin-bottom: 6px;">
-                            ${currentLang === 'ta' ? `"${selectedAreaName}" பகுதியில் தற்போது வீடுகள் இல்லை.` : `No properties currently listed in "${selectedAreaName}".`}
-                        </div>
-                        <p style="color: #94a3b8; font-size: 0.84rem; margin-bottom: 16px;">
-                            ${currentLang === 'ta' ? 'கவலை வேண்டாம்! இந்த ஏரியாவில் புதிய வீடு வந்தவுடன் உங்கள் WhatsApp-க்கு நேரடியாகத் தகவல் தருகிறோம்.' : 'Get notified on WhatsApp as soon as a verified property is added here.'}
-                        </p>
-                        <a href="https://wa.me/${WHATSAPP_PHONE}?text=${alertWaMsg}" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #25d366, #16a34a); color: #ffffff; text-decoration: none; padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 0.86rem;">
-                            🔔 ${currentLang === 'ta' ? 'புதிய வீடு வந்தால் WhatsApp-ல் அறிவிக்கவும்' : 'Get WhatsApp Property Alert'}
-                        </a>
-                    </div>`;
+                listEl.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 30px; color: #94a3b8;">
+                    ${currentLang === 'ta' ? 'இந்த ஏரியாவில் தற்போது வீடுகள் இல்லை.' : 'No properties found in this area.'}
+                </div>`;
                 return;
             }
 
             list.forEach(rawItem => {
                 const p = getLocalizedItem(rawItem);
-                const unlocked = isUnlocked(p.id);
 
                 const card = document.createElement('div');
                 card.className = 'card';
-
-                const contactButtonsHTML = unlocked
-                    ? `
-                        <button type="button" class="view-btn">${currentLang === 'ta' ? 'விவரம்' : 'Details'}</button>
-                        <a href="tel:+91${p.ownerPhone}" class="btn-call-card">📞 Call</a>
-                        <a href="https://wa.me/91${p.ownerPhone}?text=${encodeURIComponent('TN Rentals Madurai (' + p.id + '): ' + p.title + ' - ' + p.loc + ' குறித்து அறிய விரும்புகிறேன்.')}" target="_blank" class="whatsapp-btn">WhatsApp</a>
-                      `
-                    : `
-                        <button type="button" class="view-btn">${currentLang === 'ta' ? 'விவரம்' : 'Details'}</button>
-                        <button type="button" class="unlock-btn">${currentLang === 'ta' ? '🔓 ₹25 - எண் பெறுக' : '🔓 ₹25 Owner No'}</button>
-                      `;
 
                 card.innerHTML = `
                     <div class="card-img-wrapper">
@@ -1652,6 +1539,7 @@
                         <span class="tag-deal ${p.isLease ? 'lease' : ''}">${p.badgeLabel}</span>
                         <span class="tag-verified">✓ Verified</span>
                         ${p.tourLink ? `<a href="${p.tourLink}" target="_blank" class="tour-360-badge" onclick="event.stopPropagation()">🔄 360° Tour</a>` : ''}
+                        ${p.instaLink ? `<a href="${p.instaLink}" target="_blank" class="tour-360-badge" style="left: ${p.tourLink ? '96px' : '8px'}; background: linear-gradient(135deg, #e1306c, #c13584); border-color: #f472b6;" onclick="event.stopPropagation()">📸 Reel</a>` : ''}
                         ${p.photoList.length > 1 ? `<span class="photo-count-badge">📷 ${p.photoList.length}</span>` : ''}
                     </div>
                     <div class="card-body">
@@ -1663,7 +1551,8 @@
                         <div class="location">📍 ${p.loc}</div>
                         ${p.features ? `<div class="card-features">${p.features}</div>` : ''}
                         <div class="action-row">
-                            ${contactButtonsHTML}
+                            <button type="button" class="view-btn">${currentLang === 'ta' ? 'விவரம்' : 'Details'}</button>
+                            <button type="button" class="unlock-btn">${currentLang === 'ta' ? `🔓 ₹${p.unlockFee} - எண் பெறுக` : `🔓 ₹${p.unlockFee} Owner No`}</button>
                         </div>
                     </div>
                 `;
@@ -1672,13 +1561,10 @@
                 card.querySelector('.card-title').onclick = () => showPropertyDetails(rawItem);
                 card.querySelector('.view-btn').onclick = () => showPropertyDetails(rawItem);
 
-                const unlockBtn = card.querySelector('.unlock-btn');
-                if (unlockBtn) {
-                    unlockBtn.onclick = (e) => {
-                        e.stopPropagation();
-                        openPaymentModal(rawItem);
-                    };
-                }
+                card.querySelector('.unlock-btn').onclick = (e) => {
+                    e.stopPropagation();
+                    openPaymentModal(rawItem);
+                };
 
                 listEl.appendChild(card);
             });
@@ -1686,7 +1572,6 @@
 
         function initializeData() {
             applyLangUI();
-            renderCards(getFilteredList());
 
             if (typeof Papa !== 'undefined') {
                 Papa.parse(SHEET_CSV_URL, {
@@ -1697,7 +1582,12 @@
                         if (res.data && res.data.length > 0) {
                             propertiesData = res.data;
                             renderCards(getFilteredList());
+                        } else {
+                            document.getElementById('propertiesList').innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 30px; color: #94a3b8;">தற்போது வீடுகள் எதுவும் பதிவேற்றப்படவில்லை.</div>`;
                         }
+                    },
+                    error: function() {
+                        document.getElementById('propertiesList').innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 30px; color: #f87171;">தகவல்களைப் பெறுவதில் சிக்கல். தயவுசெய்து பக்கத்தை Refresh செய்யவும்.</div>`;
                     }
                 });
             }
@@ -1721,10 +1611,18 @@
             document.getElementById('confirmPaidBtn').addEventListener('click', () => {
                 if (!currentUnlockItem) return;
                 const p = getLocalizedItem(currentUnlockItem);
-                markAsUnlocked(p.id);
+                const utr = (document.getElementById('utrInput').value || '').trim();
+                const utrText = utr ? `\nUTR / Ref No: ${utr}` : `\n(Payment Screenshot இணைக்கிறேன்)`;
+
+                const waMsg = encodeURIComponent(
+                    `வணக்கம் TN Rentals, நான் ₹${currentUnlockFee} செலுத்திவிட்டேன். கீழே உள்ள வீட்டின் உரிமையாளர் எண்ணை அனுப்பவும்.\n\n` +
+                    `🆔 ID: ${p.id}\n` +
+                    `🏠 வீடு: ${p.title}\n` +
+                    `📍 இடம்: ${p.loc}` +
+                    utrText
+                );
+                window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${waMsg}`, '_blank');
                 closePayment();
-                renderCards(getFilteredList());
-                showPropertyDetails(currentUnlockItem);
             });
 
             window.addEventListener('click', (e) => {
