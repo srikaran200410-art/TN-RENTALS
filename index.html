@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>TN Rentals Madurai | மதுரை வாடகை & லீஸ் வீடுகள்</title>
-    <meta name="description" content="நம்ம மதுரைக்கான பிரத்யேக வாடகை & லீஸ் வீடுகள் மற்றும் கடைகள். ₹25 செலுத்தி நேரடி உரிமையாளர் எண்ணைப் பெறுங்கள்.">
+    <meta name="description" content="நம்ம மதுரைக்கான பிரத்யேக வாடகை & லீஸ் வீடுகள் மற்றும் கடைகள். 360° வியூ பார்த்து ₹25 செலுத்தி நேரடி உரிமையாளர் எண்ணைப் பெறுங்கள்.">
 
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Outfit:wght@400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -392,6 +392,21 @@
             font-weight: 700;
         }
 
+        .tour-360-badge {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            color: #ffffff;
+            border: 1px solid #7dd3fc;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 0 10px rgba(14, 165, 233, 0.6);
+        }
+
         .tag-deal {
             position: absolute;
             top: 10px;
@@ -515,6 +530,23 @@
             gap: 4px;
         }
 
+        .btn-360-modal {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            background: linear-gradient(135deg, #0284c7, #1d4ed8);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 11px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            margin-bottom: 10px;
+            border: 1px solid #38bdf8;
+        }
+
         .btn-call-card {
             flex: 1;
             background: rgba(34, 211, 238, 0.15);
@@ -584,7 +616,6 @@
             border-radius: 6px;
         }
 
-        /* Model F5: Architectural Amber & Cyan Edge Footer */
         .site-footer {
             max-width: 920px;
             width: 92%;
@@ -785,7 +816,6 @@
             font-size: 0.92rem;
         }
 
-        /* Payment Box Styling */
         .pay-box {
             background: #f8fafc;
             border: 1.5px solid #e2e8f0;
@@ -798,6 +828,17 @@
             font-size: 1.8rem;
             font-weight: 900;
             color: #0f172a;
+        }
+        .trust-guarantee-box {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            color: #92400e;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 8px 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            line-height: 1.4;
         }
         .upi-id-bar {
             display: flex;
@@ -882,19 +923,19 @@
     </nav>
 
     <section class="hero">
-        <div class="hero-tagline" id="heroTagline">நம்ம மதுரைக்கான நம்பகமான வாடகை & லீஸ் தளம்</div>
-        <h1 id="heroTitle">மதுரையில் சிறந்த வீடு & கடை தேடுகிறீர்களா?</h1>
-        <div class="hero-sub" id="heroSub">Find Your Perfect Home in Madurai</div>
+        <div class="hero-tagline" id="heroTagline">மதுரையின் நம்பகமான வாடகை & லீஸ் தளம்</div>
+        <h1 id="heroTitle">மதுரையில் நேரடி உரிமையாளர் வீடுகள் & கடைகள்</h1>
+        <div class="hero-sub" id="heroSub">360° வீட்டுச் சுற்றுலா & நேரடி உரிமையாளர் எண்</div>
 
         <div class="neon-rate-pill">
             <span class="r-gold">₹25 Direct Owner No</span>
             <span style="color:#64748b;">|</span>
-            <span class="r-cyan">No Brokerage</span>
+            <span class="r-cyan">🔄 360° Virtual Tour</span>
         </div>
     </section>
 
     <div class="glass-search-panel">
-        <span class="search-panel-title" id="searchPanelTitle">ஏரியா தேடுக / Search Area</span>
+        <span class="search-panel-title" id="searchPanelTitle">ஏரியா தேடுக</span>
         <div class="search-row">
             <select id="maduraiAreaSelect" class="area-select">
                 <option value="">📍 மதுரை - அனைத்து ஏரியாக்களும்</option>
@@ -915,63 +956,62 @@
                 <option value="villapuram">வில்லாபுரம் (Villapuram)</option>
             </select>
 
-            <input type="text" id="areaInput" class="search-input-box" placeholder="Search area (e.g. Kosakulam, Madurai)...">
+            <input type="text" id="areaInput" class="search-input-box" placeholder="ஏரியா தேடுக (எ.கா: கோசகுளம், மதுரை)...">
 
-            <button type="button" class="btn-search-trigger" id="searchSubmitBtn">🔍 <span id="searchBtnTxt">Search</span></button>
+            <button type="button" class="btn-search-trigger" id="searchSubmitBtn">🔍 <span id="searchBtnTxt">தேட</span></button>
         </div>
 
-        <span class="cat-label" id="catLabel">Categories</span>
+        <span class="cat-label" id="catLabel">வகைகள்</span>
         <div class="filter-buttons">
-            <button type="button" class="btn-filter active" data-filter="all">All</button>
-            <button type="button" class="btn-filter" data-filter="rent">Rent House (வாடகை வீடு)</button>
-            <button type="button" class="btn-filter" data-filter="lease">Lease House (லீஸ் வீடு)</button>
-            <button type="button" class="btn-filter" data-filter="shop-rent">Rent Shop</button>
-            <button type="button" class="btn-filter" data-filter="shop-lease">Lease Shop</button>
+            <button type="button" class="btn-filter active" data-filter="all">அனைத்தும்</button>
+            <button type="button" class="btn-filter" data-filter="rent">வாடகை வீடு</button>
+            <button type="button" class="btn-filter" data-filter="lease">லீஸ் வீடு</button>
+            <button type="button" class="btn-filter" data-filter="shop-rent">வாடகை கடை</button>
+            <button type="button" class="btn-filter" data-filter="shop-lease">லீஸ் கடை</button>
         </div>
     </div>
 
     <main class="main-container" id="listingsSection">
         <div class="section-header">
-            <h2 id="listingsHeading">Available Properties in Madurai</h2>
+            <h2 id="listingsHeading">மதுரையில் கிடைக்கும் சொத்துக்கள்</h2>
             <span id="propCount" style="color: var(--neon-cyan); font-size: 0.84rem; font-weight: 700;"></span>
         </div>
 
         <div class="grid" id="propertiesList"></div>
     </main>
 
-    <!-- Model F5: Architectural Amber & Cyan Edge Footer -->
     <footer class="site-footer">
         <div class="footer-edge-card">
             <div class="footer-home-badge">
                 <svg viewBox="0 0 24 24"><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3zm0 2.84L18 11v7h-2v-6H8v6H6v-7l6-5.16z"/></svg>
             </div>
             <div class="footer-brand">TN <span>RENTALS</span> • MADURAI</div>
-            <div class="footer-verified-line" id="footerVerifiedLine">Direct Owner Verified in Madurai</div>
+            <div class="footer-verified-line" id="footerVerifiedLine">மதுரையில் நேரடி உரிமையாளர் சொத்துக்கள்</div>
             <p class="footer-info" id="footerSub">
-                Owner Contact: <strong class="f-gold">₹25</strong> | <strong class="f-cyan">No Brokerage</strong> • Free Listing for Owners
+                உரிமையாளர் எண்: <strong class="f-gold">₹25</strong> | <strong class="f-cyan">புரோக்கரேஜ் இல்லை</strong> • உரிமையாளர்களுக்கு இலவசம்
             </p>
 
             <div class="footer-contact-pill">
-                📞 <span id="footerCallLabel">தொடர்புக்கு / Contact:</span>
+                📞 <span id="footerCallLabel">தொடர்புக்கு:</span>
                 <a href="tel:+918610994817">+91 86109 94817</a>
             </div>
 
             <div class="footer-quick-links">
-                <button type="button" class="footer-q-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" id="fLinkTop">🏠 Top</button>
-                <button type="button" class="footer-q-btn" onclick="document.getElementById('listingsSection').scrollIntoView({behavior:'smooth'})" id="fLinkProps">🏘️ Properties</button>
-                <button type="button" class="footer-q-btn" onclick="openUpload()" id="fLinkAdd">+ Add Property</button>
+                <button type="button" class="footer-q-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" id="fLinkTop">🏠 மேல்</button>
+                <button type="button" class="footer-q-btn" onclick="document.getElementById('listingsSection').scrollIntoView({behavior:'smooth'})" id="fLinkProps">🏘️ சொத்துக்கள்</button>
+                <button type="button" class="footer-q-btn" onclick="openUpload()" id="fLinkAdd">+ வீடு சேர்க்க</button>
                 <a href="https://wa.me/918610994817?text=வணக்கம்%20TN%20Rentals,%20மதுரையில்%20எனக்கு%20வாடகை/லீஸ்%20வீடு%20தேவை." target="_blank" class="footer-q-btn" id="fLinkWa">💬 WhatsApp</a>
             </div>
 
             <div class="footer-divider"></div>
 
             <div class="footer-copy">© 2026 TN Rentals Madurai (tnrental.in)</div>
-            <div class="footer-tagline-end" id="footerEndTag">Madurai Rental & Lease Platform</div>
+            <div class="footer-tagline-end" id="footerEndTag">நம்ம மதுரை வாடகை & லீஸ் தளம்</div>
         </div>
     </footer>
 
     <a href="https://wa.me/918610994817?text=வணக்கம்%20TN%20Rentals,%20மதுரையில்%20எனக்கு%20வாடகை/லீஸ்%20வீடு%20தேவை." target="_blank" class="floating-wa" id="floatingWaBtn">
-        💬 WhatsApp Help
+        💬 WhatsApp உதவி
     </a>
 
     <!-- Upload Property Modal -->
@@ -1028,6 +1068,9 @@
 
             <div id="detailThumbs" class="gallery-thumbs"></div>
 
+            <!-- 360° Virtual Tour Button Container -->
+            <div id="det360Container"></div>
+
             <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; gap:8px;">
                 <div>
                     <h3 id="detTitle" style="font-size:1.15rem; color:#0a1128;"></h3>
@@ -1054,6 +1097,10 @@
             <p style="font-size: 0.82rem; color:#64748b;" id="payPropSummary">-</p>
 
             <div class="pay-box">
+                <div class="trust-guarantee-box">
+                    🛡️ 24-மணி நேர பாதுகாப்பு: இந்த வீடு ஏற்கனவே வாடகைக்குப் போயிருந்தால், அதே ₹25-ல் வேறொரு வீட்டின் எண்ணை இலவசமாக Unlock செய்து கொள்ளலாம்.
+                </div>
+
                 <div style="font-size:0.8rem; color:#475569; font-weight:600;">நேரடி உரிமையாளர் எண் கட்டணம்</div>
                 <div class="pay-amount">₹25</div>
 
@@ -1089,7 +1136,7 @@
 
         const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1X2Og4-ZDosVVGj50VQoOXcrFjR4k-8a7zh6y-Pgec9w/gviz/tq?tqx=out:csv&sheet=Sheet1";
 
-        let currentLang = 'en';
+        let currentLang = 'ta';
         let activeCategory = 'all';
         let currentUnlockItem = null;
 
@@ -1136,6 +1183,7 @@
                 floor: "1st",
                 status: "available",
                 owner_phone: "8610994817",
+                tour_link: "",
                 photos: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=700&q=80"
             },
             {
@@ -1161,6 +1209,7 @@
                 floor: "1st",
                 status: "available",
                 owner_phone: "8610994817",
+                tour_link: "",
                 photos: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80"
             }
         ];
@@ -1171,22 +1220,22 @@
             en: {
                 btnUpload: "+ Free Listing",
                 langBtn: "EN / தமிழ்",
-                heroTagline: "நம்ம மதுரைக்கான நம்பகமான வாடகை & லீஸ் தளம்",
-                heroTitle: "மதுரையில் சிறந்த வீடு & கடை தேடுகிறீர்களா?",
-                heroSub: "Find Your Perfect Home in Madurai",
-                searchPanelTitle: "ஏரியா தேடுக / Search Area",
+                heroTagline: "Madurai's Trusted Rent & Lease Platform",
+                heroTitle: "Direct Owner Houses & Shops in Madurai",
+                heroSub: "360° Virtual Tour & Direct Owner Contact",
+                searchPanelTitle: "Search Area",
                 areaPlaceholder: "Search area (e.g. Kosakulam, Madurai)...",
                 searchTxt: "Search",
                 catLabel: "Categories",
                 listingsHeading: "Available Properties in Madurai",
                 f_all: "All",
-                f_rent: "Rent House (வாடகை வீடு)",
-                f_lease: "Lease House (லீஸ் வீடு)",
+                f_rent: "Rent House",
+                f_lease: "Lease House",
                 f_shop_rent: "Rent Shop",
                 f_shop_lease: "Lease Shop",
                 footerVerifiedLine: "Direct Owner Verified in Madurai",
                 footerSubHTML: 'Owner Contact: <strong class="f-gold">₹25</strong> | <strong class="f-cyan">No Brokerage</strong> • Free Listing for Owners',
-                footerCallLabel: "தொடர்புக்கு / Contact:",
+                footerCallLabel: "Contact:",
                 fLinkTop: "🏠 Top",
                 fLinkProps: "🏘️ Properties",
                 fLinkAdd: "+ Add Property",
@@ -1205,9 +1254,9 @@
             ta: {
                 btnUpload: "+ இலவச பதிவேற்றம்",
                 langBtn: "தமிழ் / EN",
-                heroTagline: "Madurai's Trusted Rent & Lease Platform",
+                heroTagline: "மதுரையின் நம்பகமான வாடகை & லீஸ் தளம்",
                 heroTitle: "மதுரையில் நேரடி உரிமையாளர் வீடுகள் & கடைகள்",
-                heroSub: "சரிபார்க்கப்பட்ட மதுரை சொத்துக்கள்",
+                heroSub: "360° வீட்டுச் சுற்றுலா & நேரடி உரிமையாளர் எண்",
                 searchPanelTitle: "ஏரியா தேடுக",
                 areaPlaceholder: "ஏரியா தேடுக (எ.கா: கோசகுளம், மதுரை)...",
                 searchTxt: "தேட",
@@ -1312,6 +1361,9 @@
             const rawOwnerPhone = getField(item, 'owner_phone') || getField(item, 'ownerPhone') || WHATSAPP_PHONE;
             const cleanOwnerPhone = rawOwnerPhone.replace(/\D/g, '').slice(-10) || WHATSAPP_PHONE.slice(-10);
 
+            const rawTourLink = getField(item, 'tour_link') || getField(item, 'tourLink') || '';
+            const tourLink = (rawTourLink.startsWith('http://') || rawTourLink.startsWith('https://')) ? rawTourLink : '';
+
             return {
                 id: getField(item, 'id'),
                 category: cat,
@@ -1333,14 +1385,13 @@
                 pets: getField(item, 'pets'),
                 floor: getField(item, 'floor'),
                 status: getField(item, 'status').toLowerCase(),
-                ownerPhone: cleanOwnerPhone
+                ownerPhone: cleanOwnerPhone,
+                tourLink
             };
         }
 
-        function toggleLang() {
-            currentLang = (currentLang === 'en') ? 'ta' : 'en';
+        function applyLangUI() {
             const t = langData[currentLang];
-
             document.getElementById('uploadBtn').innerText = t.btnUpload;
             document.getElementById('langBtn').innerText = t.langBtn;
             document.getElementById('heroTagline').innerText = t.heroTagline;
@@ -1374,7 +1425,11 @@
                 const key = 'f_' + btn.getAttribute('data-filter').replace('-', '_');
                 if (t[key]) btn.innerText = t[key];
             });
+        }
 
+        function toggleLang() {
+            currentLang = (currentLang === 'en') ? 'ta' : 'en';
+            applyLangUI();
             renderCards(getFilteredList());
         }
 
@@ -1435,6 +1490,17 @@
                 });
             }
 
+            const det360Container = document.getElementById('det360Container');
+            if (p.tourLink) {
+                det360Container.innerHTML = `
+                    <a href="${p.tourLink}" target="_blank" class="btn-360-modal">
+                        ${currentLang === 'ta' ? '🔄 360° வீட்டுச் சுற்றுலா பார்க்க (Virtual Tour)' : '🔄 Open 360° Virtual Tour'}
+                    </a>
+                `;
+            } else {
+                det360Container.innerHTML = '';
+            }
+
             const specs = [
                 { label: '📐 Sqft', val: p.sqft },
                 { label: '🏢 Floor', val: p.floor },
@@ -1453,6 +1519,7 @@
             const actionContainer = document.getElementById('detActionContainer');
             if (unlocked) {
                 const waMsg = encodeURIComponent(`வணக்கம், TN Rentals Madurai மூலம் உங்கள் வீட்டு எண்ணைப் பெற்றேன்:\nID: ${p.id}\n${p.title} - ${p.loc}`);
+                const repWaMsg = encodeURIComponent(`வணக்கம் TN Rentals, நான் ₹25 செலுத்தி (${p.id} - ${p.title}, ${p.loc}) உரிமையாளர் எண்ணைப் பெற்றேன். ஆனால் அந்த வீடு ஏற்கனவே வாடகைக்குப் போய்விட்டது. தயவுசெய்து வேறொரு வீட்டின் எண்ணை இலவசமாக (Free Replacement) தரவும்.`);
                 actionContainer.innerHTML = `
                     <div class="unlocked-owner-card">
                         <div style="font-size:0.78rem; color:#047857; font-weight:700;">✅ உரிமையாளர் எண் Unlock செய்யப்பட்டது</div>
@@ -1460,6 +1527,11 @@
                         <div style="display:flex; gap:8px;">
                             <a href="tel:+91${p.ownerPhone}" class="btn-call-card" style="flex:1; padding:10px; background:#0a1128; color:#ffffff; border:none;">📞 Call Owner</a>
                             <a href="https://wa.me/91${p.ownerPhone}?text=${waMsg}" target="_blank" class="whatsapp-btn" style="flex:1.2; padding:10px;">💬 WhatsApp</a>
+                        </div>
+                        <div style="margin-top: 10px; padding-top: 8px; border-top: 1px dashed #6ee7b7;">
+                            <a href="https://wa.me/${WHATSAPP_PHONE}?text=${repWaMsg}" target="_blank" style="font-size: 0.76rem; color: #b45309; font-weight: 700; text-decoration: none;">
+                                ⚠️ வீடு வாடகைக்குப் போயிருச்சா? வேறொரு எண் இலவசமாகப் பெற
+                            </a>
                         </div>
                     </div>
                 `;
@@ -1535,9 +1607,24 @@
             countEl.innerText = `${list.length} ${currentLang === 'ta' ? 'சொத்துக்கள்' : 'Properties'}`;
 
             if (list.length === 0) {
-                listEl.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 30px; color: #94a3b8;">
-                    ${currentLang === 'ta' ? 'இந்த ஏரியாவில் தற்போது வீடுகள் இல்லை.' : 'No properties found in this area.'}
-                </div>`;
+                const selectedAreaName = document.getElementById('areaInput').value.trim() || 
+                                         document.getElementById('maduraiAreaSelect').value || 
+                                         (currentLang === 'ta' ? 'நீங்கள் தேடிய ஏரியா' : 'your selected area');
+                const alertWaMsg = encodeURIComponent(`வணக்கம் TN Rentals Madurai, எனக்கு "${selectedAreaName}" பகுதியில் வாடகை/லீஸ் வீடு தேவை. புதிய வீடு வந்தவுடன் எனக்குத் தகவல் அனுப்பவும்.`);
+                
+                listEl.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 32px 20px; background: rgba(16, 26, 52, 0.78); border: 1px dashed rgba(34, 211, 238, 0.45); border-radius: 14px;">
+                        <div style="font-size: 1.6rem; margin-bottom: 8px;">🔍</div>
+                        <div style="color: #f8fafc; font-weight: 700; font-size: 1rem; margin-bottom: 6px;">
+                            ${currentLang === 'ta' ? `"${selectedAreaName}" பகுதியில் தற்போது வீடுகள் இல்லை.` : `No properties currently listed in "${selectedAreaName}".`}
+                        </div>
+                        <p style="color: #94a3b8; font-size: 0.84rem; margin-bottom: 16px;">
+                            ${currentLang === 'ta' ? 'கவலை வேண்டாம்! இந்த ஏரியாவில் புதிய வீடு வந்தவுடன் உங்கள் WhatsApp-க்கு நேரடியாகத் தகவல் தருகிறோம்.' : 'Get notified on WhatsApp as soon as a verified property is added here.'}
+                        </p>
+                        <a href="https://wa.me/${WHATSAPP_PHONE}?text=${alertWaMsg}" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #25d366, #16a34a); color: #ffffff; text-decoration: none; padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 0.86rem;">
+                            🔔 ${currentLang === 'ta' ? 'புதிய வீடு வந்தால் WhatsApp-ல் அறிவிக்கவும்' : 'Get WhatsApp Property Alert'}
+                        </a>
+                    </div>`;
                 return;
             }
 
@@ -1564,6 +1651,7 @@
                         <img src="${p.img}" alt="${p.title}" loading="lazy">
                         <span class="tag-deal ${p.isLease ? 'lease' : ''}">${p.badgeLabel}</span>
                         <span class="tag-verified">✓ Verified</span>
+                        ${p.tourLink ? `<a href="${p.tourLink}" target="_blank" class="tour-360-badge" onclick="event.stopPropagation()">🔄 360° Tour</a>` : ''}
                         ${p.photoList.length > 1 ? `<span class="photo-count-badge">📷 ${p.photoList.length}</span>` : ''}
                     </div>
                     <div class="card-body">
@@ -1597,6 +1685,7 @@
         }
 
         function initializeData() {
+            applyLangUI();
             renderCards(getFilteredList());
 
             if (typeof Papa !== 'undefined') {
