@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ta">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8">    <meta http-equiv="Cache-Control" content="no-cache">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>TN Rentals Madurai | மதுரை வாடகை & லீஸ் வீடுகள்</title>
     <meta name="description" content="நம்ம மதுரைக்கான பிரத்யேக வாடகை & லீஸ் வீடுகள் மற்றும் கடைகள். நேரடி உரிமையாளர் எண்ணைப் பெறுங்கள்.">
@@ -1679,10 +1679,10 @@
             applyLangUI();
 
             if (typeof Papa !== 'undefined') {
-                Papa.parse(SHEET_CSV_URL + '&t=' + Date.now(), {
-                    download: true,
+                fetch(SHEET_CSV_URL + '&t=' + Date.now(), {cache:'no-store'}).then(r=>r.text()).then(csv=>{ Papa.parse(csv,{
+                    /* fresh CSV fetched above */
                     header: true,
-                    skipEmptyLines: true,
+                    skipEmptyLines: 'greedy',
                     complete: function(res) {
                         if (res.data && res.data.length > 0) {
                             propertiesData = res.data.filter(row => row.id && row.id.trim());
@@ -1691,10 +1691,9 @@
                             document.getElementById('propertiesList').innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 30px; color: #94a3b8;">தற்போது வீடுகள் எதுவும் பதிவேற்றப்படவில்லை.</div>`;
                         }
                     },
-                    error: function() {
+                    }); }).catch(function() {
                         document.getElementById('propertiesList').innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 30px; color: #f87171;">தகவல்களைப் பெறுவதில் சிக்கல். தயவுசெய்து பக்கத்தை Refresh செய்யவும்.</div>`;
-                    }
-                });
+                    });
             }
         }
 
