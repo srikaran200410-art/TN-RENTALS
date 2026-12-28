@@ -1166,7 +1166,7 @@
     <script>
         const WHATSAPP_PHONE = "919361139534";
 
-        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1X2Og4-ZDosVVGj50VQoOXcrFjR4k-8a7zh6y-Pgec9w/gviz/tq?tqx=out:csv&sheet=Sheet1";
+        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1X2Og4-ZDosVVGj50VQoOXcrFjR4k-8a7zh6y-Pgec9w/gviz/tq?tqx=out:csv&sheet=Sheet1&headers=1";
 
         let currentLang = 'ta';
         let activeCategory = 'all';
@@ -1679,13 +1679,13 @@
             applyLangUI();
 
             if (typeof Papa !== 'undefined') {
-                Papa.parse(SHEET_CSV_URL, {
+                Papa.parse(SHEET_CSV_URL + '&t=' + Date.now(), {
                     download: true,
                     header: true,
                     skipEmptyLines: true,
                     complete: function(res) {
                         if (res.data && res.data.length > 0) {
-                            propertiesData = res.data;
+                            propertiesData = res.data.filter(row => row.id && row.id.trim());
                             renderCards(getFilteredList());
                         } else {
                             document.getElementById('propertiesList').innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 30px; color: #94a3b8;">தற்போது வீடுகள் எதுவும் பதிவேற்றப்படவில்லை.</div>`;
