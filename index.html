@@ -1139,7 +1139,7 @@
             <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; gap:8px;">
                 <div>
                     <h3 id="detTitle" style="font-size:1.15rem; color:#0a1128;"></h3>
-                    <p id="detLoc" style="font-size:0.85rem; color:#64748b;"></p>
+                    <p id="detLoc" style="font-size:0.85rem; color:#64748b;"></p><p id="detApproxLoc" style="font-size:0.8rem; color:#92400e; background:#fffbeb; border:1px solid #fde68a; padding:6px 8px; border-radius:8px; margin-top:6px; line-height:1.45;"></p>
                 </div>
                 <div id="detPrice" style="font-size:1.15rem; font-weight:800; color:#15803d; white-space:nowrap;"></div>
             </div>
@@ -1458,7 +1458,7 @@
             let currentPhotoIdx = 0;
 
             document.getElementById('detTitle').innerText = p.title;
-            document.getElementById('detLoc').innerText = "📍 " + p.loc;
+            document.getElementById('detLoc').innerText = "📍 " + p.loc; document.getElementById('detApproxLoc').innerText = currentLang === 'ta' ? '📍 Exact location payment-ku apram. Ippo area mattum, veedu indha area-la 200m kulla irukku.' : '📍 Exact location after payment. House is within 200m of this area.';
             document.getElementById('detPrice').innerText = p.price;
             document.getElementById('detAdv').innerText = (p.advance === '₹0' && p.isLease) ? p.price : p.advance;
             document.getElementById('detDesc').innerText = p.desc;
