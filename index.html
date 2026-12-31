@@ -1154,7 +1154,7 @@
         </div>
     </div>
 
-    <div id="payModal" class="modal" style="z-index:12000;"><div class="modal-content" style="max-width:420px;text-align:center;"><span class="close-btn" onclick="closePay()">&times;</span><h2 style="margin:0 0 10px;font-size:1.25rem;">Owner Number Unlock - ₹29</h2><p style="margin:0 0 14px;line-height:1.5;">UPI QR scan panni ₹29 pay pannunga. Apram payment screenshot WhatsApp-la anuppunga, owner number tharuvom.</p><img id="payQr" alt="UPI QR code" style="width:240px;height:240px;max-width:100%;background:#ffffff;padding:8px;border-radius:12px;box-sizing:border-box;"><a id="payUpiBtn" href="#" style="display:block;width:100%;margin-top:14px;padding:12px;border-radius:10px;background:#f59e0b;color:#111827;font-weight:800;text-decoration:none;box-sizing:border-box;">Pay ₹29 in UPI App</a><a id="payWaBtn" href="#" target="_blank" rel="noopener" style="display:block;width:100%;margin-top:10px;padding:12px;border-radius:10px;background:#25d366;color:#ffffff;font-weight:800;text-decoration:none;box-sizing:border-box;">Payment Screenshot WhatsApp</a><p style="margin:14px 0 0;line-height:1.5;font-size:0.9rem;">Busy owner-na number kudukka maattom, TN Rental direct connect pannum.</p><button type="button" onclick="closePay()" style="width:100%;margin-top:14px;padding:11px;border-radius:10px;border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a;font-weight:700;cursor:pointer;">Close</button></div></div>     <!-- Full-Screen Photo Lightbox -->
+    <div id="payModal" class="modal" style="z-index:12000;"><div class="modal-content" style="max-width:420px;text-align:center;"><span class="close-btn" onclick="closePay()">&times;</span><h2 style="margin:0 0 10px;font-size:1.25rem;" id="payTitle">Owner Number Unlock - ₹29</h2><p style="margin:0 0 14px;line-height:1.5;" id="payText">UPI QR scan panni ₹29 pay pannunga. Apram payment screenshot WhatsApp-la anuppunga, owner number tharuvom.</p><img id="payQr" alt="UPI QR code" style="width:240px;height:240px;max-width:100%;background:#ffffff;padding:8px;border-radius:12px;box-sizing:border-box;"><a id="payUpiBtn" href="#" style="display:block;width:100%;margin-top:14px;padding:12px;border-radius:10px;background:#f59e0b;color:#111827;font-weight:800;text-decoration:none;box-sizing:border-box;">Pay ₹29 in UPI App</a><a id="payWaBtn" href="#" target="_blank" rel="noopener" style="display:block;width:100%;margin-top:10px;padding:12px;border-radius:10px;background:#25d366;color:#ffffff;font-weight:800;text-decoration:none;box-sizing:border-box;">Payment Screenshot WhatsApp</a><p style="margin:14px 0 0;line-height:1.5;font-size:0.9rem;">Busy owner-na number kudukka maattom, TN Rental direct connect pannum.</p><button type="button" onclick="closePay()" style="width:100%;margin-top:14px;padding:11px;border-radius:10px;border:1px solid #cbd5e1;background:#f1f5f9;color:#0f172a;font-weight:700;cursor:pointer;">Close</button></div></div>     <!-- Full-Screen Photo Lightbox -->
     <div id="lightboxModal" class="lightbox-modal">
         <span class="lightbox-close" id="lightboxClose">&times;</span>
         <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev">&#10094;</button>
@@ -1450,7 +1450,7 @@
 
         function openUpload() { uploadModal.style.display = 'flex'; }
         function closeUpload() { uploadModal.style.display = 'none'; }
-        function closeDetails() { detailsModal.style.display = 'none'; } function closePay() { document.getElementById('payModal').style.display = 'none'; } function openPay(title) { const upi = 'upi://pay?pa=srikaran9865-1@okicici&pn=TN%20Rental&am=29&cu=INR&tn=' + encodeURIComponent('Owner number ' + title); document.getElementById('payQr').src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' + encodeURIComponent(upi); document.getElementById('payUpiBtn').href = upi; document.getElementById('payWaBtn').href = 'https://wa.me/' + WHATSAPP_PHONE + '?text=' + encodeURIComponent('Vanakkam TN Rental, naan ₹29 pay panniten. House: ' + title + '. Payment screenshot anuppuren, owner number kudunga.'); document.getElementById('payModal').style.display = 'flex'; }
+        function closeDetails() { detailsModal.style.display = 'none'; } function closePay() { document.getElementById('payModal').style.display = 'none'; } function openPay(title, amount) { amount = amount || 29; document.getElementById('payTitle').innerText = 'Owner Number Unlock - ₹' + amount; document.getElementById('payText').innerText = 'UPI QR scan panni ₹' + amount + ' pay pannunga. Apram payment screenshot WhatsApp-la anuppunga, owner number tharuvom.'; document.getElementById('payUpiBtn').innerText = 'Pay ₹' + amount + ' in UPI App'; const upi = 'upi://pay?pa=srikaran9865-1@okicici&pn=TN%20Rental&am=' + amount + '&cu=INR&tn=' + encodeURIComponent('Owner number ' + title); document.getElementById('payQr').src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' + encodeURIComponent(upi); document.getElementById('payUpiBtn').href = upi; document.getElementById('payWaBtn').href = 'https://wa.me/' + WHATSAPP_PHONE + '?text=' + encodeURIComponent('Vanakkam TN Rental, naan ₹' + amount + ' pay panniten. House: ' + title + '. Payment screenshot anuppuren, owner number kudunga.'); document.getElementById('payModal').style.display = 'flex'; }
 
         function showPropertyDetails(rawItem) {
             const p = getLocalizedItem(rawItem);
@@ -1521,7 +1521,7 @@
                 .map(s => `<div class="spec-item"><strong>${s.label}:</strong> ${s.val.toUpperCase()}</div>`)
                 .join('');
 
-            const actionContainer = document.getElementById('detActionContainer');
+            const actionContainer = document.getElementById('detActionContainer'); const rentAmount = parseInt(String(p.price).replace(/[^0-9]/g, ''), 10) || 0; const unlockAmount = p.isLease ? (rentAmount <= 500000 ? 499 : 999) : (rentAmount < 7000 ? 29 : rentAmount <= 12000 ? 39 : rentAmount <= 18000 ? 49 : rentAmount <= 25000 ? 59 : 99);
             if (isAvailable) {
                 actionContainer.innerHTML = `
                     <div style="display:flex; gap:8px;">
@@ -1531,11 +1531,11 @@
                         <button type="button" class="contact-btn" id="modalContactBtn" style="padding:12px; font-size:0.88rem;">
                             💬 ${currentLang === 'ta' ? 'WhatsApp' : 'WhatsApp'}
                         </button>
-                    </div> <button type="button" id="modalUnlockBtn" style="width:100%;margin-top:10px;padding:12px;border:none;border-radius:10px;background:#f59e0b;color:#111827;font-size:0.9rem;font-weight:800;cursor:pointer;">🔓 Owner Number Unlock - ₹29</button>
+                    </div> <button type="button" id="modalUnlockBtn" style="width:100%;margin-top:10px;padding:12px;border:none;border-radius:10px;background:#f59e0b;color:#111827;font-size:0.9rem;font-weight:800;cursor:pointer;">🔓 Owner Number Unlock - ₹${unlockAmount}</button>
                 `;
                 document.getElementById('modalContactBtn').onclick = () => {
                     openWhatsAppInquiry(rawItem);
-                }; document.getElementById('modalUnlockBtn').onclick = () => openPay(p.title + ' ' + p.loc);
+                }; document.getElementById('modalUnlockBtn').onclick = () => openPay(p.title + ' ' + p.loc, unlockAmount);
             } else {
                 actionContainer.innerHTML = `
                     <button type="button" class="unavailable-btn" style="width:100%; padding:12px; font-size:0.9rem;" disabled>
@@ -1544,11 +1544,11 @@
                 `;
             }
 
-            actionContainer.innerHTML += `
+            actionContainer.insertAdjacentHTML('beforeend', `
                 <button type="button" onclick="closeDetails()" style="width:100%; margin-top:10px; padding:10px; border-radius:8px; border:1px solid #cbd5e1; background:#f1f5f9; color:#0f172a; font-weight:700; font-size:0.86rem; cursor:pointer;">
                     ${currentLang === 'ta' ? '← பின்னால் செல்ல (Back)' : '← Back to Listings'}
                 </button>
-            `;
+            `);
 
             detailsModal.style.display = 'flex';
         }
