@@ -1849,3 +1849,18 @@
  const origRender=renderCards;renderCards=function(){const r=origRender.apply(this,arguments);applyFix();return r;};
 })();
 </script>
+<script>
+(function(){
+ const labels={'அனைத்தும்':'all','All':'all','வாடகை வீடு':'house-rent','House Rent':'house-rent','Rent House':'house-rent','லீஸ் வீடு':'house-lease','House Lease':'house-lease','Lease House':'house-lease','வாடகை கடை':'shop-rent','Shop Rent':'shop-rent','Rent Shop':'shop-rent','லீஸ் கடை':'shop-lease','Shop Lease':'shop-lease','Lease Shop':'shop-lease'};
+ function count(cat){if(cat==='all')return allProperties.length;return allProperties.filter(i=>{const s=JSON.stringify(i).toLowerCase(),shop=s.includes('shop')||s.includes('கடை'),lease=s.includes('lease')||s.includes('லீஸ்');return cat.startsWith('shop')?(cat.endsWith('lease')?shop&&lease:shop&&!lease):(cat.endsWith('lease')?!shop&&lease:!shop&&!lease);}).length;}
+ function fix(){try{
+  document.querySelectorAll('button').forEach(b=>{const base=b.textContent.replace(/\s*\(\d+\)\s*$/,'').trim(),cat=labels[base];if(cat){const n=count(cat),t=base+' ('+n+')';if(b.textContent!==t)b.textContent=t;b.style.opacity=n===0?'.45':'';}});
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode;if(!/SCRIPT|STYLE/.test(n.parentElement.tagName)){
+   if(n.nodeValue.includes('2026'))n.nodeValue=n.nodeValue.replace(/2026/g,'2027');
+   if(currentLang==='ta')n.nodeValue=n.nodeValue.replace(/\bAvailable\b/g,'கிடைக்கிறது').replace(/\bAdv:/g,'முன்பணம்:').replace(/\bWhatsApp\b/g,'வாட்ஸ்அப்').replace(/இல்லைrth Facing/g,'வடக்கு நோக்கியது');
+   else n.nodeValue=n.nodeValue.replace(/கிடைக்கிறது/g,'Available').replace(/முன்பணம்:/g,'Advance:').replace(/வாட்ஸ்அப்/g,'WhatsApp');
+  }}
+ }catch(e){}}
+ setInterval(fix,1500);document.addEventListener('DOMContentLoaded',fix);
+})();
+</script>
