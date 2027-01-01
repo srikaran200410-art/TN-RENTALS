@@ -1754,3 +1754,67 @@
     </script>
 </body>
 </html>
+<style>
+/* Improvements: compact mobile hero, de-emphasised empty categories, clear unlock/empty states */
+.filter-bar button.tn-empty{opacity:.45}
+#payText{text-align:left;line-height:1.55;font-size:14px}
+#payText p{margin:0 0 9px}
+.tn-empty-state{grid-column:1/-1;text-align:center;border:1px dashed rgba(148,163,184,.5);border-radius:16px;padding:28px 18px;background:rgba(16,26,52,.65);color:#e2e8f0}
+.tn-empty-state a{display:inline-block;margin-top:14px;background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px}
+@media(max-width:640px){
+ header{padding:14px 16px 8px!important}
+ .hero,.hero-section{padding:16px 16px 10px!important;min-height:auto!important}
+ .hero-tagline{font-size:23px!important;line-height:1.25!important;margin:6px 0!important}
+ .hero-sub{font-size:13.5px!important;line-height:1.45!important;margin:0!important}
+ .search-container,.search-panel,.search-box{margin:10px 12px 6px!important;padding:12px!important}
+ .filter-bar{margin:8px 12px!important;padding-bottom:4px!important}
+ main{padding-top:10px!important}
+ body{padding-bottom:76px}
+ footer{padding-bottom:92px!important}
+ .float-wa{bottom:14px!important;right:14px!important;padding:10px 14px!important;font-size:14px!important;z-index:999}
+}
+</style>
+<script>
+(function(){
+ const tnTa=()=>currentLang==='ta';
+ const tnPairs=[['All Areas','அனைத்து பகுதிகளும்'],['House Rent','வீடு வாடகை'],['House Lease','வீடு லீஸ்'],['Shop Rent','கடை வாடகை'],['Shop Lease','கடை லீஸ்'],['Anna Nagar','அண்ணா நகர்'],['KK Nagar','கே.கே. நகர்'],['Gomathipuram','கோமதிபுரம்'],['Vandiyur','வண்டியூர்'],['Tallakulam','தல்லாகுளம்'],['Goripalayam','கோரிப்பாளையம்'],['Mattuthavani','மாட்டுத்தாவணி'],['Simmakkal','சிம்மக்கல்'],['Sellur','செல்லூர்'],['Arapalayam','ஆரப்பாளையம்'],['Thirunagar','திருநகர்'],['Pasumalai','பசுமலை'],['Koodal Nagar','கூடல் நகர்'],['Othakadai','ஒத்தக்கடை'],['Vilangudi','விளாங்குடி'],['Madurai','மதுரை'],['North Facing','வடக்கு நோக்கியது'],['South Facing','தெற்கு நோக்கியது'],['East Facing','கிழக்கு நோக்கியது'],['West Facing','மேற்கு நோக்கியது'],['Car Parking','கார் நிறுத்தம்'],['Bike Parking','இருசக்கர வாகன நிறுத்தம்'],['Semi Furnished','ஓரளவு அலங்கரிக்கப்பட்டது'],['Fully Furnished','முழுமையாக அலங்கரிக்கப்பட்டது'],['Unfurnished','அலங்கரிக்கப்படாதது'],['Ground Floor','தரைத் தளம்'],['First Floor','முதல் தளம்'],['Second Floor','இரண்டாவது தளம்'],['Available','கிடைக்கிறது'],['View Details','விவரங்கள்'],['Call Now','இப்போது அழைக்க'],['360 Tour','360° சுற்றுப்பார்வை'],['Reel','காணொளி'],['WhatsApp','வாட்ஸ்அப்'],['Advance / Lease Amount','முன்பணம் / லீஸ் தொகை'],['Advance','முன்பணம்'],['Adv:','முன்பணம்:'],['Details','விவரங்கள்'],['Bedrooms','படுக்கையறைகள்'],['Bathrooms','குளியலறைகள்'],['Floor','தளம்'],['Facing','நோக்கிய திசை'],['Parking','வாகன நிறுத்தம்'],['Furnishing','அலங்காரம்'],['Water','தண்ணீர்'],['Area','பரப்பளவு'],['Location','இடம்'],['Price','விலை'],['Type','வகை'],['Status','நிலை'],['Features','வசதிகள்'],['Description','விளக்கம்'],['Close','மூடு'],['Back','பின்செல்'],['House','வீடு'],['Shop','கடை'],['Rent','வாடகை'],['Lease','லீஸ்'],['Lakh','லட்சம்'],['Thousand','ஆயிரம்'],['BHK','படுக்கையறை'],['Yes','ஆம்'],['No','இல்லை'],['/month','/மாதம்']];
+ function tnLocal(v){let s=String(v==null?'':v);tnPairs.forEach(([en,ta])=>{s=tnTa()?s.split(en).join(ta):s.split(ta).join(en);});return s;}
+ function tnMoney(s){return String(s).replace(/₹\s*([0-9][0-9,]*)/g,(m,n)=>'₹'+Number(n.replace(/,/g,'')).toLocaleString('en-IN'));}
+ function tnFix(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);nodes.forEach(n=>{if(n.parentElement&&/SCRIPT|STYLE/.test(n.parentElement.tagName))return;n.nodeValue=tnMoney(tnLocal(n.nodeValue));});root.querySelectorAll('input,textarea').forEach(e=>{if(e.placeholder)e.placeholder=tnLocal(e.placeholder);});root.querySelectorAll('option').forEach(o=>{o.textContent=tnLocal(o.textContent);});}
+ function tnNum(v){const s=String(v||'').replace(/,/g,'');const m=s.match(/[0-9]+(\.[0-9]+)?/);if(!m)return 0;let n=parseFloat(m[0]);if(/லட்சம்|lakh/i.test(s))n*=100000;if(/ஆயிரம்|thousand/i.test(s))n*=1000;return n;}
+ formatRupee=function(val){let s=tnLocal(String(val==null?'':val)).replace(/₹|Rs\.?/gi,'').trim();if(!s)return '';if(/லட்சம்|Lakh|ஆயிரம்|Thousand/i.test(s))return '₹'+s;const n=tnNum(s);return n?'₹'+n.toLocaleString('en-IN'):'₹'+s;};
+ const tnOrigGet=getLocalizedItem;
+ getLocalizedItem=function(raw){const p=tnOrigGet(raw);if(p&&typeof p==='object'){['title','location','desc','features','status'].forEach(k=>{if(typeof p[k]==='string')p[k]=tnLocal(p[k]).replace(/\s+,/g,',').replace(/,\s*/g,', ').trim();});if(typeof p.features==='string')p.features=[...new Set(p.features.split(',').map(x=>x.trim()).filter(Boolean))].join(', ');}
+  return p;};
+ function tnCount(cat){if(!cat||cat==='all')return allProperties.length;return allProperties.filter(item=>{const s=JSON.stringify(item).toLowerCase();const shop=s.includes('shop')||s.includes('கடை'),lease=s.includes('lease')||s.includes('லீஸ்');return cat.includes('shop')?(cat.includes('lease')?shop&&lease:shop&&!lease):(cat.includes('lease')?!shop&&lease:!shop&&!lease);}).length;}
+ function tnCounts(){document.querySelectorAll('.filter-bar button').forEach(b=>{const m=(b.getAttribute('onclick')||'').match(/'([^']+)'/);const cat=m?m[1]:'all';const base=(b.dataset.tnLabel||b.textContent).replace(/\s*\(\d+\)\s*$/,'').trim();b.dataset.tnLabel=base;const n=tnCount(cat);b.textContent=base+' ('+n+')';b.classList.toggle('tn-empty',n===0);b.title=n===0?(tnTa()?'இப்போது இந்த வகையில் சொத்து இல்லை':'No properties in this category yet'):'';});}
+ function tnStatic(){const lb=document.getElementById('langBtn');if(lb)lb.textContent=tnTa()?'EN':'தமிழ்';document.querySelectorAll('footer p').forEach(p=>{p.textContent=p.textContent.replace(/2026/g,'2027');});const wa=document.querySelector('.float-wa span');if(wa)wa.textContent=tnTa()?'வாட்ஸ்அப்':'WhatsApp';document.querySelectorAll('select').forEach(s=>tnFix(s));document.querySelectorAll('input,textarea').forEach(e=>{if(e.placeholder)e.placeholder=tnLocal(e.placeholder);});['detailsModal','payModal','uploadModal'].forEach(id=>tnFix(document.getElementById(id)));document.querySelectorAll('.filter-bar button').forEach(b=>{b.dataset.tnLabel=tnLocal(b.textContent).replace(/\s*\(\d+\)\s*$/,'').trim();});tnCounts();}
+ const tnOrigApply=applyLangUI;applyLangUI=function(){tnOrigApply();tnStatic();};
+ const tnOrigRender=renderCards;
+ renderCards=function(){const r=tnOrigRender.apply(this,arguments);const grid=document.getElementById('propertyGrid');tnFix(grid);tnCounts();
+  if(grid&&!grid.querySelector('.card')&&allProperties.length>=0&&/இந்த|No properties|not found|இல்லை/i.test(grid.textContent)){
+   const sel=document.getElementById('maduraiAreaSelect');const area=sel&&sel.value&&sel.value!=='all'?sel.value:'';
+   const req=tnTa()?('வணக்கம், எனக்கு '+(area?tnLocal(area)+' பகுதியில் ':'மதுரையில் ')+'வாடகை / லீஸ் சொத்து தேவை. தயவுசெய்து விவரங்களை அனுப்பவும்.'):('Hello, I need a rental / lease property '+(area?'in '+area+', Madurai':'in Madurai')+'. Please share suitable options.');
+   grid.innerHTML='<div class="tn-empty-state"><h3>'+(tnTa()?'இப்போது இந்த வகையில் சொத்து இல்லை':'No properties in this category yet')+'</h3><p>'+(tnTa()?'உங்கள் தேவையை வாட்ஸ்அப்பில் அனுப்புங்கள். பொருத்தமான சொத்து வந்ததும் தெரிவிக்கிறோம்.':'Send your requirement on WhatsApp and we will let you know when a suitable property is available.')+'</p><a target="_blank" rel="noopener" href="https://wa.me/'+WHATSAPP_PHONE+'?text='+encodeURIComponent(req)+'">'+(tnTa()?'வாட்ஸ்அப்பில் தேவையை அனுப்பு':'Send requirement on WhatsApp')+'</a></div>';}
+  return r;};
+ let tnCurrent=null;
+ const tnOrigDetails=showPropertyDetails;
+ showPropertyDetails=function(raw){tnCurrent=raw;const r=tnOrigDetails.apply(this,arguments);const modal=document.getElementById('detailsModal');tnFix(modal);
+  if(modal){modal.querySelectorAll('.spec-item,li,tr').forEach(el=>{if(/:\s*(-|N\/?A)?\s*$/i.test(el.textContent.trim()))el.remove();});
+   modal.querySelectorAll('button,a').forEach(el=>{const t=el.textContent;if(t.includes('🔓')){const fee=(t.match(/[0-9]+/)||['29'])[0];el.textContent=tnTa()?('🔓 உரிமையாளர் எண் + சரியான முகவரியைத் திற (₹'+fee+')'):('🔓 Unlock owner number + exact address (₹'+fee+')');}else if(t.includes('📞'))el.textContent=tnTa()?'📞 இப்போது அழைக்க':'📞 Call Now';else if(t.includes('💬'))el.textContent=tnTa()?'💬 வாட்ஸ்அப்':'💬 WhatsApp';});}
+  return r;};
+ const tnOrigPay=openPay;
+ openPay=function(){const r=tnOrigPay.apply(this,arguments);const ta=tnTa();let lease=false,base=0,title='';
+  try{if(tnCurrent){const p=tnOrigGet(tnCurrent);title=p.title||'';lease=/lease|லீஸ்/i.test(JSON.stringify(tnCurrent));base=tnNum(p.price);}}catch(e){}
+  const fee=(document.getElementById('payText').textContent.match(/₹\s*([0-9,]+)/)||[])[1]||'29';
+  const commission=base?'₹'+Math.round(base*(lease?0.01:0.20)).toLocaleString('en-IN'):'';
+  document.getElementById('payText').innerHTML=(title?'<p><strong>'+tnLocal(title)+'</strong> — '+(ta?'திறப்புக் கட்டணம் ':'Unlock fee ')+'₹'+Number(String(fee).replace(/,/g,'')).toLocaleString('en-IN')+'</p>':'')+(ta?
+   '<p><strong>கட்டணம் செலுத்தினால் கிடைப்பது:</strong> உரிமையாளரின் கைபேசி எண் மற்றும் சொத்தின் சரியான முகவரி.</p><p><strong>சொத்து ஏற்கனவே வாடகைக்கு / லீஸுக்கு சென்றிருந்தால் அல்லது எண் வேலை செய்யவில்லை என்றால்:</strong> முழு தொகையையும் திரும்பப் பெறலாம் அல்லது வேறொரு சொத்தை இலவசமாகத் திறக்கலாம்.</p><p><strong>தரகுக் கட்டணம் தனி:</strong> '+(lease?'லீஸ் உறுதியானால் லீஸ் தொகையில் 1%':'வாடகை உறுதியானால் ஒரு மாத வாடகையில் 20%')+(commission?' (இந்த சொத்துக்கு '+commission+')':'')+'. திறப்புக் கட்டணம் தரகுக் கட்டணம் அல்ல.</p><p>கீழுள்ள QR குறியீட்டில் கட்டணம் செலுத்தி, படத்தை வாட்ஸ்அப்பில் அனுப்புங்கள்.</p>':
+   '<p><strong>What payment reveals:</strong> the owner\'s mobile number and the property\'s exact address.</p><p><strong>If it is already rented / leased, or the number does not work:</strong> choose a full refund or a free unlock of another property.</p><p><strong>Commission is separate:</strong> '+(lease?'1% of the lease amount if the lease is finalised':'20% of one month\'s rent if the rental is finalised')+(commission?' ('+commission+' for this property)':'')+'. The unlock fee is not the commission.</p><p>Pay using the QR code below, then send the payment screenshot on WhatsApp.</p>');
+  const upi=document.getElementById('payUpiBtn');if(upi)upi.textContent=ta?'📱 UPI செயலியில் செலுத்து':'📱 Pay in UPI app';
+  const modal=document.getElementById('payModal');if(modal)modal.querySelectorAll('button').forEach(b=>{if(/close|மூடு/i.test(b.textContent))b.textContent=ta?'மூடு':'Close';});
+  return r;};
+ const grid=document.getElementById('propertyGrid');
+ if(grid)new MutationObserver(()=>{if(/Loading|Error loading/i.test(grid.textContent))tnFix(grid);}).observe(grid,{childList:true,subtree:true});
+})();
+</script>
