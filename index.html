@@ -1818,3 +1818,24 @@
  if(grid)new MutationObserver(()=>{if(/Loading|Error loading/i.test(grid.textContent))tnFix(grid);}).observe(grid,{childList:true,subtree:true});
 })();
 </script>
+<style>@media(max-width:640px){.hero{padding-bottom:30px!important}.hero h1{font-size:25px!important}.hero-tagline{font-size:20px!important}.search-container,.search-panel,.search-box{margin-top:14px!important}}</style>
+<script>
+(function(){
+ const ta=()=>currentLang==='ta';
+ const pairs=[['Available','கிடைக்கிறது'],['WhatsApp','வாட்ஸ்அப்'],['Help','உதவி'],['North Facing','வடக்கு நோக்கியது'],['South Facing','தெற்கு நோக்கியது'],['East Facing','கிழக்கு நோக்கியது'],['West Facing','மேற்கு நோக்கியது'],['Car Parking','கார் நிறுத்தம்'],['Bike Parking','இருசக்கர வாகன நிறுத்தம்'],['Semi Furnished','ஓரளவு அலங்கரிக்கப்பட்டது'],['Fully Furnished','முழுமையாக அலங்கரிக்கப்பட்டது'],['360 Tour','360° சுற்றுப்பார்வை'],['Reel','காணொளி'],['Anna Nagar','அண்ணா நகர்'],['KK Nagar','கே.கே. நகர்'],['K.K. Nagar','கே.கே. நகர்'],['Gomathipuram','கோமதிபுரம்'],['Vandiyur','வண்டியூர்'],['Madurai','மதுரை'],['Lakh','லட்சம்'],['BHK','படுக்கையறை']];
+ function local(s){s=String(s);s=s.replace(/இல்லைrth/g,'North').replace(/ஆம்rth/g,'North');pairs.forEach(([en,t])=>{s=ta()?s.split(en).join(t):s.split(t).join(en);});if(ta())s=s.replace(/\bAdv:/g,'முன்பணம்:').replace(/\/month/g,'/மாதம்');else s=s.replace(/முன்பணம்:/g,'Advance:').replace(/\/மாதம்/g,'/month');return s;}
+ function fix(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(!/SCRIPT|STYLE/.test(n.parentElement.tagName))n.nodeValue=local(n.nodeValue).replace(/₹\s*([0-9][0-9,]*)/g,(m,x)=>'₹'+Number(x.replace(/,/g,'')).toLocaleString('en-IN'));});}
+ const catLabels={'அனைத்தும்':'all','All':'all','வீடு வாடகை':'house-rent','House Rent':'house-rent','வீடு லீஸ்':'house-lease','House Lease':'house-lease','கடை வாடகை':'shop-rent','Shop Rent':'shop-rent','கடை லீஸ்':'shop-lease','Shop Lease':'shop-lease'};
+ function count(cat){if(cat==='all')return allProperties.length;return allProperties.filter(i=>{const s=JSON.stringify(i).toLowerCase(),shop=s.includes('shop')||s.includes('கடை'),lease=s.includes('lease')||s.includes('லீஸ்');return cat.startsWith('shop')?(cat.endsWith('lease')?shop&&lease:shop&&!lease):(cat.endsWith('lease')?!shop&&lease:!shop&&!lease);}).length;}
+ function counts(){document.querySelectorAll('button').forEach(b=>{const base=b.textContent.replace(/\s*\(\d+\)\s*$/,'').trim();const cat=catLabels[base];if(!cat)return;const n=count(cat);b.textContent=base+' ('+n+')';b.style.opacity=n===0?'.45':'';});}
+ function options(){document.querySelectorAll('select option').forEach(o=>{if(!o.dataset.tnTa){const m=o.textContent.match(/^(.+?)\s*\((.+)\)\s*$/);o.dataset.tnTa=m?m[1].trim():o.textContent.trim();o.dataset.tnEn=m?local(m[2].trim()):o.textContent.trim();if(!ta())o.dataset.tnEn=o.textContent.trim();}o.textContent=ta()?o.dataset.tnTa:o.dataset.tnEn;});}
+ const origApply=applyLangUI;applyLangUI=function(){const r=origApply.apply(this,arguments);const f=document.getElementById('footerSub');if(f)f.innerHTML=f.innerHTML.replace(/2026/g,'2027');fix(document.getElementById('floatingWaBtn'));options();counts();return r;};
+ const origRender=renderCards;renderCards=function(){const r=origRender.apply(this,arguments);const list=document.getElementById('propertiesList');fix(list);counts();
+  if(list&&!list.querySelector('.card')&&/இந்த|No properties|இல்லை/i.test(list.textContent)){
+   const sel=document.getElementById('maduraiAreaSelect'),area=sel&&sel.value&&sel.value!=='all'?sel.value:'';
+   const req=ta()?('வணக்கம், எனக்கு '+(area?local(area)+' பகுதியில் ':'மதுரையில் ')+'வாடகை / லீஸ் சொத்து தேவை. தயவுசெய்து விவரங்களை அனுப்பவும்.'):('Hello, I need a rental / lease property '+(area?'in '+area+', Madurai':'in Madurai')+'. Please share suitable options.');
+   list.innerHTML='<div class="tn-empty-state"><h3>'+(ta()?'இப்போது இந்த வகையில் சொத்து இல்லை':'No properties in this category yet')+'</h3><p>'+(ta()?'உங்கள் தேவையை வாட்ஸ்அப்பில் அனுப்புங்கள். பொருத்தமான சொத்து வந்ததும் தெரிவிக்கிறோம்.':'Send your requirement on WhatsApp and we will let you know when a suitable property is available.')+'</p><a target="_blank" rel="noopener" href="https://wa.me/'+WHATSAPP_PHONE+'?text='+encodeURIComponent(req)+'">'+(ta()?'வாட்ஸ்அப்பில் தேவையை அனுப்பு':'Send requirement on WhatsApp')+'</a></div>';}
+  return r;};
+ const origDetails=showPropertyDetails;showPropertyDetails=function(){const r=origDetails.apply(this,arguments);fix(document.getElementById('detailsModal'));return r;};
+})();
+</script>
