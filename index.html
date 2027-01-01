@@ -1839,3 +1839,13 @@
  const origDetails=showPropertyDetails;showPropertyDetails=function(){const r=origDetails.apply(this,arguments);fix(document.getElementById('detailsModal'));return r;};
 })();
 </script>
+<script>
+(function(){
+ const labels={'அனைத்தும்':'all','All':'all','வாடகை வீடு':'house-rent','House Rent':'house-rent','Rent House':'house-rent','லீஸ் வீடு':'house-lease','House Lease':'house-lease','Lease House':'house-lease','வாடகை கடை':'shop-rent','Shop Rent':'shop-rent','Rent Shop':'shop-rent','லீஸ் கடை':'shop-lease','Shop Lease':'shop-lease','Lease Shop':'shop-lease'};
+ function count(cat){if(cat==='all')return allProperties.length;return allProperties.filter(i=>{const s=JSON.stringify(i).toLowerCase(),shop=s.includes('shop')||s.includes('கடை'),lease=s.includes('lease')||s.includes('லீஸ்');return cat.startsWith('shop')?(cat.endsWith('lease')?shop&&lease:shop&&!lease):(cat.endsWith('lease')?!shop&&lease:!shop&&!lease);}).length;}
+ function applyFix(){document.querySelectorAll('button').forEach(b=>{const base=b.textContent.replace(/\s*\(\d+\)\s*$/,'').trim(),cat=labels[base];if(!cat)return;const n=count(cat);b.textContent=base+' ('+n+')';b.style.opacity=n===0?'.45':'';});
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode;if(n.nodeValue.includes('2026')&&!/SCRIPT|STYLE/.test(n.parentElement.tagName))n.nodeValue=n.nodeValue.replace(/2026/g,'2027');}}
+ const origApply=applyLangUI;applyLangUI=function(){const r=origApply.apply(this,arguments);applyFix();return r;};
+ const origRender=renderCards;renderCards=function(){const r=origRender.apply(this,arguments);applyFix();return r;};
+})();
+</script>
