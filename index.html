@@ -1458,7 +1458,7 @@
             let currentPhotoIdx = 0;
 
             document.getElementById('detTitle').innerText = p.title;
-            document.getElementById('detLoc').innerText = "📍 " + p.loc; document.getElementById('detApproxLoc').innerText = currentLang === 'ta' ? '📍 Exact location payment-ku apram. Ippo area mattum, veedu indha area-la 200m kulla irukku.' : '📍 200m area location is above. Exact location only after unlock.';
+            document.getElementById('detLoc').innerText = "📍 " + p.loc; const areaLocBtn=document.getElementById('detAreaLocBtn');const areaLocLink=p.loc.includes('Gomathipuram')?'https://maps.app.goo.gl/UzzBRSWRu8PfaxKL9':p.loc.includes('Anna Nagar')?'https://maps.app.goo.gl/7GgEor6LE2aKv9pV9':(p.loc.includes('Vandiyur')||p.loc.includes('Pykara'))?'https://maps.app.goo.gl/gXzLMpTfY1aFjGui9':'';areaLocBtn.href=areaLocLink||'#';areaLocBtn.style.display=areaLocLink?'inline-flex':'none';areaLocBtn.innerText=currentLang==='ta'?'📍 200m area location (200m ஏரியா லொகேஷன்)':'📍 200m area location';document.getElementById('detApproxLoc').innerText = currentLang === 'ta' ? '📍 Exact location payment-ku apram. Ippo area mattum, veedu indha area-la 200m kulla irukku.' : '📍 200m area location is above. Exact location only after unlock.';
             document.getElementById('detPrice').innerText = p.price;
             document.getElementById('detAdv').innerText = (p.advance === '₹0' && p.isLease) ? p.price : p.advance;
             document.getElementById('detDesc').innerText = p.desc;
