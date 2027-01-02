@@ -1353,7 +1353,7 @@
                 floor: getField(item, 'floor'),
                 status: getField(item, 'status').toLowerCase(),
                 tourLink,
-                instaLink
+                instaLink:instaLink||tourLink||'https://www.instagram.com/tnrental.in/'
             };
         }
 
@@ -1505,6 +1505,7 @@
                     </a>
                 `;
             }
+           
 
             const specs = [
                 { label: '📐 Sqft', val: p.sqft },
