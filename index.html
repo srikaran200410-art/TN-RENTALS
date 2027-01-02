@@ -1522,7 +1522,7 @@
                 .map(s => `<div class="spec-item"><strong>${s.label}:</strong> ${s.val.toUpperCase()}</div>`)
                 .join('');
 
-            const actionContainer = document.getElementById('detActionContainer'); const rentAmount = parseInt(String(p.price).replace(/[^0-9]/g, ''), 10) || 0; const unlockAmount = (p.id==='prop-109'||p.loc.includes('Teppakulam'))? 99: p.isLease ? (rentAmount <= 500000 ? 499 : 999) : (rentAmount < 7000 ? 29 : rentAmount <= 12000 ? 39 : rentAmount <= 18000 ? 49 : rentAmount <= 25000 ? 59 : 99);
+            const actionContainer = document.getElementById('detActionContainer'); const rentAmount = parseInt(String(p.price).replace(/[^0-9]/g, ''), 10) || 0; const unlockAmount = (p.id==='prop-108'||p.id==='prop-109'||p.loc.includes('Vandiyur')||p.loc.includes('Teppakulam'))? 99: p.isLease ? (rentAmount <= 500000 ? 499 : 999) : (rentAmount < 7000 ? 29 : rentAmount <= 12000 ? 39 : rentAmount <= 18000 ? 49 : rentAmount <= 25000 ? 59 : 99);
             if (isAvailable) {
                 actionContainer.innerHTML = `
                     <div style="display:flex; gap:8px;">
