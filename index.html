@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ta">
+<html lang="en">
 <head>
     <meta charset="UTF-8">    <meta http-equiv="Cache-Control" content="no-cache">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -1877,3 +1877,35 @@ try{var list=document.getElementById('propertiesList');if(list&&(list.textConten
 try{var cats=['all','hr','hl','sr','sl'],idx=0;document.querySelectorAll('button').forEach(function(b){var base=b.textContent.trim().replace(/ \([0-9]+\)$/,'');if(['அனைத்தும்','All','வாடகை வீடு','Rent House','House Rent','லீஸ் வீடு','Lease House','House Lease','வாடகை கடை','Rent Shop','Shop Rent','லீஸ் கடை','Lease Shop','Shop Lease'].indexOf(base)<0)return;var cat=cats[idx++];if(!cat)return;var n=0;propertiesData.forEach(function(i){var s=JSON.stringify(i).toLowerCase(),shop=s.indexOf('shop')>-1||s.indexOf('கடை')>-1,lease=s.indexOf('lease')>-1||s.indexOf('லீஸ்')>-1;if(cat==='all'||cat==='hr'&&!shop&&!lease||cat==='hl'&&!shop&&lease||cat==='sr'&&shop&&!lease||cat==='sl'&&shop&&lease)n++;});b.textContent=base+' ('+n+')';b.style.opacity=n===0?'0.45':'';});}catch(e){}}setInterval(fix,1200);})();</script>
 <style>@media(max-width:640px){#floatingWaBtn{display:none!important}}</style>
 <script>(function(){var pairs=[['All Areas','அனைத்து ஏரியாக்களும்'],['Alagar Kovil Road','அழகர் கோவில் சாலை']];function fix(){try{document.querySelectorAll('select option').forEach(function(o){pairs.forEach(function(p){o.textContent=currentLang==='ta'?o.textContent.split(p[0]).join(p[1]):o.textContent.split(p[1]).join(p[0]);});});}catch(e){}}setInterval(fix,1200);})();</script>
+<script>
+(function(){
+try{currentLang='en';}catch(e){}
+document.documentElement.lang='en';
+var pill={en:'No commission to unlock \u2022 Guided full deal only: Rent 20% | Lease 1%',ta:'எண்ணைத் திறக்க கமிஷன் இல்லை \u2022 முழு வழிகாட்டலில் மட்டும்: வாடகை 20% | லீஸ் 1%'};
+var foot={en:'Free Listing for Owners! | Unlocking the owner number: <strong>No commission</strong>. A fee of <strong>20% of rent / 1% of lease</strong> applies only if TN Rental guides the full deal.',ta:'உரிமையாளர்களுக்கு இலவச பதிவு! | உரிமையாளர் எண்ணைத் திறக்க: <strong>கமிஷன் இல்லை</strong>. TN Rental முழு ஒப்பந்தத்தையும் வழிகாட்டினால் மட்டுமே <strong>வாடகையில் 20% / லீஸில் 1%</strong> கட்டணம்.'};
+var desc='TN Rentals Madurai: houses, shops and lease properties. No commission to unlock the owner number. A 20% rent / 1% lease fee applies only if TN Rental guides the full deal.';
+function isTa(){return typeof currentLang!=='undefined'&&currentLang==='ta';}
+function fix(){
+var ta=isTa();
+document.documentElement.lang=ta?'ta':'en';
+var p=document.getElementById('pillLeft');if(p)p.textContent=ta?pill.ta:pill.en;
+var f=document.getElementById('footerSub');if(f)f.innerHTML=ta?foot.ta:foot.en;
+var m=document.querySelector('meta[name="description"]');if(m)m.setAttribute('content',desc);
+var og=document.querySelector('meta[property="og:description"]');if(og)og.setAttribute('content',desc);
+}
+var prevApply=window.applyLangUI;
+window.applyLangUI=function(){if(prevApply)prevApply();fix();};
+var prevPay=window.openPay;
+window.openPay=function(){
+if(prevPay)prevPay.apply(this,arguments);
+var el=document.getElementById('payText');if(!el)return;
+var ps=el.querySelectorAll('p');
+for(var i=0;i<ps.length;i++){var t=ps[i].textContent||'';if(t.indexOf('Commission is separate')>-1||t.indexOf('கமிஷன் தனி')>-1)ps[i].remove();}
+var note=document.createElement('p');
+note.style.cssText='margin-top:10px;padding:10px;border:1px solid rgba(34,211,238,.35);border-radius:10px;background:rgba(34,211,238,.08);font-size:.9rem;line-height:1.5;';
+note.innerHTML=isTa()?'<strong>எண்ணைத் திறக்க கமிஷன் இல்லை:</strong> உரிமையாளர் எண்ணைத் திறப்பதால் எந்த கமிஷனும் சேராது. TN Rental முழு ஒப்பந்தத்தையும் வழிகாட்டினால் மட்டுமே வாடகையில் 20% / லீஸில் 1% கட்டணம்.':'<strong>No commission for unlocking:</strong> Unlocking the owner number does not add any commission. A fee of 20% of rent / 1% of lease applies only if TN Rental guides the full deal.';
+el.appendChild(note);
+};
+try{window.applyLangUI();}catch(e){fix();}
+})();
+</script>
