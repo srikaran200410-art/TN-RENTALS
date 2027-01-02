@@ -1458,7 +1458,7 @@
             let currentPhotoIdx = 0;
 
             document.getElementById('detTitle').innerText = p.title;
-            document.getElementById('detLoc').innerText = "📍 " + p.loc; const areaLocBtn=document.getElementById('detAreaLocBtn');const areaLocLink=p.loc.includes('Gomathipuram')?'https://maps.app.goo.gl/UzzBRSWRu8PfaxKL9':p.loc.includes('Anna Nagar')?'https://maps.app.goo.gl/7GgEor6LE2aKv9pV9':(p.loc.includes('Vandiyur')||p.loc.includes('Pykara'))?'https://maps.app.goo.gl/gXzLMpTfY1aFjGui9':'';areaLocBtn.href=areaLocLink||'#';areaLocBtn.style.display=areaLocLink?'inline-flex':'none';areaLocBtn.innerText=currentLang==='ta'?'📍 200m area location (200m ஏரியா லொகேஷன்)':'📍 200m area location';document.getElementById('detApproxLoc').innerText = currentLang === 'ta' ? '📍 Exact location payment-ku apram. Ippo area mattum, veedu indha area-la 200m kulla irukku.' : '📍 200m area location is above. Exact location only after unlock.';
+            document.getElementById('detLoc').innerText = "📍 " + p.loc; const areaLocBtn=document.getElementById('detAreaLocBtn');const areaLocLink=(p.id==='prop-109'||p.loc.includes('Teppakulam'))?'https://maps.app.goo.gl/XDxByPjQdB8ETJ889':p.loc.includes('Gomathipuram')?'https://maps.app.goo.gl/UzzBRSWRu8PfaxKL9':p.loc.includes('Anna Nagar')?'https://maps.app.goo.gl/7GgEor6LE2aKv9pV9':(p.loc.includes('Vandiyur')||p.loc.includes('Pykara'))?'https://maps.app.goo.gl/gXzLMpTfY1aFjGui9':'';areaLocBtn.href=areaLocLink||'#';areaLocBtn.style.display=areaLocLink?'inline-flex':'none';areaLocBtn.innerText=currentLang==='ta'?'📍 200m area location (200m ஏரியா லொகேஷன்)':'📍 200m area location';document.getElementById('detApproxLoc').innerText = currentLang === 'ta' ? '📍 Exact location payment-ku apram. Ippo area mattum, veedu indha area-la 200m kulla irukku.' : '📍 200m area location is above. Exact location only after unlock.';
             document.getElementById('detPrice').innerText = p.price;
             document.getElementById('detAdv').innerText = (p.advance === '₹0' && p.isLease) ? p.price : p.advance;
             document.getElementById('detDesc').innerText = p.desc;
@@ -1522,7 +1522,7 @@
                 .map(s => `<div class="spec-item"><strong>${s.label}:</strong> ${s.val.toUpperCase()}</div>`)
                 .join('');
 
-            const actionContainer = document.getElementById('detActionContainer'); const rentAmount = parseInt(String(p.price).replace(/[^0-9]/g, ''), 10) || 0; const unlockAmount = p.isLease ? (rentAmount <= 500000 ? 499 : 999) : (rentAmount < 7000 ? 29 : rentAmount <= 12000 ? 39 : rentAmount <= 18000 ? 49 : rentAmount <= 25000 ? 59 : 99);
+            const actionContainer = document.getElementById('detActionContainer'); const rentAmount = parseInt(String(p.price).replace(/[^0-9]/g, ''), 10) || 0; const unlockAmount = (p.id==='prop-109'||p.loc.includes('Teppakulam'))? 99: p.isLease ? (rentAmount <= 500000 ? 499 : 999) : (rentAmount < 7000 ? 29 : rentAmount <= 12000 ? 39 : rentAmount <= 18000 ? 49 : rentAmount <= 25000 ? 59 : 99);
             if (isAvailable) {
                 actionContainer.innerHTML = `
                     <div style="display:flex; gap:8px;">
